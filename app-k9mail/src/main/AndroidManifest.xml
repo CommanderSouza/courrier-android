@@ -5,6 +5,12 @@
     android:installLocation="auto"
     >
 
+    <!-- Escale, the launcher: its theme, and its OpenPGP keys -->
+    <queries>
+        <package android:name="local.escale.android" />
+        <package android:name="local.escale.android.debug" />
+    </queries>
+
     <application
         android:name="app.k9mail.K9App"
         android:icon="@drawable/ic_launcher"
@@ -76,6 +82,29 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/unread_widget_info"
                 />
+        </receiver>
+
+        <!-- Escale opens it, by the same name as in its other apps -->
+        <activity
+            android:name="local.courrier.android.MainActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay"
+            />
+
+        <!-- Answers Escale alone: it checks the caller's certificate -->
+        <provider
+            android:name="local.courrier.android.ShareWithEscale"
+            android:authorities="${applicationId}.escale"
+            android:exported="true"
+            />
+
+        <receiver
+            android:name="local.courrier.android.ThemeChangedReceiver"
+            android:exported="true"
+            >
+            <intent-filter>
+                <action android:name="local.escale.THEME_CHANGED" />
+            </intent-filter>
         </receiver>
 
     </application>
