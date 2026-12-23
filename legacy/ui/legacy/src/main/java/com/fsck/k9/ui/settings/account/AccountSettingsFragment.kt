@@ -150,7 +150,7 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), ConfirmationDialogFr
     override fun onResume() {
         super.onResume()
         // we might be returning from OpenPgpAppSelectDialog, make sure settings are up to date
-        val account = getAccount()
+        val account = viewModel.reloadAccountBlocking(accountId)
         dataStore.refreshAccount(account)
         initializeCryptoSettings(account)
 
@@ -394,7 +394,7 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), ConfirmationDialogFr
                     val openPgpProviderPackages = OpenPgpProviderUtil.getOpenPgpProviderPackages(context)
                     if (openPgpProviderPackages.size == 1) {
                         setOpenPgpProvider(account.id, openPgpProviderPackages[0])
-                        configureCryptoPreferences(account)
+                        configureCryptoPreferences(viewModel.reloadAccountBlocking(account.id))
                     } else {
                         summary = getString(R.string.account_settings_crypto_summary_config)
                         OpenPgpAppSelectDialog.startOpenPgpChooserActivity(requireActivity(), account)
@@ -405,7 +405,7 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), ConfirmationDialogFr
                 summary = getString(R.string.account_settings_crypto_summary_on, pgpProviderName)
                 oneTimeClickListener {
                     removeOpenPgpProvider(account.id)
-                    configureCryptoPreferences(account)
+                    configureCryptoPreferences(viewModel.reloadAccountBlocking(account.id))
                 }
             }
         }

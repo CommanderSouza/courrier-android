@@ -56,6 +56,14 @@ class AccountSettingsViewModel(
             ?: error("Account $accountId not found")
     }
 
+    /** Loads the account again: the cached copy does not see changes made through [accountManager]. */
+    fun reloadAccountBlocking(accountId: AccountId): LegacyAccount {
+        return loadAccount(accountId)?.also { account ->
+            this.accountId = accountId
+            accountLiveData.value = account
+        } ?: error("Account $accountId not found")
+    }
+
     private fun loadAccount(accountId: AccountId): LegacyAccount? {
         return accountManager.findById(accountId)
     }
