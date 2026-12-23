@@ -39,7 +39,7 @@ internal class SingleMessageNotificationCreator(
             .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
             .setSmallIcon(resourceProvider.iconNewMail)
             .setAvatar(singleNotificationData.content)
-            .setColor(baseNotificationData.color)
+            .setColor(notificationHelper.notificationColor)
             .setWhen(singleNotificationData.timestamp)
             .setTicker(content.summary)
             .setContentTitle(content.sender.personal)

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Courrier: the colour of notifications. Courrier lays Escale's primary colour over it, so it must stay
+         in this default folder; the app needs Android 12, which has the dynamic colour. -->
+    <color name="escale_notification" tools:ignore="NewApi">@android:color/system_accent1_600</color>
+</resources>

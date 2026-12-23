@@ -32,7 +32,7 @@ internal open class CertificateErrorNotificationController(
                 account.messagesNotificationChannelVersion,
             )
             .setSmallIcon(resourceProvider.iconWarning)
-            .setColor(account.profile.color)
+            .setColor(notificationHelper.notificationColor)
             .setWhen(System.currentTimeMillis())
             .setAutoCancel(true)
             .setTicker(title)
@@ -77,7 +77,7 @@ internal open class CertificateErrorNotificationController(
                 account.messagesNotificationChannelVersion,
             )
             .setSmallIcon(resourceProvider.iconWarning)
-            .setColor(account.profile.color)
+            .setColor(notificationHelper.notificationColor)
             .setWhen(System.currentTimeMillis())
             .setContentTitle(resourceProvider.certificateErrorTitle())
             .build()

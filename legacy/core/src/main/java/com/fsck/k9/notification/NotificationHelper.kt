@@ -12,6 +12,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.PendingIntentCompat
 import app.k9mail.legacy.di.DI
 import com.fsck.k9.QuietTimeChecker
+import com.fsck.k9.core.R
 import com.fsck.k9.notification.NotificationChannelManager.ChannelType
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
@@ -36,6 +37,10 @@ internal class NotificationHelper(
     fun getContext(): Context {
         return context
     }
+
+    /** Courrier: every notification takes Escale's colour, not the account's. */
+    val notificationColor: Int
+        get() = context.getColor(R.color.escale_notification)
 
     fun getNotificationManager(): NotificationManagerCompat {
         return notificationManager
@@ -100,7 +105,7 @@ internal class NotificationHelper(
         val notification =
             createNotificationBuilder(accountId, ChannelType.MISCELLANEOUS, account.messagesNotificationChannelVersion)
                 .setSmallIcon(resourceProvider.iconWarning)
-                .setColor(account.profile.color)
+                .setColor(notificationColor)
                 .setWhen(System.currentTimeMillis())
                 .setAutoCancel(true)
                 .setTicker(title)

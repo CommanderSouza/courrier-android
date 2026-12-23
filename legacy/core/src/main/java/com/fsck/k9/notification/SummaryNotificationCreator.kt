@@ -63,7 +63,7 @@ internal class SummaryNotificationCreator(
             .setGroupSummary(true)
             .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
             .setSmallIcon(resourceProvider.iconNewMail)
-            .setColor(baseNotificationData.color)
+            .setColor(notificationHelper.notificationColor)
             .setWhen(notificationData.timestamp)
             .setNumber(notificationData.additionalMessagesCount)
             .setTicker(notificationData.content.firstOrNull())

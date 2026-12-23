@@ -39,7 +39,7 @@ internal class SyncNotificationController(
                 account.messagesNotificationChannelVersion,
             )
             .setSmallIcon(resourceProvider.iconSendingMail)
-            .setColor(account.profile.color)
+            .setColor(notificationHelper.notificationColor)
             .setWhen(System.currentTimeMillis())
             .setOngoing(true)
             .setTicker(tickerText)
@@ -81,7 +81,7 @@ internal class SyncNotificationController(
                 account.messagesNotificationChannelVersion,
             )
             .setSmallIcon(iconResourceProvider.pushNotificationIcon)
-            .setColor(account.profile.color)
+            .setColor(notificationHelper.notificationColor)
             .setWhen(System.currentTimeMillis())
             .setOngoing(true)
             .setTicker(tickerText)
@@ -107,7 +107,7 @@ internal class SyncNotificationController(
                 account.messagesNotificationChannelVersion,
             )
             .setSmallIcon(iconResourceProvider.pushNotificationIcon)
-            .setColor(account.profile.color)
+            .setColor(notificationHelper.notificationColor)
             .setWhen(System.currentTimeMillis())
             .setOngoing(true)
             .setContentTitle(title)
@@ -131,7 +131,7 @@ internal class SyncNotificationController(
                 account.messagesNotificationChannelVersion,
             )
             .setSmallIcon(resourceProvider.iconSendingMail)
-            .setColor(account.profile.color)
+            .setColor(notificationHelper.notificationColor)
             .setWhen(System.currentTimeMillis())
             .setContentTitle(resourceProvider.sendingMailTitle())
             .build()
@@ -145,7 +145,7 @@ internal class SyncNotificationController(
                 account.messagesNotificationChannelVersion,
             )
             .setSmallIcon(resourceProvider.iconCheckingMail)
-            .setColor(account.profile.color)
+            .setColor(notificationHelper.notificationColor)
             .setWhen(System.currentTimeMillis())
             .setContentTitle(resourceProvider.checkingMailTitle())
             .build()

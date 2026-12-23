@@ -59,7 +59,7 @@ internal class LockScreenNotificationCreator(
             baseNotificationData.messagesNotificationChannelVersion,
         )
             .setSmallIcon(resourceProvider.iconNewMail)
-            .setColor(baseNotificationData.color)
+            .setColor(notificationHelper.notificationColor)
             .setNumber(newMessagesCount)
             .setContentTitle(title)
             .setCategory(NotificationCompat.CATEGORY_EMAIL)
