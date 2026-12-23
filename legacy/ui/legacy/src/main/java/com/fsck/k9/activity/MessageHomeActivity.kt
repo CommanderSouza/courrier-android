@@ -1059,6 +1059,11 @@ open class MessageHomeActivity :
     @Suppress("NestedBlockDepth")
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         val id = item.itemId
+        // Courrier: Settings in the ⋮ menu, as in every app of the family.
+        if (id == R.id.courrier_settings) {
+            SettingsActivity.launch(this)
+            return true
+        }
         if (id == android.R.id.home) {
             if (displayMode != DisplayMode.MESSAGE_VIEW && !isAdditionalMessageListDisplayed) {
                 if (isDrawerEnabled) {
@@ -1441,7 +1446,7 @@ open class MessageHomeActivity :
 
     private fun unlockDrawer() {
         navigationDrawer!!.unlock()
-        actionBar.setHomeAsUpIndicator(Icons.Outlined.Menu)
+        actionBar.setHomeAsUpIndicator(Icons.Outlined.Folder)
     }
 
     private fun initializeFromLocalSearch(search: LocalMessageSearch) {

@@ -109,6 +109,13 @@
         app:showAsAction="never"
         />
 
+    <!-- Courrier: Settings in the menu, as in every app of the family -->
+    <item
+        android:id="@+id/courrier_settings"
+        android:title="@string/courrier_settings"
+        app:showAsAction="never"
+        />
+
     <!-- Debug -->
 
     <item
