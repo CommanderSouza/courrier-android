@@ -3,13 +3,9 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 Hundepassere</string>
     <string name="source_code">Kildekode</string>
-    <string name="app_license">Apache License, Version 2.0</string>
     <string name="about_project_title">Åpen kildekode prosjekt</string>
     <string name="about_website_title">webside</string>
-    <string name="user_forum_title">brukerforum</string>
     <string name="about_libraries">Bibliotek</string>
     <string name="license">Lisens</string>
     <string name="changelog_title">Endringslogg</string>
@@ -692,10 +688,8 @@
     <string name="dialog_autocrypt_mutual_title">Gjensidig Autocrypt-modus</string>
     <string name="dialog_autocrypt_mutual_description_1">Meldinger vil normalt bli kryptert når valgt, eller ved besvaring av kryptert melding.</string>
     <string name="dialog_autocrypt_mutual_description_2">Hvis både avsender og mottakere skrur på gjensidig modus, vil kryptering være påslått som forvalg.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Du kan <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">klikke her</a> for å lære mer.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Du kan <a href="https://autocrypt.org/">klikke her</a> for å lære mer.</string>
     <string name="general_settings_title">Generelle innstillinger</string>
-    <string name="dialog_openkeychain_info_title">Ingen OpenPGP-programmer er installert</string>
-    <string name="dialog_openkeychain_info_install">Installer</string>
     <string name="account_settings_crypto_encrypt_subject">Krypter meldingsemner</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Er kanskje ikke støttet av noen mottakere</string>
     <string name="toast_account_not_found">Intern feil: Ugyldig konto!</string>
@@ -855,7 +849,6 @@
     <string name="general_settings_post_mark_as_unread_action_title">Etter markering av melding som ulest</string>
     <string name="push_notification_state_alarm_permission_missing">Mangler tillatelse til å planlegge alarmer</string>
     <string name="push_notification_grant_alarm_permission">Trykk for å gi tillatelse.</string>
-    <string name="about_app_authors_thunderbird">Thunderbird Mobile-teamet</string>
     <string name="volume_navigation_summary">Naviger gjennom meldinger ved å bruke volumknappene i meldingsvisning</string>
     <string name="settings_ui_telemetry_description">Deler data om ytelse, bruk, maskinvare og tilpasninger om denne appen med Mozilla for å hjelpe oss å gjøre Thunderbird bedre</string>
     <string name="save_attachment_action">Lagre vedlegg</string>
@@ -864,7 +857,6 @@
     <string name="dialog_confirm_empty_spam_title">Bekreft tømming av søppelpost</string>
     <string name="dialog_confirm_empty_spam_message">Vil du tømme søppelpostmappen?</string>
     <string name="settings_list_action_support">Støtt <xliff:g id="app_name">%s</xliff:g></string>
-    <string name="dialog_openkeychain_info_text">Appen OpenKeychain kreves for å skru på støtte for punkt-til-punkt-kryptering.</string>
     <string name="empty_spam_action">Tøm søppelpost</string>
     <string name="folder_settings_sync_label">Skru på synkronisering</string>
     <string name="folder_list_show_hidden_folders">Vis skjulte mapper</string>

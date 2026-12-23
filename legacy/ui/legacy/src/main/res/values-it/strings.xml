@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="source_code">Codice sorgente</string>
-    <string name="app_license">Apache License, Versione 2.0</string>
     <string name="about_project_title">Progetto Open Source</string>
     <string name="about_website_title">Sito web</string>
     <string name="get_help_title">Supporto</string>
-    <string name="user_forum_title">Forum utenti</string>
     <string name="about_libraries">Librerie</string>
     <string name="license">Licenza</string>
     <string name="changelog_title">Registro modifiche</string>
@@ -766,10 +762,8 @@
     <string name="dialog_autocrypt_mutual_title">Modalità di crittografia reciproca automatica</string>
     <string name="dialog_autocrypt_mutual_description_1">I messaggi saranno criptati per scelta o quando si risponde a un messaggio criptato</string>
     <string name="dialog_autocrypt_mutual_description_2">Se il mittente e i destinatari abilitano la modalità reciproca, la crittografia sarà abilitata in modo predefinito</string>
-    <string name="dialog_autocrypt_mutual_learn_more"><a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">Tocca qui</a> per ulteriori informazioni.</string>
+    <string name="dialog_autocrypt_mutual_learn_more"><a href="https://autocrypt.org/">Tocca qui</a> per ulteriori informazioni.</string>
     <string name="general_settings_title">Impostazioni generali</string>
-    <string name="dialog_openkeychain_info_title">Nessuna applicazione OpenPGP installata</string>
-    <string name="dialog_openkeychain_info_install">Installa</string>
     <string name="account_settings_crypto_encrypt_subject">Cripta l\'oggetto dei messaggi</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Potrebbe non essere supportato da alcuni destinatari</string>
     <string name="toast_account_not_found">Errore interno: account non valido!</string>
@@ -860,8 +854,6 @@
     <string name="general_settings_post_mark_as_unread_action_return_to_list">Ritorna alla lista messaggi</string>
     <string name="push_notification_state_alarm_permission_missing">Autorizzazione mancante per pianificare gli allarmi</string>
     <string name="push_notification_grant_alarm_permission">Tocca per concedere l\'autorizzazione.</string>
-    <string name="dialog_openkeychain_info_text">L\'app OpenKeychain è richiesta per abilitare il supporto alla crittografia end-to-end.</string>
-    <string name="about_app_authors_thunderbird">Team di Thunderbird mobile</string>
     <string name="about_title">Informazioni su <xliff:g id="app_name">%s</xliff:g></string>
     <string name="push_info_notification_explanation_text">Quando si utilizza Push, <xliff:g id="app_name">%1$s</xliff:g> mantiene una connessione al server di posta. Android richiede la visualizzazione di una notifica in corso mentre l\'app è attiva in background. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
     <string name="account_delete_dlg_instructions_fmt">L\'account \"<xliff:g id="account">%1$s</xliff:g>\" verrà rimosso da <xliff:g id="app_name">%2$s</xliff:g>.</string>

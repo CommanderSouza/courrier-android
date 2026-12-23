@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 Dog Walkers</string>
     <string name="source_code">Codul sursă</string>
-    <string name="app_license">Licență Apache, Versiunea 2.0</string>
     <string name="about_project_title">Proiect Open Source</string>
     <string name="about_website_title">Website</string>
     <string name="get_help_title">Obține ajutor</string>
-    <string name="user_forum_title">Forum utilizatori</string>
     <string name="about_libraries">Biblioteci</string>
     <string name="license">Licență</string>
     <string name="changelog_title">Jurnal de modificări</string>
@@ -766,10 +762,8 @@
     <string name="dialog_autocrypt_mutual_title">Criptare automată în mod mutual</string>
     <string name="dialog_autocrypt_mutual_description_1">Mesajele vor fi criptate la alegere, sau drept răspuns la un mesaj criptat.</string>
     <string name="dialog_autocrypt_mutual_description_2">Dacă atât expeditorul cât și destinatarul activează modul mutual, criptarea va fi activată implicit.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Poți <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">apăsa aici</a> pentru mai multe informații.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Poți <a href="https://autocrypt.org/">apăsa aici</a> pentru mai multe informații.</string>
     <string name="general_settings_title">Preferințe generale</string>
-    <string name="dialog_openkeychain_info_title">Nicio aplicație OpenPGP instalată</string>
-    <string name="dialog_openkeychain_info_install">Instalare</string>
     <string name="account_settings_crypto_encrypt_subject">Criptează subiectele mesajelor</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Posibil să nu fie suportat la anumiți destinatari</string>
     <string name="toast_account_not_found">Eroare internă: Cont invalid!</string>
@@ -860,11 +854,9 @@
     <string name="general_settings_post_mark_as_unread_action_return_to_list">Revenire la lista de mesaje</string>
     <string name="push_notification_state_alarm_permission_missing">Lipsește permisiunea de a programa alarme</string>
     <string name="push_notification_grant_alarm_permission">Atinge pentru a acorda permisiunea.</string>
-    <string name="dialog_openkeychain_info_text">Aplicația OpenKeychain este necesară pentru a activa suportul pentru criptarea end-to-end.</string>
     <string name="push_info_notification_explanation_text">Când utilizezi Push, <xliff:g id="app_name">%1$s</xliff:g> menține o conexiune la serverul de e-mail. Android necesită afișarea unei notificări în curs de desfășurare în timp ce aplicația este activă în fundal. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
     <string name="account_delete_dlg_instructions_fmt">Contul \"<xliff:g id="account">%1$s</xliff:g>\" va fi eliminat din <xliff:g id="app_name">%2$s</xliff:g>.</string>
     <string name="about_title">Despre <xliff:g id="app_name">%s</xliff:g></string>
-    <string name="about_app_authors_thunderbird">Echipa Thunderbird Mobile</string>
     <string name="folder_settings_notifications_label">Notificări</string>
     <string name="settings_ui_data_collection">Colectarea datelor</string>
     <string name="settings_ui_telemetry_title">Date tehnice și de utilizare</string>

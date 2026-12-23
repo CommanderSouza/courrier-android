@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 개발자들</string>
     <string name="source_code">소스 코드</string>
-    <string name="app_license">아파치 라이선스, 버전 2.0</string>
     <string name="about_project_title">오픈 소스 프로젝트</string>
     <string name="about_website_title">웹사이트</string>
     <string name="get_help_title">지원</string>
-    <string name="user_forum_title">사용자 포럼</string>
     <string name="about_libraries">라이브러리</string>
     <string name="license">라이선스</string>
     <string name="changelog_title">변경 내용</string>
@@ -618,8 +614,6 @@
     <string name="openpgp_enabled_error_back">뒤로</string>
     <string name="openpgp_encryption">OpenPGP 암호화</string>
     <string name="general_settings_title">일반 설정</string>
-    <string name="dialog_openkeychain_info_title">OpenPGP 앱이 설치되지 않음</string>
-    <string name="dialog_openkeychain_info_install">설치</string>
     <string name="account_settings_crypto_encrypt_subject">메시지 제목을 암호화하기</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">일부 수신자에게는 지원되지 않을 수 있습니다</string>
     <string name="toast_openpgp_provider_error">%s에 연결하는 동안 오류가 발생했습니다!</string>
@@ -675,7 +669,6 @@
     <string name="size_format_kilobytes">%.1f kB</string>
     <string name="notification_channel_miscellaneous_description">오류 같은 기타 알림.</string>
     <string name="version">버전</string>
-    <string name="dialog_openkeychain_info_text">종단 간 암호화를 활성화하려면 OpenKeychain 앱이 필요합니다.</string>
     <string name="openpgp_enabled_error_disable">암호화 비활성화</string>
     <string name="unsubscribe_action">구독 취소</string>
     <string name="global_settings_privacy_hide_timezone_detail">메일 헤더와 답장 헤더에 현지 시간대 대신 UTC를 사용합니다</string>
@@ -741,7 +734,6 @@
     <string name="message_view_show_remote_images_action">외부 이미지 표시</string>
     <string name="general_settings_post_remove_action_show_previous_message">이전 메시지 보기</string>
     <string name="general_settings_post_mark_as_unread_action_stay">현재 메시지에 머무르기</string>
-    <string name="about_app_authors_thunderbird">Thunderbird 모바일 팀</string>
     <string name="general_settings_post_remove_action_return_to_list">메시지 목록으로 가기</string>
     <string name="general_settings_post_mark_as_unread_action_title">메시지를 읽지 않음으로 표시한 후에</string>
     <string name="general_settings_post_mark_as_unread_action_return_to_list">메시지 목록으로 가기</string>
@@ -829,7 +821,7 @@
     <string name="ac_transfer_setting_title">자동 암호화 설정 메시지 보내기</string>
     <string name="error_sign_only_no_encryption">서명 전용 모드에서는 암호화를 사용할 수 없습니다!</string>
     <string name="openpgp_description_text2">이 아이콘을 클릭하면 암호화가 전환됩니다.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">자세한 내용은 <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">여기를 클릭</a>하십시오.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">자세한 내용은 <a href="https://autocrypt.org/">여기를 클릭</a>하십시오.</string>
     <string name="ac_transfer_setting_summary">종단간 설정을 다른 장치와 안전하게 공유</string>
     <string name="push_notification_state_initializing">초기화 중…</string>
     <string name="push_notification_state_listening">새 이메일 기다리는 중</string>

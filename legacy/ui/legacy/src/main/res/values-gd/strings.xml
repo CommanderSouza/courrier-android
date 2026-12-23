@@ -3,13 +3,9 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">Luchd-coiseachd nan con K-9</string>
     <string name="source_code">An còd tùsail</string>
-    <string name="app_license">Ceadachas Apache, tionndadh 2.0</string>
     <string name="about_project_title">Pròiseact le tùs fosgailte</string>
     <string name="about_website_title">Làrach-lìn</string>
-    <string name="user_forum_title">Fòram an luchd-chleachdaidh</string>
     <string name="about_libraries">Leabhar-lannan</string>
     <string name="license">An ceadachas</string>
     <string name="changelog_title">Loga nan atharraichean</string>
@@ -686,7 +682,7 @@
     <string name="dialog_autocrypt_mutual_title">Modh co-dhàimh Autocrypt</string>
     <string name="dialog_autocrypt_mutual_description_1">Mar as trice, thèid teachdaireachdan a chrioptachadh ma thagh thu sin no ma chuireas tu freagairt gu teachdaireachd chrioptaichte.</string>
     <string name="dialog_autocrypt_mutual_description_2">Ma chuireas an dà chuid an seòladair ’s am faightear modh na co-dhàimh air, thèid an crioptachadh mar bhun-roghainn.</string>
-    <string name="dialog_autocrypt_mutual_learn_more"><a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">Briog an-seo</a> airson barrachd fiosrachaidh.</string>
+    <string name="dialog_autocrypt_mutual_learn_more"><a href="https://autocrypt.org/">Briog an-seo</a> airson barrachd fiosrachaidh.</string>
     <string name="general_settings_title">Roghainnean coitcheann</string>
     <string name="ac_transfer_title">Teachdaireachd suidheachaidh Autocrypt</string>
     <string name="ac_transfer_msg_subject">Teachdaireachd suidheachaidh Autocrypt</string>
@@ -726,8 +722,6 @@
     <string name="clipboard_label_email_address">Seòladh puist-d</string>
     <!--A user visible label for the name and email address copied to the clipboard-->
     <!--Might be displayed in a notification when deleting an account (in the background)-->
-    <!--For unread messages the first line of a message list item is modified by this to improve the experience for people with screen readers.-->
-    <string name="about_app_authors_thunderbird">Sgioba mobile Thunderbird</string>
     <string name="get_help_title">Faigh cobhair</string>
     <string name="save_attachment_action">Sàbhail an ceanglachan</string>
     <string name="unsubscribe_action">Crìoch air an fho-sgrìobhadh</string>
@@ -820,12 +814,10 @@
     <string name="account_settings_crypto_app_select_title">Tagh aplacaid OpenPGP</string>
     <string name="account_settings_vibrate_pattern_label">Pàtran crithe</string>
     <string name="account_settings_crypto_hide_sign_only_off">Thèid gach eàrr-sgrìobhadh a thaisbeanadh</string>
-    <string name="dialog_openkeychain_info_title">Cha deach aplacaid OpenPGP a stàladh</string>
     <string name="account_settings_crypto_encrypt_subject">Crioptaich cuspairean nan teachdaireachdan</string>
     <string name="ac_transfer_setting_summary">Co-roinn dòigh suidheachaidh ceann ri ceann le uidheaman eile air dòigh thèarainte</string>
     <string name="ac_transfer_generating">A’ gintinn na teachdaireachd suidheachaidh…</string>
     <string name="push_info_learn_more_text">Barrachd fiosrachaidh</string>
-    <string name="dialog_openkeychain_info_text">Feumaidh tu an aplacaid OpenKeychain mus urrainn dhut taic airson crioptachadh ceann ri ceann a chur an comas.</string>
     <string name="switch_on">Air</string>
     <string name="general_settings_swipe_action_toggle_read">Comharraich gun/nach deach a leughadh</string>
     <string name="general_settings_ui_density_relaxed">Beàrnaichte</string>
@@ -853,7 +845,6 @@
     <string name="push_notification_grant_alarm_permission">Thoir gnogag airson cead a thoirt.</string>
     <string name="push_info_configure_notification_action">Rèitich na brathan</string>
     <string name="account_settings_notification_light_yellow">Buidhe</string>
-    <string name="dialog_openkeychain_info_install">Stàlaich</string>
     <string name="toast_account_not_found">Mearachd inntearnail: cunntas mì-dhligheach!</string>
     <string name="general_settings_right_swipe_title">Grad-shlaighd gun taobh deas</string>
     <string name="general_settings_swipe_action_toggle_star">Thoir an rionnag air falbh no cuir ris tè</string>

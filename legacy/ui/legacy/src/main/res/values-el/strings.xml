@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="source_code">Πηγαίος κώδικας</string>
-    <string name="app_license">Άδεια χρήσης Apache, έκδοση 2.0</string>
     <string name="about_project_title">Έργο ανοικτού κώδικα</string>
     <string name="about_website_title">Ιστότοπος</string>
     <string name="get_help_title">Λήψη βοήθειας</string>
-    <string name="user_forum_title">Φόρουμ χρηστών</string>
     <string name="about_libraries">Βιβλιοθήκες</string>
     <string name="license">Άδεια</string>
     <string name="changelog_title">Αρχείο καταγραφής αλλαγών</string>
@@ -760,10 +756,8 @@
     <string name="dialog_autocrypt_mutual_title">Κοινή μέθοδος λειτουργίας Autocrypt</string>
     <string name="dialog_autocrypt_mutual_description_1">Τα μηνύματα θα είναι, κανονικά, κρυπτογραφημένα από επιλογή ή όταν δίνονται ως απάντηση σε κρυπτογραφημένο μήνυμα.</string>
     <string name="dialog_autocrypt_mutual_description_2">Εάν ο αποστολέας και οι παραλήπτες, έχουν από κοινού ενεργοποιημένη την κοινή μέθοδο λειτουργίας, θα είναι ενεργοποιημένη η κρυπτογράφηση, από προεπιλογή.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Μπορείτε να πατήσετε <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">εδώ</a> για να μάθετε περισσότερα.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Μπορείτε να πατήσετε <a href="https://autocrypt.org/">εδώ</a> για να μάθετε περισσότερα.</string>
     <string name="general_settings_title">Γενικές ρυθμίσεις</string>
-    <string name="dialog_openkeychain_info_title">Δεν υπάρχει εγκατεστημένη εφαρμογή OpenPGP</string>
-    <string name="dialog_openkeychain_info_install">Εγκατάσταση</string>
     <string name="account_settings_crypto_encrypt_subject">Κρυπτογράφηση θεμάτων των μηνυμάτων</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Ενδέχεται να μην υποστηρίζεται από ορισμένους παραλήπτες</string>
     <string name="toast_account_not_found">Εσωτερικό σφάλμα: Μη έγκυρος λογαριασμός!</string>
@@ -854,7 +848,6 @@
     <string name="general_settings_post_remove_action_title">Μετά τη διαγραφή ή τη μετακίνηση ενός μηνύματος</string>
     <string name="volume_navigation_title_short">Πλοήγηση με πλήκτρα έντασης</string>
     <string name="push_notification_state_alarm_permission_missing">Λείπει η άδεια για τον προγραμματισμό ειδοποιήσεων</string>
-    <string name="about_app_authors_thunderbird">Η ομάδα του Thunderbird για κινητές συσκευές</string>
     <string name="folder_settings_notifications_label">Ειδοποιήσεις</string>
     <string name="push_notification_grant_alarm_permission">Πατήστε για να παραχωρήσετε την άδεια.</string>
     <string name="settings_ui_data_collection">Συλλογή δεδομένων</string>
@@ -870,7 +863,6 @@
     <string name="settings_list_action_support">Υποστήριξη του <xliff:g id="app_name">%s</xliff:g></string>
     <string name="settings_ui_telemetry_description">Κοινοποιεί δεδομένα επιδόσεων, χρήσης, υλικού και προσαρμογών σχετικά με αυτήν την εφαρμογή στη Mozilla για τη βελτίωση του Thunderbird</string>
     <string name="settings_ui_telemetry_title">Δεδομένα χρήσης και τεχνικά δεδομένα</string>
-    <string name="dialog_openkeychain_info_text">Απαιτείται η εφαρμογή OpenKeychain για την ενεργοποίηση της υποστήριξης της διατερματικής κρυπτογράφησης.</string>
     <string name="empty_spam_action">Άδειασμα ανεπιθύμητων</string>
     <string name="dialog_confirm_empty_spam_message">Θέλετε να αδειάσετε τον φάκελο «Ανεπιθύμητα»;</string>
     <string name="dialog_confirm_empty_spam_title">Επιβεβαίωση αδειάσματος</string>

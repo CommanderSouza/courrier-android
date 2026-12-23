@@ -3,13 +3,9 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="source_code">സോഴ്സ് കോഡ്</string>
-    <string name="app_license">അപ്പാച്ചെ ലൈസൻസ്, പതിപ്പ് 2.0</string>
     <string name="about_project_title">ഓപ്പൺ സോഴ്സ് പ്രോജക്റ്റ്</string>
     <string name="about_website_title">വെബ്സൈറ്റ്</string>
-    <string name="user_forum_title">ഉപയോക്തൃ ഫോറം</string>
     <string name="about_libraries">ലൈബ്രറികൾ</string>
     <string name="license">ലൈസൻസ്</string>
     <string name="changelog_title">ചെയ്ഞ്ച്‍ലോഗ്</string>
@@ -722,10 +718,8 @@
     <string name="dialog_autocrypt_mutual_title">പരസ്പര മോഡ് ഓട്ടോക്രിപ്റ്റ് ചെയ്യുക</string>
     <string name="dialog_autocrypt_mutual_description_1">സന്ദേശങ്ങൾ‌ സാധാരണയായി തിരഞ്ഞെടുത്ത സന്ദേശങ്ങൾക്ക് അല്ലെങ്കിൽ‌ എൻ‌ക്രിപ്റ്റ് ചെയ്ത സന്ദേശത്തിന് മറുപടി നൽകുമ്പോൾ എൻ‌ക്രിപ്റ്റ് ചെയ്യും.</string>
     <string name="dialog_autocrypt_mutual_description_2">അയച്ചയാളും സ്വീകർത്താക്കളും പരസ്പര മോഡ് പ്രാപ്തമാക്കിയാൽ, സ്ഥിരസ്ഥിതിയായി എൻക്രിപ്ഷൻ പ്രാപ്തമാക്കും.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">കൂടുതലറിയാൻ നിങ്ങൾക്ക് <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">ഇവിടെ ക്ലിക്കു</a> ചെയ്യാം.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">കൂടുതലറിയാൻ നിങ്ങൾക്ക് <a href="https://autocrypt.org/">ഇവിടെ ക്ലിക്കു</a> ചെയ്യാം.</string>
     <string name="general_settings_title">പൊതുവായ ക്രമീകരണങ്ങൾ</string>
-    <string name="dialog_openkeychain_info_title">OpenPGP അപ്ലിക്കേഷനുകളൊന്നും ഇൻസ്റ്റാളുചെയ്‌തിട്ടില്ല</string>
-    <string name="dialog_openkeychain_info_install">ഇൻസ്റ്റാൾ ചെയ്യുക</string>
     <string name="account_settings_crypto_encrypt_subject">സന്ദേശ വിഷയങ്ങൾ എൻ‌ക്രിപ്റ്റ് ചെയ്യുക</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">ചില സ്വീകർത്താക്കൾ പിന്തുണച്ചേക്കില്ല</string>
     <string name="toast_account_not_found">ആന്തരിക പിശക്: അക്കൗണ്ട് അസാധുവാണ്!</string>

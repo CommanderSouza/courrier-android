@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">Os cuidadores do K-9</string>
     <string name="source_code">Código-fonte</string>
-    <string name="app_license">Licença Apache, Versão 2.0</string>
     <string name="about_project_title">Projeto de código aberto</string>
     <string name="about_website_title">Website</string>
     <string name="get_help_title">Obter ajuda</string>
-    <string name="user_forum_title">Fórum de usuários</string>
     <string name="about_libraries">Bibliotecas</string>
     <string name="license">Licença</string>
     <string name="changelog_title">Registro de mudanças</string>
@@ -766,10 +762,13 @@
     <string name="dialog_autocrypt_mutual_title">Modo de criptografia automática mútua</string>
     <string name="dialog_autocrypt_mutual_description_1">As mensagens serão criptografadas normalmente, por opção ou ao responder a uma mensagem criptografada.</string>
     <string name="dialog_autocrypt_mutual_description_2">Se tanto o remetente quanto os destinatários ativarem o modo mútuo, a criptografia é ativada por padrão.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Você pode <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">clicar aqui</a> para saber mais.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Você pode <a href="https://autocrypt.org/">clicar aqui</a> para saber mais.</string>
     <string name="general_settings_title">Configurações gerais</string>
-    <string name="dialog_openkeychain_info_title">Nenhum app OpenPGP instalado</string>
-    <string name="dialog_openkeychain_info_install">Instalar</string>
+    <string name="courrier_upstream_authors">Feito sobre o K-9 Mail, dos K-9 Dog Walkers e da equipe do Thunderbird</string>
+    <string name="courrier_issues_title">Problemas</string>
+    <string name="openpgp_escale_info_title">OpenPGP está desligado</string>
+    <string name="openpgp_escale_info_text">O Courrier criptografa e assina com as chaves do Escale. Ligue o OpenPGP no Escale: Configurações &gt; Integrações &gt; OpenPGP.</string>
+    <string name="openpgp_escale_open">Abrir o Escale</string>
     <string name="account_settings_crypto_encrypt_subject">Criptografar os assuntos das mensagens</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Pode não ser suportado por alguns destinatários</string>
     <string name="toast_account_not_found">Erro interno: conta inválida!</string>
@@ -862,9 +861,7 @@
     <string name="push_notification_grant_alarm_permission">Toque para conceder a permissão.</string>
     <string name="about_title">Sobre <xliff:g id="app_name">%s</xliff:g></string>
     <string name="push_info_notification_explanation_text">Ao usar Push, o <xliff:g id="app_name">%1$s</xliff:g> mantém uma conexão com o servidor de email. O Android requer que uma notificação seja mostrada enquanto o aplicativo está ativo em segundo plano. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
-    <string name="dialog_openkeychain_info_text">O app OpenKeychain é necessário para ativar o suporte à criptografia de ponta a ponta.</string>
     <string name="account_delete_dlg_instructions_fmt">A conta \"<xliff:g id="account">%1$s</xliff:g>\" será removida de <xliff:g id="app_name">%2$s</xliff:g>.</string>
-    <string name="about_app_authors_thunderbird">Equipe do Thunderbird Mobile</string>
     <string name="folder_settings_notifications_label">Notificações</string>
     <string name="settings_ui_data_collection">Coleta de dados</string>
     <string name="settings_ui_telemetry_title">Dados de uso e técnicos</string>

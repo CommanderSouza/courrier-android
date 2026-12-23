@@ -1,20 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- === App-specific strings ============================================================= -->
-
-    <!-- Used in the about dialog -->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
-    <string name="about_app_authors_thunderbird">Thunderbird Mobile Team</string>
     <string name="open_camera">Open Camera</string>
     <string name="attach_file">Attach File</string>
     <string name="camera_permission_denied">Camera Permission Denied! Unable to take photo</string>
     <string name="camera_capture_lost">Captured image was lost because the app was closed. Please try again.</string>
     <string name="source_code">Source code</string>
-    <string name="app_license">Apache License, Version 2.0</string>
     <string name="about_project_title">Open Source Project</string>
     <string name="about_website_title">Website</string>
     <string name="get_help_title">Get help</string>
-    <string name="user_forum_title">User forum</string>
     <string name="about_libraries">Libraries</string>
     <string name="license">License</string>
     <string name="changelog_title">Changelog</string>
@@ -1030,13 +1023,19 @@
     <string name="dialog_autocrypt_mutual_title">Autocrypt mutual mode</string>
     <string name="dialog_autocrypt_mutual_description_1">Messages will normally be encrypted by choice, or when replying to an encrypted message.</string>
     <string name="dialog_autocrypt_mutual_description_2">If both sender and recipients enable mutual mode, encryption will be enabled by default.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">You can <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">click here</a> to learn more.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">You can <a href="https://autocrypt.org/">click here</a> to learn more.</string>
 
     <string name="general_settings_title">General settings</string>
 
-    <string name="dialog_openkeychain_info_title">No OpenPGP app installed</string>
-    <string name="dialog_openkeychain_info_install">Install</string>
-    <string name="dialog_openkeychain_info_text">The app OpenKeychain is required to enable support for end-to-end encryption.</string>
+    <!-- Courrier: Escale, the launcher, keeps the OpenPGP keys -->
+    <string name="courrier_author" translatable="false">Ricardo Souza</string>
+    <string name="courrier_upstream_authors">Built on K-9 Mail, by the K-9 Dog Walkers and the Thunderbird team</string>
+    <string name="courrier_license" translatable="false">GPL-3.0-or-later; K-9 Mail\'s code: Apache-2.0</string>
+    <string name="courrier_issues_title">Issues</string>
+    <string name="openpgp_escale_info_title">OpenPGP is off</string>
+    <string name="openpgp_escale_info_text">Courrier encrypts and signs with the keys in Escale. Turn on OpenPGP in Escale: Settings &gt; Integrations &gt; OpenPGP.</string>
+    <string name="openpgp_escale_open">Open Escale</string>
+
 
     <string name="account_settings_crypto_encrypt_subject">Encrypt message subjects</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">May not be supported by some recipients</string>

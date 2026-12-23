@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "versioncode": 1,
+  "date": "2026-12-23",
+  "notes": [
+    {
+      "type": "new",
+      "text": "Courrier: K-9 Mail 26.1 with Escale's look, its OpenPGP and its search and widget."
+    }
+  ]
+}

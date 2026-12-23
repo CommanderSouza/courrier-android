@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="about_app_authors_k9">Na Siúlóirí Madraí K-9</string>
-    <string name="about_app_authors_thunderbird">Foireann Soghluaiste Thunderbird</string>
     <string name="source_code">Cód foinseach</string>
     <string name="get_help_title">Faigh cabhair</string>
     <string name="authors">Údair</string>
@@ -132,7 +130,7 @@
     <string name="openpgp_enabled_error_msg">Ní thacaíonn cuid de na faighteoirí roghnaithe leis an ngné seo!</string>
     <string name="enable_encryption">Cumasaigh Criptiú</string>
     <string name="openpgp_encryption">Criptiú OpenPGP</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Is féidir leat <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">cliceáil anseo</a> chun tuilleadh a fhoghlaim.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Is féidir leat <a href="https://autocrypt.org/">cliceáil anseo</a> chun tuilleadh a fhoghlaim.</string>
     <string name="account_settings_crypto_encrypt_subject">Criptigh ábhair theachtaireachta</string>
     <string name="push_notification_state_wait_network">Codladh go dtí go bhfuil líonra ar fáil</string>
     <string name="push_notification_state_alarm_permission_missing">Cead ar iarraidh chun aláraim a sceidealú</string>
@@ -142,10 +140,8 @@
     <string name="push_info_learn_more_text">Faigh tuilleadh eolais</string>
     <string name="push_info_disable_push_action">Díchumasaigh Brú</string>
     <string name="message_list_error_folder_not_found">Níor aimsíodh fillteán</string>
-    <string name="app_license">Ceadúnas Apache, Leagan 2.0</string>
     <string name="about_project_title">Tionscadal Foinse Oscailte</string>
     <string name="about_website_title">Suíomh Gréasáin</string>
-    <string name="user_forum_title">Fóram úsáideora</string>
     <string name="about_libraries">Leabharlanna</string>
     <string name="license">Ceadúnas</string>
     <string name="changelog_title">Log Athruithe</string>
@@ -757,9 +753,6 @@
     <string name="dialog_autocrypt_mutual_description_1">De ghnáth, déanfar teachtaireachtaí a chriptiú de réir rogha, nó nuair a thugann tú freagra ar theachtaireacht chriptithe.</string>
     <string name="dialog_autocrypt_mutual_description_2">Má chumasaíonn an seoltóir agus na faighteoirí araon mód frithpháirteach, cumasófar criptiú de réir réamhshocraithe.</string>
     <string name="general_settings_title">Socruithe ginearálta</string>
-    <string name="dialog_openkeychain_info_title">Níl feidhmchlár OpenPGP suiteáilte</string>
-    <string name="dialog_openkeychain_info_install">Suiteáil</string>
-    <string name="dialog_openkeychain_info_text">Tá an aip OpenKeychain ag teastáil chun tacaíocht a chumasú do chriptiú ó cheann go ceann.</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">B\'fhéidir nach dtacóidh roinnt faighteoirí leo</string>
     <string name="toast_account_not_found">Earráid inmheánach: Cuntas neamhbhailí!</string>
     <string name="toast_openpgp_provider_error">Earráid agus %s á nascadh!</string>

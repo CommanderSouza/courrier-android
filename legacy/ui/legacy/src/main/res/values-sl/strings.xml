@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">Sprehajalci psov v skupini The K-9 Dog Walkers</string>
     <string name="source_code">Izvorna koda</string>
-    <string name="app_license">Dovoljenje Apache, različica 2.0</string>
     <string name="about_project_title">Odprtokodni projekt</string>
     <string name="about_website_title">Spletna stran</string>
     <string name="get_help_title">Pridobi pomoč</string>
-    <string name="user_forum_title">Uporabniški forum</string>
     <string name="about_libraries">Knjižnice</string>
     <string name="license">Dovoljenje</string>
     <string name="changelog_title">Dnevnik sprememb</string>
@@ -768,10 +764,8 @@
     <string name="dialog_autocrypt_mutual_title">Vzajemni način šifriranjaVzajemni način šifriranja</string>
     <string name="dialog_autocrypt_mutual_description_1">Sporočila so lahko šifrirana na zahtevo. ali pri odgovarjanju na šifrirano sporočilo.</string>
     <string name="dialog_autocrypt_mutual_description_2">Kadar oba, pošiljatelj in prejemnik, omogočita vzajemni način, je šifriranje omogočeno samodejno.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Več o tem si je mogoče prebrati <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">na straneh pomoči</a>.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Več o tem si je mogoče prebrati <a href="https://autocrypt.org/">na straneh pomoči</a>.</string>
     <string name="general_settings_title">Splošne nastavitve</string>
-    <string name="dialog_openkeychain_info_title">Ni nameščenega programa OpenPGP</string>
-    <string name="dialog_openkeychain_info_install">Namesti</string>
     <string name="account_settings_crypto_encrypt_subject">Šifriraj zadeve sporočila</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Nekateri odjemalci funkcije morda ne podpirajo</string>
     <string name="toast_account_not_found">Notranja napaka: neveljaven račun!</string>
@@ -877,12 +871,10 @@
     <string name="save_attachment_action">Shrani priponko</string>
     <string name="volume_navigation_title_short">Navigacija s tipko za glasnost</string>
     <string name="push_notification_grant_alarm_permission">Tapnite za odobritev dovoljenja.</string>
-    <string name="dialog_openkeychain_info_text">Aplikacija OpenKeychain je potrebna za omogočanje podpore za šifriranje od konca do konca.</string>
     <string name="settings_ui_telemetry_description">Z Mozillo deli podatke o zmogljivosti, uporabi, strojni opremi in prilagajanju tega programa z namenom izboljšanja Thunderbirda</string>
     <string name="volume_navigation_summary">V pogledu sporočil se med sporočili pomikajte z gumboma za glasnost</string>
     <string name="settings_list_action_support">Podprite <xliff:g id="app_name">%s</xliff:g></string>
     <string name="push_info_notification_explanation_text">Ko uporabljate potisna sporočila, <xliff:g id="app_name">%1$s</xliff:g> vzdržuje povezavo s poštnim strežnikom. Android zahteva prikaz obvestila, ko je aplikacija aktivna v ozadju. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
-    <string name="about_app_authors_thunderbird">Thunderbirdova mobilna ekipa</string>
     <string name="expand_content_description">Razširi</string>
     <string name="dialog_confirm_empty_spam_title">Potrdite izpraznitev neželene pošte</string>
     <string name="dialog_confirm_empty_spam_message">Ali želite izprazniti mapo z neželeno pošto?</string>

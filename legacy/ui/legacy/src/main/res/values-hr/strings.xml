@@ -2,10 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
-    <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 Šetač Pasa</string>
-    <string name="app_license">Apache Licenca, Verzija 2.0</string>
     <string name="about_libraries">Knjižnice</string>
     <string name="license">Licenca</string>
     <!--Displayed in a "snack bar" at the bottom of the screen when the app was updated.-->
@@ -677,10 +673,8 @@
     <string name="openpgp_enabled_error_back">Natrag</string>
     <string name="openpgp_enabled_error_disable">Onemogući šifriranje</string>
     <string name="openpgp_encryption">OpenPGP šifriranje</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Možete <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">kliknuti ovdje</a> da saznate više.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Možete <a href="https://autocrypt.org/">kliknuti ovdje</a> da saznate više.</string>
     <string name="general_settings_title">Opća podešavanja</string>
-    <string name="dialog_openkeychain_info_title">Nema intalirane OpenPGP aplikacije</string>
-    <string name="dialog_openkeychain_info_install">Instaliraj</string>
     <string name="account_settings_crypto_encrypt_subject">Šifriraj subjekte poruke</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Možda nije podržano od strane nekih primaoca</string>
     <string name="toast_account_not_found">Interna greška: Nevažeći račun!</string>
@@ -744,7 +738,6 @@
     <string name="message_view_recipients_format">za <xliff:g id="recipients">%s</xliff:g></string>
     <string name="general_settings_post_remove_action_title">Nakon brisanja ili premještanja poruke</string>
     <string name="general_settings_post_remove_action_show_next_message">Prikaži sljedeću poruku</string>
-    <string name="about_app_authors_thunderbird">Thunderbird mobilni tim</string>
     <string name="choose_folder_copy_title">Kopiraj u…</string>
     <string name="notification_certificate_error_public">Greška certifikata</string>
     <string name="notification_notify_error_title">Greška u obavijesti</string>
@@ -781,5 +774,4 @@
     <string name="about_project_title">Projekt otvorenog koda</string>
     <string name="about_website_title">Web stranica</string>
     <string name="get_help_title">Zatraži pomoć</string>
-    <string name="user_forum_title">Korisnički forum</string>
 </resources>

@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 hundatemjararnir</string>
     <string name="source_code">Grunnkóði</string>
-    <string name="app_license">Apache notkunarleyfi, útgáfa 2.0</string>
     <string name="about_project_title">Verkefni með opnum grunnkóða</string>
     <string name="about_website_title">Vefsvæði</string>
     <string name="get_help_title">Fá aðstoð</string>
-    <string name="user_forum_title">Spjallsvæði notenda</string>
     <string name="about_libraries">Aðgerðasöfn</string>
     <string name="license">Notkunarleyfi</string>
     <string name="changelog_title">Breytingaskrá</string>
@@ -760,10 +756,8 @@
     <string name="dialog_autocrypt_mutual_title">Autocrypt gagnkvæmni</string>
     <string name="dialog_autocrypt_mutual_description_1">Venjulega eru skilaboð dulrituð þegar það er sérstaklega valið, eða þegar dulrituðum skilaboðum er svarað.</string>
     <string name="dialog_autocrypt_mutual_description_2">Ef bæði sendandi og viðtakandi virkja gagnkvæman ham, er dulritun sjálfgefin.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Þú getur <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">smellt hér</a> til að fræðast betur um þetta.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Þú getur <a href="https://autocrypt.org/">smellt hér</a> til að fræðast betur um þetta.</string>
     <string name="general_settings_title">Almennar stillingar</string>
-    <string name="dialog_openkeychain_info_title">Ekkert OpenPGP-forrit er uppsett</string>
-    <string name="dialog_openkeychain_info_install">Setja upp</string>
     <string name="account_settings_crypto_encrypt_subject">Dulrita viðfangsefni skilaboða</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Er hugsanlega ekki stutt hjá sumum viðtakendum</string>
     <string name="toast_account_not_found">Innri villa: Ógildur aðgangur!</string>
@@ -855,10 +849,8 @@
     <string name="push_notification_state_alarm_permission_missing">Vantar heimild til að setja áminningar á áætlun</string>
     <string name="push_notification_grant_alarm_permission">Ýttu til að veita heimild.</string>
     <string name="about_title">Um <xliff:g id="app_name">%s</xliff:g></string>
-    <string name="dialog_openkeychain_info_text">Forritið OpenKeychain er nauðsynlegt til að virkja stuðning við enda-í-enda dulritun.</string>
     <string name="account_delete_dlg_instructions_fmt">Reikningurinn \"<xliff:g id="account">%1$s</xliff:g>\" verður fjarlægður úr <xliff:g id="app_name">%2$s</xliff:g>.</string>
     <string name="push_info_notification_explanation_text">Þegar ýti-tilkynningar eru notaðar, viðheldur <xliff:g id="app_name">%1$s</xliff:g> tengingu við póstþjóninn. Android krefst þess að birta tilkynningu um það á meðan forritið er enn virkt í bakgrunni. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
-    <string name="about_app_authors_thunderbird">Thunderbird Mobile teymið</string>
     <string name="settings_ui_telemetry_description">Deilir með Mozilla gögnum um afköst, notkun, vélbúnað og sérsníðingu þessa forrits til að hjálpa okkur að gera Thunderbird betra</string>
     <string name="folder_settings_notifications_label">Tilkynningar</string>
     <string name="folder_settings_push_label">Virkja ýti-samstillingu (push)</string>

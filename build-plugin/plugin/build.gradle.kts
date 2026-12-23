@@ -44,8 +44,6 @@ dependencies {
     implementation(libs.kotlinpoet)
     compileOnly(libs.kotlin.gradle.plugin.api)
 
-    implementation(plugin(libs.plugins.androidx.baselineprofile))
-
     testImplementation(gradleTestKit())
     testImplementation(libs.junit)
     testImplementation(libs.assertk)
@@ -66,15 +64,6 @@ tasks {
 
 gradlePlugin {
     plugins {
-        register("Badging") {
-            id = "net.thunderbird.gradle.plugin.app.badging"
-            implementationClass = "net.thunderbird.gradle.plugin.app.badging.BadgingPlugin"
-        }
-        register("Versioning") {
-            id = "net.thunderbird.gradle.plugin.app.versioning"
-            implementationClass = "net.thunderbird.gradle.plugin.app.versioning.VersioningPlugin"
-        }
-
         register("QualityCodeCoverage") {
             id = "net.thunderbird.gradle.plugin.quality.coverage"
             implementationClass = "net.thunderbird.gradle.plugin.quality.coverage.CodeCoveragePlugin"
@@ -98,14 +87,6 @@ gradlePlugin {
         register("PiiSafe") {
             id = "net.thunderbird.piisafe"
             implementationClass = "net.thunderbird.gradle.plugin.piisafe.PiiSafeGradleSubplugin"
-        }
-        register("BaselineProfileProducerAppPlugin") {
-            id = "net.thunderbird.baselineprofile.producer.app"
-            implementationClass = "net.thunderbird.gradle.plugin.app.baselineprofile.BaselineProfileProducerAppPlugin"
-        }
-        register("BaselineProfileConsumerAppPlugin") {
-            id = "net.thunderbird.baselineprofile.consumer.app"
-            implementationClass = "net.thunderbird.gradle.plugin.app.baselineprofile.BaselineProfileConsumerAppPlugin"
         }
     }
 }

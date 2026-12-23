@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 İt Gəzdirənlər</string>
     <string name="source_code">Mənbə kodu</string>
-    <string name="app_license">Apache Lisenziyası, Versiya 2.0</string>
     <string name="about_project_title">Açıq Mənbə Layihəsi</string>
     <string name="about_website_title">Veb sayt</string>
     <string name="get_help_title">Kömək al</string>
-    <string name="user_forum_title">İstifadəçi mərkəzi</string>
     <string name="about_libraries">Kitabxanalar</string>
     <string name="license">Lisenziya</string>
     <string name="changelog_title">Dəyişiklik jurnalı</string>
@@ -122,7 +118,6 @@
     <string name="send_alternate_action">Paylaş</string>
     <string name="send_alternate_chooser_title">Göndəricini seç</string>
     <string name="flag_action">Ulduz əlavə et</string>
-    <string name="about_app_authors_thunderbird">Thunderbird Mobile Komandası</string>
     <string name="move_action">Köçür</string>
     <string name="move_to_drafts_action">Qaralamalara köçür</string>
     <string name="refresh_folders_action">Qovluq siyahısını yenilə</string>

@@ -1,10 +1,12 @@
 plugins {
     id(ThunderbirdPlugins.App.androidCompose)
-    alias(libs.plugins.dependency.guard)
-    alias(libs.plugins.tb.app.badging)
-    alias(libs.plugins.tb.app.versioning)
-    alias(libs.plugins.tb.baselineprofile.consumer.app)
 }
+
+// The release key lives outside the repo and the cloud: ~/.secrets/courrier-android.jks, its
+// password in courrier-android.pass. Without them, release builds come out unsigned.
+val secrets = File(System.getProperty("user.home"), ".secrets")
+val releaseKey = File(secrets, "courrier-android.jks")
+val releasePassword = File(secrets, "courrier-android.pass")
 
 val testCoverageEnabled = providers
     .gradleProperty("testCoverageEnabled")
@@ -14,13 +16,15 @@ android {
     namespace = "com.fsck.k9"
 
     defaultConfig {
-        applicationId = "com.fsck.k9"
-        testApplicationId = "com.fsck.k9.tests"
+        applicationId = "local.courrier.android"
+        testApplicationId = "local.courrier.android.tests"
+        // Escale's theme and OpenPGP need Android 12.
+        minSdk = 31
 
-        versionCode = 39049
-        versionName = "26.1"
+        versionCode = providers.gradleProperty("VERSION_CODE").get().toInt()
+        versionName = providers.gradleProperty("VERSION_NAME").get()
 
-        buildConfigField("String", "CLIENT_INFO_APP_NAME", "\"K-9 Mail\"")
+        buildConfigField("String", "CLIENT_INFO_APP_NAME", "\"Courrier\"")
     }
 
     androidResources {
@@ -83,18 +87,22 @@ android {
     }
 
     signingConfigs {
-        createSigningConfig(project, SigningType.K9_RELEASE, isUpload = false)
+        if (releaseKey.exists() && releasePassword.exists()) {
+            create("release") {
+                storeFile = releaseKey
+                storePassword = releasePassword.readText().trim()
+                keyAlias = "courrier"
+                keyPassword = storePassword
+            }
+        }
     }
 
     buildTypes {
-        val isCI = providers.gradleProperty("ci")
-            .map(String::toBoolean)
-            .orElse(false)
         release {
-            signingConfig = signingConfigs.getByType(SigningType.K9_RELEASE)
+            signingConfig = signingConfigs.findByName("release")
 
-            isMinifyEnabled = !isCI.get()
-            isShrinkResources = !isCI.get()
+            isMinifyEnabled = true
+            isShrinkResources = true
 
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -109,19 +117,6 @@ android {
             enableAndroidTestCoverage = testCoverageEnabled
 
             isMinifyEnabled = false
-        }
-    }
-
-    flavorDimensions += listOf("app")
-    productFlavors {
-        create("foss") {
-            dimension = "app"
-            buildConfigField("String", "PRODUCT_FLAVOR_APP", "\"foss\"")
-        }
-
-        create("full") {
-            dimension = "app"
-            buildConfigField("String", "PRODUCT_FLAVOR_APP", "\"full\"")
         }
     }
 
@@ -158,13 +153,11 @@ dependencies {
     implementation(projects.feature.autodiscovery.api)
     implementation(projects.feature.account.settings.impl)
 
-    "fossImplementation"(projects.feature.funding.link)
-    "fullImplementation"(projects.feature.funding.googleplay)
+    implementation(projects.feature.funding.noop)
     implementation(projects.feature.migration.launcher.noop)
     implementation(projects.feature.onboarding.migration.noop)
     implementation(projects.feature.thundermail.api)
     implementation(projects.feature.thundermail.k9mail)
-    implementation(projects.feature.thundermail.api)
     implementation(projects.feature.telemetry.noop)
     implementation(projects.feature.widget.messageList)
     implementation(projects.feature.widget.messageListGlance)
@@ -172,6 +165,9 @@ dependencies {
     implementation(projects.feature.widget.unread)
 
     implementation(libs.androidx.work.runtime)
+    implementation(libs.jetbrains.compose.material3)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.jetbrains.compose.lifecycle.runtime)
 
     debugImplementation(projects.backend.demo)
     debugImplementation(projects.feature.autodiscovery.demo)
@@ -186,13 +182,6 @@ dependencies {
 
     testImplementation(libs.appauth)
     testImplementation(libs.robolectric)
-
-    baselineProfile(projects.appK9mail.benchmarks)
-}
-
-dependencyGuard {
-    configuration("fossReleaseRuntimeClasspath")
-    configuration("fullReleaseRuntimeClasspath")
 }
 
 codeCoverage {

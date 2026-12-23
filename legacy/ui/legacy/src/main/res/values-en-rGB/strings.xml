@@ -137,11 +137,8 @@
     <string name="copy_action">Copy</string>
     <string name="choose_folder_copy_title">Copy to…</string>
     <string name="remove_account_action">Remove account</string>
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="reply_action">Reply</string>
     <string name="show_headers_action">Show headers</string>
-    <string name="user_forum_title">User forum</string>
-    <string name="app_license">Apache Licence, Version 2.0</string>
     <string name="about_website_title">Website</string>
     <string name="get_help_title">Get help</string>
     <string name="changelog_loading_error">Couldn\'t load the changelog.</string>
@@ -644,7 +641,7 @@
     <string name="global_settings_show_contact_picture_label">Show contact pictures</string>
     <string name="account_settings_crypto_hide_sign_only_off">All signatures will be displayed</string>
     <string name="action_copy_email_address">Copy email address</string>
-    <string name="dialog_autocrypt_mutual_learn_more">You can <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">click here</a> to learn more.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">You can <a href="https://autocrypt.org/">click here</a> to learn more.</string>
     <string name="action_compose_message_to">Compose message to</string>
     <string name="crypto_no_provider_title">This email is encrypted</string>
     <string name="account_settings_remote_search_num_results_entries_500">500</string>
@@ -681,7 +678,6 @@
     <string name="locked_attach_unencrypted">This part was not encrypted, and may be insecure.</string>
     <string name="webview_empty_message">No text</string>
     <string name="openpgp_description_text1">Encrypting messages ensures they can be read by the recipient, and nobody else.</string>
-    <string name="dialog_openkeychain_info_install">Install</string>
     <string name="account_settings_remote_search_num_results_entries_25">25</string>
     <string name="switch_off">Off</string>
     <string name="crypto_msg_unencrypted_sign_revoked">but end-to-end key is revoked</string>
@@ -767,7 +763,6 @@
     <string name="account_settings_crypto_hide_sign_only_on">Only encrypted signatures will be displayed</string>
     <string name="preview_encrypted">*Encrypted*</string>
     <string name="enable_sign_only">Enable PGP Sign-Only</string>
-    <string name="dialog_openkeychain_info_title">No OpenPGP app installed</string>
     <string name="push_notification_state_wait_network">Sleeping until network is available</string>
     <string name="crypto_msg_encrypted_sign_error">but end-to-end data has errors</string>
     <string name="global_settings_splitview_mode_label">Show split-screen</string>
@@ -857,12 +852,10 @@
     <string name="error_crypto_provider_incompatible">Crypto provider uses incompatible version. Please check your settings!</string>
     <string name="openpgp_enabled_error_gotit">Got it</string>
     <string name="crypto_msg_encrypted_error">but there was a decryption error</string>
-    <string name="about_app_authors_thunderbird">Thunderbird Mobile Team</string>
     <string name="empty_spam_action">Empty Spam</string>
     <string name="about_title">About <xliff:g id="app_name">%s</xliff:g></string>
     <string name="account_delete_dlg_instructions_fmt">The account \"<xliff:g id="account">%1$s</xliff:g>\" will be removed from <xliff:g id="app_name">%2$s</xliff:g>.</string>
     <string name="save_attachment_action">Save attachment</string>
-    <string name="dialog_openkeychain_info_text">The app OpenKeychain is required to enable support for end-to-end encryption.</string>
     <string name="push_notification_state_alarm_permission_missing">Missing permission to schedule alarms</string>
     <string name="folder_list_show_hidden_folders">Show hidden folders</string>
     <string name="settings_ui_telemetry_description">Shares performance, usage, hardware and customisation data about this app with Mozilla to help us make Thunderbird better</string>

@@ -8,13 +8,11 @@
     <string name="settings_ui_data_collection">Деректер жинау</string>
     <string name="settings_ui_telemetry_title">Пайдалану және техникалық мәліметтер</string>
     <string name="source_code">Бастапқы коды</string>
-    <string name="app_license">Apache лицензиясы, 2.0 нұсқасы</string>
     <string name="about_website_title">Сайт</string>
     <string name="get_help_title">Көмек алу</string>
     <string name="authors">Авторлар</string>
     <string name="open_camera">Камераны ашу</string>
     <string name="attach_file">Файл қосу</string>
-    <string name="user_forum_title">Қолданушылар форумы</string>
     <string name="about_libraries">Кітапханалар</string>
     <string name="license">Лицензия</string>
     <string name="changelog_title">Өзгерістер журналы</string>
@@ -27,6 +25,4 @@
     <string name="camera_permission_denied">Камераға рұқсат берілмеді! Фото түсіру мүмкін емес</string>
     <string name="changelog_snackbar_text">Бұл шығарылымдағы жаңа мүмкіндіктерді біліңіз</string>
     <string name="account_delete_dlg_instructions_fmt">\"<xliff:g id="account">%1$s</xliff:g>\" есептік жазбасы <xliff:g id="app_name">%2$s</xliff:g> қолданбасынан жойылады.</string>
-    <string name="about_app_authors_thunderbird">Thunderbird мобильдік әзірлеу тобы</string>
-    <string name="about_app_authors_k9">K-9 ит серуендетушілері</string>
 </resources>

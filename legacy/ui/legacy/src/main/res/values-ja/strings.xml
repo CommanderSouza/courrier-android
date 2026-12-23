@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="source_code">ソースコード</string>
-    <string name="app_license">Apache License, Version 2.0</string>
     <string name="about_project_title">オープンソースプロジェクト</string>
     <string name="about_website_title">ウェブサイト</string>
     <string name="get_help_title">ヘルプ</string>
-    <string name="user_forum_title">ユーザーフォーラム</string>
     <string name="about_libraries">ライブラリー</string>
     <string name="license">ライセンス</string>
     <string name="changelog_title">更新履歴</string>
@@ -754,11 +750,8 @@
     <string name="dialog_autocrypt_mutual_title">Autocrypt Mutual (相互) モード</string>
     <string name="dialog_autocrypt_mutual_description_1">通常、メッセージは選択したときや、暗号化されたメッセージに返信するときに暗号化されます。</string>
     <string name="dialog_autocrypt_mutual_description_2">送信者と受信者の両方が Mutual (相互) モードを有効にすると、既定で暗号化が有効になります。</string>
-    <string name="dialog_autocrypt_mutual_learn_more">詳細は <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">ここをクリック</a> してください。</string>
+    <string name="dialog_autocrypt_mutual_learn_more">詳細は <a href="https://autocrypt.org/">ここをクリック</a> してください。</string>
     <string name="general_settings_title">一般設定</string>
-    <string name="dialog_openkeychain_info_title">OpenPGP アプリがインストールされていません</string>
-    <string name="dialog_openkeychain_info_install">インストール</string>
-    <string name="dialog_openkeychain_info_text">エンドツーエンド暗号化には OpenKeychain アプリが必要です。</string>
     <string name="account_settings_crypto_encrypt_subject">メッセージの件名を暗号化する</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">一部の受信者は対応していない可能性があります</string>
     <string name="toast_account_not_found">内部エラー: アカウントが無効です！</string>
@@ -851,7 +844,6 @@
     <string name="general_settings_post_mark_as_unread_action_return_to_list">メッセージ一覧に戻る</string>
     <string name="push_notification_grant_alarm_permission">タップして権限を付与してください。</string>
     <string name="push_notification_state_alarm_permission_missing">アラームを設定する権限がありません</string>
-    <string name="about_app_authors_thunderbird">Thunderbird Mobile Team</string>
     <string name="folder_settings_notifications_label">通知</string>
     <string name="settings_ui_data_collection">データ収集</string>
     <string name="settings_ui_telemetry_title">使用状況と技術データ</string>

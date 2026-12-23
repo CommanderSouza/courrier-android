@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">Người dắt chó K-9</string>
     <string name="source_code">Mã nguồn</string>
-    <string name="app_license">Giấy phép Apache, phiên bản 2.0</string>
     <string name="about_project_title">Dự án mã nguồn mở</string>
     <string name="about_website_title">Trang chủ</string>
     <string name="get_help_title">Trợ giúp</string>
-    <string name="user_forum_title">Diễn đàn người dùng</string>
     <string name="about_libraries">Thư viện</string>
     <string name="license">Giấy phép</string>
     <string name="changelog_title">Nhật kí sửa đổi</string>
@@ -634,8 +630,6 @@
     <string name="dialog_autocrypt_mutual_title">Chế độ tự động mã hóa song phương</string>
     <string name="account_settings_crypto_prefer_encrypt">Chế độ tự động mã hóa song phương</string>
     <string name="general_settings_title">Cài đặt chung</string>
-    <string name="dialog_openkeychain_info_title">Không có ứng dụng OpenPGP được cài đặt</string>
-    <string name="dialog_openkeychain_info_install">Cài đặt</string>
     <string name="ac_transfer_show_code">Hiển thị Mã Thiết lập</string>
     <string name="push_notification_state_initializing">Đang hình thành…</string>
     <string name="push_notification_state_listening">Đang đợi email mới</string>
@@ -815,7 +809,7 @@
     <string name="account_settings_crypto_hide_sign_only_off">Hiển thị tất cả chữ ký</string>
     <string name="openpgp_enabled_error_msg">Một số người nhận không hỗ trợ tích năng này!</string>
     <string name="dialog_autocrypt_mutual_description_1">Tin nhắn thường sẽ được mã hóa do lựa chọn, hoặc khi trả lời tin nhắn đã được mã hóa.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Bạn có thể <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">nhấn vào đây</a> để đọc thêm.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Bạn có thể <a href="https://autocrypt.org/">nhấn vào đây</a> để đọc thêm.</string>
     <string name="ac_transfer_msg_body">Tin nhắn này chứa tất cả thông tin để chuyển cài đặt Tự động mã hóa kèm với chìa khóa mật từ thiết bị ban đầu của bạn. Để thiết lập thiết bị mới cho Tự động mã hóa, hãy làm theo hướng dẫn hiển thị trên thiết bị mới. Bạn có thể giữ tin nhắn này làm dự phòng cho chìa khóa mật. Nếu bạn làm vạy, bạn nên viết lại mật khẩu và lưu giữ an toàn.</string>
     <string name="ac_transfer_error_send">Có lỗi xảy ra khi gửi tin nhắn. Hãy kiểm tra kết nối mạng và cấu hình máy chủ thư đi.</string>
     <string name="switch_off">Tắt</string>
@@ -851,13 +845,11 @@
     <string name="push_info_disable_push_text">Nếu bạn không cần thông báo tức thì về tin nhắn mới, bạn nên tắt tính năng Đẩy và sử dụng Thăm dò. Thăm dò kiểm tra thư mới theo định kỳ và không cần thông báo.</string>
     <string name="push_info_disable_push_action">Vô hiệu hóa Đẩy</string>
     <string name="account_delete_dlg_instructions_fmt">Tài khoản \"<xliff:g id="account">%1$s</xliff:g>\" sẽ bị loại khỏi <xliff:g id="app_name">%2$s</xliff:g>.</string>
-    <string name="dialog_openkeychain_info_text">Cần có ứng dụng OpenKeychain để hỗ trợ mã hóa đầu cuối.</string>
     <string name="push_info_notification_explanation_text">Khi sử dụng Push, <xliff:g id="app_name">%1$s</xliff:g> duy trì kết nối với máy chủ thư. Android yêu cầu hiển thị thông báo liên tục trong khi ứng dụng đang hoạt động ở chế độ nền. <xliff:g id="Optional_extends_explanation">%2$s</xliff:g></string>
     <string name="about_title">Giới thiệu về <xliff:g id="app_name">%s</xliff:g></string>
     <string name="save_attachment_action">Lưu đính kèm</string>
     <string name="volume_navigation_title_short">Điều hướng bằng nút âm lượng</string>
     <string name="volume_navigation_summary">Điều hướng giữa các tin nhắn bằng cách sử dụng các nút âm lượng trong phần xem tin nhắn</string>
-    <string name="about_app_authors_thunderbird">Đội ngũ Thunderbird cho Di Động</string>
     <string name="settings_ui_telemetry_description">Chia sẻ hiệu suất, việc sử dụng, phần cứng và dữ liệu tinh chỉnh về ứng dụng này với Mozilla để giúp chúng tôi cải thiện Thunderbird</string>
     <string name="folder_settings_sync_label">Bật đồng bộ</string>
     <string name="folder_settings_push_label">Bật đẩy</string>

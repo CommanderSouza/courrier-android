@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">„K-9“ šunų vedžiotojai</string>
     <string name="source_code">Pirminiai tekstai</string>
-    <string name="app_license">Apache licencija, versija 2.0</string>
     <string name="about_project_title">Atvirojo kodo projektas</string>
     <string name="about_website_title">Svetainė</string>
     <string name="get_help_title">Gauti pagalbos</string>
-    <string name="user_forum_title">Naudotojų forumas</string>
     <string name="about_libraries">Bibliotekos</string>
     <string name="license">Licencija</string>
     <string name="changelog_title">Pakeitimų sąrašas</string>
@@ -762,10 +758,8 @@
     <string name="dialog_autocrypt_mutual_title">Automatinio šifravimo abipusis režimas</string>
     <string name="dialog_autocrypt_mutual_description_1">Paprastai laiškai šifruojami pasirinktinai arba atsakant į užšifruotą laišką.</string>
     <string name="dialog_autocrypt_mutual_description_2">Jei ir siuntėjas, ir gavėjai įjungia abipusį režimą, šifravimas bus įjungtas pagal numatytuosius nustatymus.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Jūs galite <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">spausti čia</a> kad sužinoti daugiau.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Jūs galite <a href="https://autocrypt.org/">spausti čia</a> kad sužinoti daugiau.</string>
     <string name="general_settings_title">Bendri nustatymai</string>
-    <string name="dialog_openkeychain_info_title">Neįdiegta OpenPGP programa</string>
-    <string name="dialog_openkeychain_info_install">Įdiegti</string>
     <string name="account_settings_crypto_encrypt_subject">Užšifruoti laiškų temas</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Gali būti nepalaikoma kai kurių gavėjų</string>
     <string name="toast_account_not_found">Vidinė klaida: Netinkama paskyra!</string>
@@ -864,7 +858,6 @@
     <string name="background_work_notification_remove_account">Šalinama paskyra…</string>
     <string name="message_list_content_description_unread_prefix">neskaityti, %s</string>
     <string name="changelog_snackbar_button_text">Peržiūrėti</string>
-    <string name="about_app_authors_thunderbird">„Thunderbird Mobile“ komanda</string>
     <string name="settings_ui_telemetry_description">Bendrina su „Mozilla“ šios programos veikimo, naudojimo, aparatinės įrangos ir tinkinimo duomenis, kad padėtų mums tobulinti „Thunderbird“</string>
     <string name="account_delete_dlg_instructions_fmt">Paskyra \"<xliff:g id="account">%1$s</xliff:g>\" bus pašalinta iš „<xliff:g id="app_name">%2$s</xliff:g>“.</string>
     <string name="about_title">Apie „<xliff:g id="app_name">%s</xliff:g>“</string>
@@ -881,7 +874,6 @@
     <string name="open_camera">Atverti kamerą</string>
     <string name="attach_file">Prisegti failą</string>
     <string name="camera_permission_denied">Negautas leidimas naudoti kamerą! Nepavyko padaryti foto</string>
-    <string name="dialog_openkeychain_info_text">Norint naudoti visapusišką šifravimą reikalinga programa \"OpenKeychain\".</string>
     <string name="push_info_notification_explanation_text">Naudojant \"Push\", <xliff:g id="app_name">%1$s</xliff:g> palaiko ryšį su pašto serveriu. Android sistemai turi būti rodomas pranešimas kol programa veikia fone. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
     <string name="push_notification_state_alarm_permission_missing">Trūksta leidimo nustatyti pranešimus</string>
     <string name="push_notification_grant_alarm_permission">Paspauskite norėdami suteikti leidimą.</string>

@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="source_code">Cod ffynhonnell</string>
-    <string name="app_license">Trwydded Apache, Fersiwn 2.0</string>
     <string name="about_project_title">Project Cod Agored</string>
     <string name="about_website_title">Gwefan</string>
     <string name="get_help_title">Cael cymorth</string>
-    <string name="user_forum_title">Fforwm defnyddiwyr</string>
     <string name="about_libraries">Llyfrgelloedd</string>
     <string name="license">Trwydded</string>
     <string name="changelog_title">Log newidiadau</string>
@@ -769,10 +765,8 @@
     <string name="dialog_autocrypt_mutual_title">Modd cydawtogryptio</string>
     <string name="dialog_autocrypt_mutual_description_1">Fel arfer, bydd negeseuon yn cael eu hamgryptio trwy ddewis, neu wrth ateb neges wedi\'i hamgryptio.</string>
     <string name="dialog_autocrypt_mutual_description_2">Os yw\'r anfonwr a\'r derbynnydd ill dau yn galluogi modd cyd-amgryptio, caiff amgryptiad ei alluogi.</string>
-    <string name="dialog_autocrypt_mutual_learn_more"><a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">Cliciwch yma</a> i ddysgu mwy.</string>
+    <string name="dialog_autocrypt_mutual_learn_more"><a href="https://autocrypt.org/">Cliciwch yma</a> i ddysgu mwy.</string>
     <string name="general_settings_title">Gosodiadau cyffredinol</string>
-    <string name="dialog_openkeychain_info_title">Does dim ap OpenPGP wedi\'i osod</string>
-    <string name="dialog_openkeychain_info_install">Gosod</string>
     <string name="account_settings_crypto_encrypt_subject">Amgryptio pynciau negeseuon</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Mae\'n bosib na fydd rhai derbynwyr yn ei gynnal</string>
     <string name="toast_account_not_found">Gwall mewnol: Cyfrif annilys!</string>
@@ -843,10 +837,8 @@
     <!--For unread messages the first line of a message list item is modified by this to improve the experience for people with screen readers.-->
 <string name="account_delete_dlg_instructions_fmt">Bydd y cyfrif \"<xliff:g id="account">%1$s</xliff:g>\" yn cael ei dynnu o <xliff:g id="app_name">%2$s</xliff:g>.</string>
     <string name="about_title">Ynghylch <xliff:g id="app_name">%s</xliff:g></string>
-    <string name="dialog_openkeychain_info_text">Mae angen ap OpenKeychain i gefnogi amgryptia o ben-i-ben.</string>
     <string name="push_info_notification_explanation_text">Pan yn defnyddi Gwrthio, mae <xliff:g id="app_name">%1$s</xliff:g> yn cynnal cysylltiad â\'r gweinydd gwe. Mae Android angen dangos hysbysiad parhau tra bod yr ap yn weithredol yn y cefndir. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
     <string name="open_camera">Agor Camera</string>
-    <string name="about_app_authors_thunderbird">Tîm Thunderbird Symudol</string>
     <string name="attach_file">Atodi ffeil</string>
     <string name="camera_permission_denied">Gwrthodwyd Caniatâd i\'r Camera! Methu cymryd llun</string>
     <string name="changelog_snackbar_button_text">Gweld</string>

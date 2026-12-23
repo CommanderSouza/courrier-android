@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 Autorid</string>
     <string name="source_code">Lähtekood</string>
-    <string name="app_license">Apache litsents, versioon 2.0</string>
     <string name="about_project_title">Avatud lähtekoodiga projekt</string>
     <string name="about_website_title">Veebisait</string>
     <string name="get_help_title">Abiteave</string>
-    <string name="user_forum_title">Foorum huvilistele</string>
     <string name="about_libraries">Teegid</string>
     <string name="license">Litsents</string>
     <string name="changelog_title">Muudatuste logi</string>
@@ -760,10 +756,8 @@
     <string name="dialog_autocrypt_mutual_title">Autocrypt-standardi kahepoolne režiim</string>
     <string name="dialog_autocrypt_mutual_description_1">Tavapäraselt krüptitakse kiri, kui sa sellise valiku teed või vastad krüptitud kirjale.</string>
     <string name="dialog_autocrypt_mutual_description_2">Kui kirja saatja ning saaja kasutavad Autocrypt-standardi kahepoolset režiimi, siis krüptimine on vaikimisi kasutusel.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Lisateavet <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">leiad siit</a>.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Lisateavet <a href="https://autocrypt.org/">leiad siit</a>.</string>
     <string name="general_settings_title">Üldseadistused</string>
-    <string name="dialog_openkeychain_info_title">OpenPGP rakendus paigaldamata</string>
-    <string name="dialog_openkeychain_info_install">Paigalda</string>
     <string name="account_settings_crypto_encrypt_subject">Krüpti ka kirja pealkiri</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Selline funktsionaalsus ei pruugi kõikide kirjasaajate puhul olla toetatud</string>
     <string name="toast_account_not_found">Sisemine viga: kõlbmatu konto!</string>
@@ -857,8 +851,6 @@
     <string name="account_delete_dlg_instructions_fmt">Kasutajakonto \"<xliff:g id="account">%1$s</xliff:g>\" kustutatakse <xliff:g id="app_name">%2$s</xliff:g>ist.</string>
     <string name="push_info_notification_explanation_text">Tõuketeenuste kasutamisel <xliff:g id="app_name">%1$s</xliff:g> hoiab töös ühendust e-posti serveriga. Kui rakendus on taustal pidevalt aktiivne, siis Android eeldab, et selle kohta kuvatakse pidevat teavitust. Lisateave: <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
     <string name="about_title">Teave <xliff:g id="app_name">%s</xliff:g>i kohta</string>
-    <string name="dialog_openkeychain_info_text">Läbiva krüptimise kasutamiseks on vajalik OpenKeychaini rakendus.</string>
-    <string name="about_app_authors_thunderbird">Thunderbirdi mobiilirakenduse arendustiim</string>
     <string name="folder_settings_notifications_label">Teavitused</string>
     <string name="settings_ui_data_collection">Andmete kogumine</string>
     <string name="settings_ui_telemetry_title">Üldine kasutus ja tehnilised andmed</string>

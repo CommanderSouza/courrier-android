@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">Het K-9-ontwikkelteam</string>
     <string name="source_code">Broncode</string>
-    <string name="app_license">Apache-licentie, versie 2.0</string>
     <string name="about_project_title">Openbroncodeproject</string>
     <string name="about_website_title">Website</string>
     <string name="get_help_title">Hulp verkrijgen</string>
-    <string name="user_forum_title">Gebruikersforum</string>
     <string name="about_libraries">Bibliotheken</string>
     <string name="license">Licentie</string>
     <string name="changelog_title">Wijzigingslogboek</string>
@@ -760,10 +756,8 @@
     <string name="dialog_autocrypt_mutual_title">Autocrypt wederzijdse modus</string>
     <string name="dialog_autocrypt_mutual_description_1">Berichten worden op verzoek versleuteld, of bij beantwoorden van een versleuteld bericht.</string>
     <string name="dialog_autocrypt_mutual_description_2">Als afzender en ontvanger de wederzijdse modus inschakelen, dan wordt standaard versleuteling ingesteld.</string>
-    <string name="dialog_autocrypt_mutual_learn_more"><a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">Klik hier</a> voor meer informatie.</string>
+    <string name="dialog_autocrypt_mutual_learn_more"><a href="https://autocrypt.org/">Klik hier</a> voor meer informatie.</string>
     <string name="general_settings_title">Algemene instellingen</string>
-    <string name="dialog_openkeychain_info_title">Geen OpenPGP-app geïnstalleerd</string>
-    <string name="dialog_openkeychain_info_install">Installeren</string>
     <string name="account_settings_crypto_encrypt_subject">Onderwerp van bericht versleutelen</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Mogelijk niet ondersteund door alle ontvangers</string>
     <string name="toast_account_not_found">Interne fout: Ongeldige account!</string>
@@ -854,11 +848,9 @@
     <string name="general_settings_post_mark_as_unread_action_return_to_list">Terug naar berichtenlijst</string>
     <string name="push_notification_state_alarm_permission_missing">Toestemming om alarmen te plannen ontbreekt</string>
     <string name="push_notification_grant_alarm_permission">Tik om toestemming te geven.</string>
-    <string name="dialog_openkeychain_info_text">De app OpenKeychain is vereist om ondersteuning voor end-to-end-encryptie mogelijk te maken.</string>
     <string name="account_delete_dlg_instructions_fmt">De account ‘<xliff:g id="account">%1$s</xliff:g>’ zal uit <xliff:g id="app_name">%2$s</xliff:g> worden verwijderd.</string>
     <string name="about_title">Over <xliff:g id="app_name">%s</xliff:g></string>
     <string name="push_info_notification_explanation_text">Bij gebruik van Push onderhoudt <xliff:g id="app_name">%1$s</xliff:g> een verbinding met de mailserver. Android vereist het doorlopend tonen van een melding als de app actief is op de achtergrond. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
-    <string name="about_app_authors_thunderbird">Thunderbird Mobile-team</string>
     <string name="folder_settings_notifications_label">Meldingen</string>
     <string name="settings_ui_telemetry_title">Gebruik en technische gegevens</string>
     <string name="settings_ui_data_collection">Gegevensverzameling</string>

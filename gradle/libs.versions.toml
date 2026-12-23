@@ -6,12 +6,10 @@
 #
 # When upgrading dependencies, please follow these steps:
 # 1. Update the version in this file.
-# 2. Run `./gradlew dependencyGuard` and check the output for any conflicts.
-# 3. Run `./gradlew build` and fix any issues.
-# 4. Run the app and check for any issues.
+# 2. Run `gradle build` and fix any issues.
+# 3. Run the app and check for any issues.
 
 [versions]
-androidBilling = "9.1.0"
 androidDesugar = "2.1.5"
 androidMaterial = "1.14.0"
 # AGP and tools should be updated together.
@@ -22,11 +20,11 @@ androidxActivity = "1.13.0"
 androidxAnnotation = "1.10.0"
 androidxAppCompat = "1.7.1"
 androidxAutofill = "1.3.0"
-androidxBenchmark = "1.5.0"
 androidxBiometric = "1.1.0"
-androidxCamera = "1.6.1"
 # https://developer.android.com/jetpack/compose/bom/bom-mapping
 androidxComposeBom = "2026.05.01"
+# Courrier: Material 3 Expressive, public from 1.5
+androidxComposeMaterial3 = "1.5.0"
 androidxConstraintLayout = "2.2.1"
 androidxCoordinatorLayout = "1.3.0"
 androidxCore = "1.18.0"
@@ -42,7 +40,6 @@ androidxNavigation = "2.9.8"
 androidxNavigationEvent = "1.0.1"
 androidxRecyclerView = "1.4.0"
 androidxPreference = "1.2.1"
-androidxProfileInstaller = "1.4.1"
 # Pinning on 1.1.0: The 1.2.0 caused the Message List RecyclerView
 # to get a stale state when navigating back from Message Reader.
 # Review again once a new version is released in case we didn't finish
@@ -53,7 +50,6 @@ androidxTestEspresso = "3.7.0"
 androidxTestExt = "1.3.0"
 androidxTestRules = "1.7.0"
 androidxTestRunner = "1.7.0"
-androidxTestUiAutomator = "2.4.0"
 androidxWebkit = "1.15.0"
 androidxWindow = "1.5.1"
 androidxWork = "2.11.2"
@@ -65,15 +61,12 @@ circleImageView = "3.1.0"
 clikt = "5.1.0"
 commonsIo = "2.22.0"
 dependencyCheckPlugin = "0.65.0"
-dependencyGuardPlugin = "0.5.0"
 detektPlugin = "2.0.0-alpha.6"
 detektPluginCompose = "0.6.8"
 fastAdapter = "5.7.0"
 fileKit = "0.16.0"
 forkhandlesBom = "2.25.6.0"
 glide = "4.16.0"
-gradle = "9.6.1"
-gradleSha256 = "61ba77b3ff7167e60962763eb4bae79db7120c189b9544358d0ade3c1e712a83"
 icu4j = "78.3"
 javaDiffUtils = "4.17"
 jcipAnnotations = "1.0"
@@ -116,7 +109,6 @@ minidns = "1.1.1"
 mockito = "5.24.0"
 mockitoKotlin = "6.4.0"
 moshi = "1.15.2"
-mozillaAndroidComponents = "145.0.1"
 jsonSchemaValidator = "3.0.8"
 okhttp = "5.5.1"
 okio = "3.18.2"
@@ -130,7 +122,6 @@ timber = "5.0.1"
 turbine = "1.2.1"
 uri = "0.0.21"
 xmlpull = "1.0"
-zxing = "3.5.4"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
@@ -138,11 +129,9 @@ android-library = { id = "com.android.library", version.ref = "androidGradlePlug
 android-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidGradlePlugin" }
 android-lint = { id = "com.android.lint", version.ref = "androidGradlePlugin" }
 android-test = { id = "com.android.test", version.ref = "androidGradlePlugin" }
-androidx-baselineprofile = { id = "androidx.baselineprofile", version.ref = "androidxBenchmark" }
 buildconfig = { id = "com.github.gmazzo.buildconfig", version.ref = "buildconfig" }
 compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlinBom" }
 dependency-check = { id = "com.github.ben-manes.versions", version.ref = "dependencyCheckPlugin" }
-dependency-guard = { id = "com.dropbox.dependency-guard", version.ref = "dependencyGuardPlugin" }
 detekt = { id = "dev.detekt", version.ref = "detektPlugin" }
 jetbrains-compose = { id = "org.jetbrains.compose", version.ref = "jetbrainsCompose" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlinBom" }
@@ -154,10 +143,6 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "kotlinKsp" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotlessPlugin" }
 
 # Build plugins
-tb-app-badging = { id = "net.thunderbird.gradle.plugin.app.badging" }
-tb-app-versioning = { id = "net.thunderbird.gradle.plugin.app.versioning" }
-tb-baselineprofile-producer-app = { id = "net.thunderbird.baselineprofile.producer.app" }
-tb-baselineprofile-consumer-app = { id = "net.thunderbird.baselineprofile.consumer.app" }
 tb-featureflag-root = { id = "net.thunderbird.gradle.plugin.featureflag.root" }
 tb-featureflag-library = { id = "net.thunderbird.gradle.plugin.featureflag.library" }
 tb-piisafe = { id = "net.thunderbird.piisafe" }
@@ -166,8 +151,6 @@ tb-quality-detekt = { id = "net.thunderbird.gradle.plugin.quality.detekt" }
 tb-quality-spotless = { id = "net.thunderbird.gradle.plugin.quality.spotless" }
 
 [libraries]
-android-billing = { module = "com.android.billingclient:billing", version.ref = "androidBilling" }
-android-billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "androidBilling" }
 android-desugar = { module = "com.android.tools:desugar_jdk_libs", version.ref = "androidDesugar" }
 android-desugar-nio = { module = "com.android.tools:desugar_jdk_libs_nio", version.ref = "androidDesugar" }
 android-material = { module = "com.google.android.material:material", version.ref = "androidMaterial" }
@@ -177,14 +160,10 @@ androidx-activity-compose = { module = "androidx.activity:activity-compose", ver
 androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "androidxAnnotation" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidxAppCompat" }
 androidx-autofill = { module = "androidx.autofill:autofill", version.ref = "androidxAutofill" }
-androidx-benchmark-macro-junit4 = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "androidxBenchmark" }
 androidx-biometric = { module = "androidx.biometric:biometric", version.ref = "androidxBiometric" }
-androidx-camera-core = { module = "androidx.camera:camera-core", version.ref = "androidxCamera" }
-androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "androidxCamera" }
-androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "androidxCamera" }
-androidx-camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "androidxCamera" }
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "androidxComposeBom" }
 androidx-compose-foundation = { module = "androidx.compose.foundation:foundation" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "androidxComposeMaterial3" }
 androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
 androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "androidxConstraintLayout" }
@@ -214,7 +193,6 @@ androidx-navigationevent = { module = "androidx.navigationevent:navigationevent"
 androidx-navigation-fragment = { module = "androidx.navigation:navigation-fragment", version.ref = "androidxNavigation" }
 androidx-navigation-ui = { module = "androidx.navigation:navigation-ui", version.ref = "androidxNavigation" }
 androidx-preference = { module = "androidx.preference:preference", version.ref = "androidxPreference" }
-androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "androidxProfileInstaller" }
 androidx-recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "androidxRecyclerView" }
 androidx-swiperefreshlayout = { module = "androidx.swiperefreshlayout:swiperefreshlayout", version.ref = "androidxSwiperefreshlayout" }
 androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
@@ -222,7 +200,6 @@ androidx-test-espresso-core = { module = "androidx.test.espresso:espresso-core",
 androidx-test-ext-junit-ktx = { module = "androidx.test.ext:junit-ktx", version.ref = "androidxTestExt" }
 androidx-test-rules = { module = "androidx.test:rules", version.ref = "androidxTestRules" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
-androidx-test-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "androidxTestUiAutomator" }
 androidx-webkit = { module = "androidx.webkit:webkit", version.ref = "androidxWebkit" }
 androidx-window = { module = "androidx.window:window", version.ref = "androidxWindow" }
 androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "androidxWork" }
@@ -314,8 +291,6 @@ mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
 mockito-kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockitoKotlin" }
 moshi = { module = "com.squareup.moshi:moshi", version.ref = "moshi" }
 moshi-kotlin-codegen = { module = "com.squareup.moshi:moshi-kotlin-codegen", version.ref = "moshi" }
-mozilla-components-glean = { module = "org.mozilla.components:service-glean", version.ref = "mozillaAndroidComponents" }
-mozilla-components-fetch-okhttp = { module = "org.mozilla.components:lib-fetch-okhttp", version.ref = "mozillaAndroidComponents" }
 networknt-jsonSchemaValidator = { module = "com.networknt:json-schema-validator", version.ref = "jsonSchemaValidator" }
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 okhttp-mockwebserver = { module = "com.squareup.okhttp3:mockwebserver", version.ref = "okhttp" }
@@ -337,7 +312,6 @@ timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 uri = { module = "com.eygraber:uri-kmp", version.ref = "uri" }
 xmlpull = { module = "com.github.cketti:xmlpull-extracted-from-android", version.ref = "xmlpull" }
-zxing = { module = "com.google.zxing:core", version.ref = "zxing" }
 
 [bundles]
 shared-tmc-components = [

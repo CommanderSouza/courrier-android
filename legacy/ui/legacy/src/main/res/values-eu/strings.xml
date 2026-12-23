@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 Txakur-paseatzaileak</string>
     <string name="source_code">Iturburu-kodea</string>
-    <string name="app_license">Apache lizentzia, 2.0 bertsioa</string>
     <string name="about_project_title">Kode Irekiko Proiektua</string>
     <string name="about_website_title">Webgunea</string>
     <string name="get_help_title">Lortu laguntza</string>
-    <string name="user_forum_title">Erabiltzaileen foroa</string>
     <string name="about_libraries">Liburutegiak</string>
     <string name="license">Lizentziak</string>
     <string name="changelog_title">Aldaketen egunkaria</string>
@@ -760,10 +756,8 @@
     <string name="dialog_autocrypt_mutual_title">Autocrypt aldebiko modua</string>
     <string name="dialog_autocrypt_mutual_description_1">Mezuak orokorrean zuk aukeratzean zifratzen dira, edo zifratutako mezu bati erantzutean.</string>
     <string name="dialog_autocrypt_mutual_description_2">Igorleak eta hartzaileak, biek gaitzen badute aldebiko modua, zifratzea lehenetsita gaituko da.</string>
-    <string name="dialog_autocrypt_mutual_learn_more"><a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">Klik hemen</a> gehiago ikasteko.</string>
+    <string name="dialog_autocrypt_mutual_learn_more"><a href="https://autocrypt.org/">Klik hemen</a> gehiago ikasteko.</string>
     <string name="general_settings_title">Ezarpen orokorrak</string>
-    <string name="dialog_openkeychain_info_title">Ez dago OpenPGP aplikaziorik instalatuta</string>
-    <string name="dialog_openkeychain_info_install">Instalatu</string>
     <string name="account_settings_crypto_encrypt_subject">Zifratu mezuen gaiak</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Hartzaile batzuk agian ez dute onartuko</string>
     <string name="toast_account_not_found">Barne errorea: kontu baliogabea!</string>
@@ -854,8 +848,6 @@
     <string name="general_settings_post_mark_as_unread_action_return_to_list">Itzuli mezu-zerrendara</string>
     <string name="push_notification_state_alarm_permission_missing">Alarmak programatzeko baimena falta da</string>
     <string name="push_notification_grant_alarm_permission">Sakatu baimena emateko.</string>
-    <string name="about_app_authors_thunderbird">Thunderbird Mobile taldea</string>
-    <string name="dialog_openkeychain_info_text">OpenKeychain aplikazioa beharrezkoa da muturretik muturrerako enkriptatzearen euskarria gaitzeko.</string>
     <string name="about_title"><xliff:g id="app_name">%s</xliff:g>ri buruz</string>
     <string name="push_info_notification_explanation_text">Push erabiltzean, <xliff:g id="app_name">%1$s</xliff:g>-k posta-zerbitzariarekin konexioa mantentzen du. Android-ek etengabeko jakinarazpena bistaratzea eskatzen du aplikazioa atzeko planoan aktibo dagoen bitartean. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
     <string name="account_delete_dlg_instructions_fmt">\"<xliff:g id="account">%1$s</xliff:g>\" kontua <xliff:g id="app_name">%2$s</xliff:g>tik kenduko da.</string>

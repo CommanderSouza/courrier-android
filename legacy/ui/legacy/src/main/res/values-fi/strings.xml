@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="source_code">Lähdekoodi</string>
-    <string name="app_license">Apache-lisenssi, versio 2.0</string>
     <string name="about_project_title">Avoimen lähdekoodin projekti</string>
     <string name="about_website_title">Verkkosivusto</string>
     <string name="get_help_title">Tuki</string>
-    <string name="user_forum_title">Käyttäjäfoorumi</string>
     <string name="about_libraries">Kirjastot</string>
     <string name="license">Lisenssi</string>
     <string name="changelog_title">Muutosloki</string>
@@ -760,10 +756,8 @@
     <string name="dialog_autocrypt_mutual_title">Automattisen salauksen kahdenkeskeinen tila</string>
     <string name="dialog_autocrypt_mutual_description_1">Viestit salataan normaalisti valinnan mukaan, tai kun vastataan salattuun viestiin.</string>
     <string name="dialog_autocrypt_mutual_description_2">Jos sekä lähettäjä että vastaanottaja ottavat käyttöön kahdenkeskeisen tilan, salaus otetaan käyttöön oletusarvoisesti.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Voit <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">napauttaa tästä</a> saadaksesi lisätietoja.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Voit <a href="https://autocrypt.org/">napauttaa tästä</a> saadaksesi lisätietoja.</string>
     <string name="general_settings_title">Yleiset asetukset</string>
-    <string name="dialog_openkeychain_info_title">OpenPGP-sovellusta ei ole asennettu</string>
-    <string name="dialog_openkeychain_info_install">Asenna</string>
     <string name="account_settings_crypto_encrypt_subject">Salaa viestien aiheet</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Ei välttämättä tuettu kaikkien vastaanottajien osalta</string>
     <string name="toast_account_not_found">Sisäinen virhe: virheellinen tili!</string>
@@ -852,7 +846,6 @@
     <string name="general_settings_post_mark_as_unread_action_stay">Pysy nykyisessä viestissä</string>
     <string name="general_settings_post_mark_as_unread_action_title">Kun viesti on merkitty lukemattomaksi</string>
     <string name="general_settings_post_mark_as_unread_action_return_to_list">Palaa viestiluetteloon</string>
-    <string name="about_app_authors_thunderbird">Sovelluksen mobiilitiimi</string>
     <string name="save_attachment_action">Tallenna liite</string>
     <string name="folder_settings_notifications_label">Ilmoitukset</string>
     <string name="empty_spam_action">Tyhjennä roskaposti</string>
@@ -865,7 +858,6 @@
     <string name="folder_settings_push_label">Ota työntö käyttöön</string>
     <string name="account_delete_dlg_instructions_fmt">Tili \\<xliff:g id="account">%1$s</xliff:g>\" poistetaan <xliff:g id="app_name">%2$s</xliff:g>:sta.</string>
     <string name="expand_content_description">Laajenna</string>
-    <string name="dialog_openkeychain_info_text">OpenKeychain-sovellus vaaditaan päästä-päähän-salauksen tuen mahdollistamiseksi.</string>
     <string name="dialog_confirm_empty_spam_message">Haluatko tyhjentää roskapostikansion?</string>
     <string name="push_info_notification_explanation_text">Työnnä-toimintoa käytettäessä <xliff:g id="app_name">%1$s</xliff:g> ylläpitää yhteyttä sähköpostipalvelimeen. Android vaatii jatkuvan ilmoituksen näyttämistä, kun sovellus on aktiivinen taustalla. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
     <string name="push_notification_state_alarm_permission_missing">Puuttuva lupa hälytysten ajoittamiseksi</string>

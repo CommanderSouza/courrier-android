@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 遛狗人</string>
     <string name="source_code">源代码</string>
-    <string name="app_license">Apache License, Version 2.0</string>
     <string name="about_project_title">开源项目</string>
     <string name="about_website_title">网站</string>
     <string name="get_help_title">获取帮助</string>
-    <string name="user_forum_title">用户论坛</string>
     <string name="about_libraries">库</string>
     <string name="license">许可</string>
     <string name="changelog_title">更新日志</string>
@@ -754,10 +750,8 @@
     <string name="dialog_autocrypt_mutual_title">Autocrypt 相互模式</string>
     <string name="dialog_autocrypt_mutual_description_1">邮件通常会根据选择进行加密，或者在回复加密邮件时进行加密。</string>
     <string name="dialog_autocrypt_mutual_description_2">如果发件人和收件人均启用了相互模式，加密默认会被启用。</string>
-    <string name="dialog_autocrypt_mutual_learn_more">您可以 <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">点击此处</a> 了解详情。</string>
+    <string name="dialog_autocrypt_mutual_learn_more">您可以 <a href="https://autocrypt.org/">点击此处</a> 了解详情。</string>
     <string name="general_settings_title">常规设置</string>
-    <string name="dialog_openkeychain_info_title">未安装 OpenPGP 应用</string>
-    <string name="dialog_openkeychain_info_install">安装</string>
     <string name="account_settings_crypto_encrypt_subject">加密邮件主题</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">部分收件人可能不支持</string>
     <string name="toast_account_not_found">内部错误：账号无效！</string>
@@ -850,9 +844,7 @@
     <string name="push_notification_grant_alarm_permission">点按即可授予权限。</string>
     <string name="account_delete_dlg_instructions_fmt">账号“<xliff:g id="account">%1$s</xliff:g>”将从 <xliff:g id="app_name">%2$s</xliff:g> 中移除。</string>
     <string name="about_title">关于 <xliff:g id="app_name">%s</xliff:g></string>
-    <string name="dialog_openkeychain_info_text">启用对端到端加密的支持需要使用 OpenKeychain。</string>
     <string name="push_info_notification_explanation_text">使用推送功能时，<xliff:g id="app_name">%1$s</xliff:g> 会保持与邮件服务器的连接。Android 要求在应用处于后台活动状态时显示持续通知。<xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
-    <string name="about_app_authors_thunderbird">Thunderbird 移动版团队</string>
     <string name="folder_settings_notifications_label">通知</string>
     <string name="settings_ui_data_collection">数据收集</string>
     <string name="settings_ui_telemetry_title">使用情况和技术数据</string>

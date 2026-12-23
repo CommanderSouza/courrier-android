@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 Ходаки з Собаками</string>
     <string name="source_code">Програмний код</string>
-    <string name="app_license">Ліцензія Apache, Версія 2.0</string>
     <string name="about_project_title">Проєкт з Відкритим Кодом</string>
     <string name="about_website_title">Вебсайт</string>
     <string name="get_help_title">Отримати допомогу</string>
-    <string name="user_forum_title">Форум користувача</string>
     <string name="about_libraries">Бібліотеки</string>
     <string name="license">Ліцензія</string>
     <string name="changelog_title">Журнал змін</string>
@@ -772,10 +768,8 @@
     <string name="dialog_autocrypt_mutual_title">Автоматичне шифрування у режимі взаємності</string>
     <string name="dialog_autocrypt_mutual_description_1">Повідомлення усталено шифруватимуться за вашим вибором або під час відповіді на зашифроване повідомлення.</string>
     <string name="dialog_autocrypt_mutual_description_2">Якщо обидва, відправник і адресат увімкнуть режим взаємності, по стандарту шифрування буде увімкнене.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Ви можете <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">натиснути сюди</a>, щоб дізнатися більше.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Ви можете <a href="https://autocrypt.org/">натиснути сюди</a>, щоб дізнатися більше.</string>
     <string name="general_settings_title">Загальні налаштування</string>
-    <string name="dialog_openkeychain_info_title">Не встановлено OpenPGP-застосунку</string>
-    <string name="dialog_openkeychain_info_install">Установити</string>
     <string name="account_settings_crypto_encrypt_subject">Шифрувати теми повідомлень</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Може не підтримуватися деякими адресатами</string>
     <string name="toast_account_not_found">Внутрішня помилка: Не валідний обліковий запис!</string>
@@ -854,7 +848,6 @@
     <string name="general_settings_post_remove_action_show_previous_message">Показувати попереднє повідомлення</string>
     <string name="general_settings_post_remove_action_show_next_message">Показувати наступне повідомлення</string>
     <string name="general_settings_post_remove_action_title">Після видалення або переміщення повідомлення</string>
-    <string name="about_app_authors_thunderbird">Команда Thunderbird Mobile</string>
     <string name="folder_settings_notifications_label">Сповіщення</string>
     <string name="folder_settings_push_label">Увімкнути Push</string>
     <string name="settings_ui_data_collection">Збір даних</string>
@@ -864,7 +857,6 @@
     <string name="folder_settings_visible_label">Показати теку</string>
     <string name="settings_list_action_support">Підтримка <xliff:g id="app_name">%s</xliff:g></string>
     <string name="account_delete_dlg_instructions_fmt">Обліковий запис\"<xliff:g id="account">%1$s</xliff:g>\" буде вилучено з <xliff:g id="app_name">%2$s</xliff:g>.</string>
-    <string name="dialog_openkeychain_info_text">Застосунок OpenKeychain необхідний для увімкнення підтримки наскрізного шифрування.</string>
     <string name="push_notification_state_alarm_permission_missing">Відсутній дозвіл на планування оповіщень</string>
     <string name="push_notification_grant_alarm_permission">Натисніть, щоб надати дозвіл.</string>
     <string name="push_info_notification_explanation_text">Коли використовується Push, <xliff:g id="app_name">%1$s</xliff:g> підтримує з\'єднання з поштовим сервером. Android вимагає відображення поточного сповіщення під час фонової роботи застосунку. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>

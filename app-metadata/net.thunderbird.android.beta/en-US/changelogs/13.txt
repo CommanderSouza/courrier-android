@@ -1,2 +1,0 @@
-Thunderbird for Android version 10.0b2, based on K-9 Mail. Changes include:
-- Restrict displaying message search results to internal and system usages

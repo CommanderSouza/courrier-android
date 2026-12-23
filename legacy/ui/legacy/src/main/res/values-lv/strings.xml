@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 Suņu staidzinātāji</string>
     <string name="source_code">Pirmkods</string>
-    <string name="app_license">Apache licence, Versija 2.0</string>
     <string name="about_project_title">Atklātā koda projekts</string>
     <string name="about_website_title">Tīmekļvietne</string>
     <string name="get_help_title">Saņemt palīdzību</string>
-    <string name="user_forum_title">Lietotāju forums</string>
     <string name="about_libraries">Vārdnīcas</string>
     <string name="license">Licence</string>
     <string name="changelog_title">Izmaiņu žurnāls</string>
@@ -766,10 +762,8 @@
     <string name="dialog_autocrypt_mutual_title">Savstarpējas automātiskas šifrēšanas režīms</string>
     <string name="dialog_autocrypt_mutual_description_1">Ziņu šifrēšana darbosies, kad izvēlēta vai atbildot uz šifrētu vēstuli.</string>
     <string name="dialog_autocrypt_mutual_description_2">Ja gan nosūtītājs, gan saņēmējs būs iestatījuši savstarpēju šifrēšanas režīmu, šifrēšana tiks iespējota&amp;izmantota automātiski.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Šeit <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">noklikšķinot</a>, varat uzzināt ko vairāk.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Šeit <a href="https://autocrypt.org/">noklikšķinot</a>, varat uzzināt ko vairāk.</string>
     <string name="general_settings_title">Vispārējie iestatījumi</string>
-    <string name="dialog_openkeychain_info_title">OpenPGP lietotne nav instalēta</string>
-    <string name="dialog_openkeychain_info_install">Instalēt</string>
     <string name="account_settings_crypto_encrypt_subject">Šifrēt ziņu tematus</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Daži saņēmēji to, iespējams, neatbalsta</string>
     <string name="toast_account_not_found">Iekšējā kļūda: Nederīgs konts!</string>
@@ -857,10 +851,8 @@
     <string name="background_work_notification_remove_account">Dzēš kontu…</string>
     <string name="push_notification_grant_alarm_permission">Pieskarieties, lai piešķirtu atļauju.</string>
     <string name="general_settings_post_mark_as_unread_action_stay">Palieciet pie pašreizējā ziņojuma</string>
-    <string name="about_app_authors_thunderbird">Thunderbird mobilā komanda</string>
     <string name="general_settings_post_mark_as_unread_action_return_to_list">Atgriezties uz ziņojumu sarakstu</string>
     <string name="push_notification_state_alarm_permission_missing">Trūkst atļaujas ieplānot trauksmes signālus</string>
-    <string name="dialog_openkeychain_info_text">Lai iespējotu atbalstu pilnīgai šifrēšanai, ir nepieciešama lietotne OpenKeychain.</string>
     <string name="folder_settings_notifications_label">Paziņojumi</string>
     <string name="folder_settings_push_label">Iespējot Push</string>
     <string name="settings_ui_data_collection">Datu vākšana</string>

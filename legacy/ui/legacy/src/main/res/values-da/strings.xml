@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="source_code">Kildekode</string>
-    <string name="app_license">Apache licens, version 2.0</string>
     <string name="about_project_title">Opensource Projekt</string>
     <string name="about_website_title">Websted</string>
     <string name="get_help_title">Få hjælp</string>
-    <string name="user_forum_title">Bruger forum</string>
     <string name="about_libraries">Biblioteker</string>
     <string name="license">Licens</string>
     <string name="changelog_title">Ændringslog</string>
@@ -756,10 +752,8 @@
     <string name="dialog_autocrypt_mutual_title">Autokrypter gensidig tilstand</string>
     <string name="dialog_autocrypt_mutual_description_1">Meddelelser bliver normalt krypteret efter eget valg, eller når der besvares en krypteret meddelelse.</string>
     <string name="dialog_autocrypt_mutual_description_2">Hvis både afsender og modtagere aktiverer gensidig tilstand, vil kryptering som standard blive aktiveret.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Du kan <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">klikke her</a> for at lære mere.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Du kan <a href="https://autocrypt.org/">klikke her</a> for at lære mere.</string>
     <string name="general_settings_title">Generelt</string>
-    <string name="dialog_openkeychain_info_title">Intet OpenPGP program installeret</string>
-    <string name="dialog_openkeychain_info_install">Installere</string>
     <string name="account_settings_crypto_encrypt_subject">Kryptér besked emner</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Understøttes ikke af alle modtagere</string>
     <string name="toast_account_not_found">Intern fejl: Ugyldig konto!</string>

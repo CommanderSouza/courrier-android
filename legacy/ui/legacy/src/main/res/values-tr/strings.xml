@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 Köpek Gezdiricileri</string>
     <string name="source_code">Kaynak kodu</string>
-    <string name="app_license">Apache Lisansı, Sürüm 2.0</string>
     <string name="about_project_title">Açık Kaynak Projesi</string>
     <string name="about_website_title">Web sitesi</string>
     <string name="get_help_title">Yardım al</string>
-    <string name="user_forum_title">Kullanıcı forumu</string>
     <string name="about_libraries">Kitaplıklar</string>
     <string name="license">Lisans</string>
     <string name="changelog_title">Değişiklik günlüğü</string>
@@ -746,10 +742,8 @@
     <string name="dialog_autocrypt_mutual_title">Autocrypt karşılıklı kipi</string>
     <string name="dialog_autocrypt_mutual_description_1">Normalde iletiler seçilerek veya şifrelenmiş bir iletiyi yanıtlarken şifrelenecektir.</string>
     <string name="dialog_autocrypt_mutual_description_2">Hem gönderen hem de alıcının karşılıklı kipi etkinse şifreleme varsayılan olarak etkinleştirilir.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Daha fazla bilgi almak için <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">buraya tıklayabilirsiniz</a> .</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Daha fazla bilgi almak için <a href="https://autocrypt.org/">buraya tıklayabilirsiniz</a> .</string>
     <string name="general_settings_title">Genel ayarlar</string>
-    <string name="dialog_openkeychain_info_title">Yüklenmiş OpenPGP uygulaması yok</string>
-    <string name="dialog_openkeychain_info_install">Yükle</string>
     <string name="account_settings_crypto_encrypt_subject">İleti konularını şifrele</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Bazı alıcılar tarafından desteklenmeyebilir</string>
     <string name="toast_account_not_found">İç hata: Geçersiz hesap!</string>
@@ -856,8 +850,6 @@
     <string name="account_delete_dlg_instructions_fmt">\"<xliff:g id="account">%1$s</xliff:g>\" hesabı <xliff:g id="app_name">%2$s</xliff:g> uygulamasından kaldırılacak.</string>
     <string name="about_title"><xliff:g id="app_name">%s</xliff:g> Hakkında</string>
     <string name="push_info_notification_explanation_text">Anında ilet kullanılırken <xliff:g id="app_name">%1$s</xliff:g>, e-posta sunucusuyla bağlantıyı sürdürür. Uygulama arka planda etkin durumdayken Android\'in sürekli bir bildirim görüntülemesi gerekir. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
-    <string name="dialog_openkeychain_info_text">Uçtan uca şifreleme desteğini etkinleştirmek için OpenKeychain uygulaması gereklidir.</string>
-    <string name="about_app_authors_thunderbird">Thunderbird Mobil Ekibi</string>
     <string name="folder_settings_notifications_label">Bildirimler</string>
     <string name="settings_ui_telemetry_title">Kullanım verileri ve teknik veriler</string>
     <string name="settings_ui_data_collection">Veri toplama</string>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="about_app_authors_k9">Quelle è quelli di u K-9 storicu</string>
     <string name="about_project_title">Prughjettu à codice di fonte apertu</string>
     <string name="about_website_title">Situ web</string>
     <string name="get_help_title">Ottene aiutu</string>
@@ -38,8 +37,6 @@
     <string name="search_everywhere_action">Ricercà dapertuttu</string>
     <string name="search_results">Risultati di a ricerca</string>
     <string name="new_messages_title">Messaghji novi</string>
-    <string name="app_license">Licenza Apache, versione 2.0</string>
-    <string name="user_forum_title">Foru di l’utilizatori</string>
     <string name="about_libraries">Bibliuteche</string>
     <string name="license">Licenza</string>
     <string name="changelog_loading_error">Impussibule di caricà u ghjurnale di i cambiamenti.</string>
@@ -681,9 +678,8 @@
     <string name="openpgp_enabled_error_disable">Disattivà a cifratura</string>
     <string name="openpgp_encryption">Cifratura OpenPGP</string>
     <string name="dialog_autocrypt_mutual_title">Modu mutuale di cifratura autumatica</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Pudete <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">tuccà quì</a> per sapene di più.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Pudete <a href="https://autocrypt.org/">tuccà quì</a> per sapene di più.</string>
     <string name="general_settings_title">Parametri generali</string>
-    <string name="dialog_openkeychain_info_install">Installà</string>
     <string name="account_settings_crypto_encrypt_subject">Cifrà u sughjettu di i messaghji</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Què puderia ùn esse micca accettatu da certi destinatarii</string>
     <string name="toast_openpgp_provider_error">Sbagliu di cunnessione à %s !</string>
@@ -727,7 +723,6 @@
     <string name="error_sign_only_no_encryption">A cifratura hè indispunibule in u modu « sign-only » !</string>
     <string name="account_settings_crypto_prefer_encrypt">Modu mutuale di cifratura autumatica</string>
     <string name="dialog_autocrypt_mutual_description_2">S’è u speditore è i destinatarii attivanu u modu mutuale, a cifratura serà attivata in modu predefinitu.</string>
-    <string name="dialog_openkeychain_info_title">Alcuna appiecazione OpenPGP ùn hè installata</string>
     <string name="ac_transfer_intro">Un messaghju di cunfigurazione Autocrypt sparte in modu sicuru a vostra cunfigurazione da un capu à l’altru cù d’altri apparechji.</string>
     <string name="ac_transfer_will_be_sent">U messaghju serà mandatu à u vostru indirizzu :</string>
     <string name="ac_transfer_msg_body">Stu messaghju cuntene tutte l’infurmazioni per trasferisce in modu sicuru i vostri parametri Autocrypt è a vostra chjave sicreta da u vostru apparechju d’origine. Per cunfigurà u vostru apparechju novu per Autocrypt, ci vole à seguità l’istruzzioni chì duverianu esse prisentate da u vostru apparechju novu. Pudete cunservà stu messaghju è impiegallu tale una salvaguardia di a vostra chjave sicreta. S’è vo vulete fà cusì, duveriate piglià nota di a parolla d’intesa è piazzalla in un locu sicuru.</string>
@@ -794,9 +789,7 @@
     <string name="background_work_notification_remove_account">Cacciatura di u contu…</string>
     <string name="account_delete_dlg_instructions_fmt">U contu \"<xliff:g id="account">%1$s</xliff:g>\" serà cacciatu da <xliff:g id="app_name">%2$s</xliff:g>.</string>
     <string name="push_info_notification_explanation_text">Quandu s’impiegheghja a catapughjata, <xliff:g id="app_name">%1$s</xliff:g> mantene una cunnessione à u servitore di messaghjeria. Android richiede l’affissera d’una nutificazione quandu l’appiecazione hè attiva in tacca di sfondulu. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
-    <string name="dialog_openkeychain_info_text">L’appiecazione OpenKeychain hè richiesta per permette l’adopru di a cifratura da un capu à l’altru.</string>
     <string name="about_title">Apprupositu di <xliff:g id="app_name">%s</xliff:g></string>
-    <string name="about_app_authors_thunderbird">A squadra Thunderbird Mobile</string>
     <string name="folder_settings_push_label">Attivà a catapughjata</string>
     <string name="folder_settings_sync_label">Attivà a sincrunizazione</string>
     <string name="folder_settings_notifications_label">Nutificazioni</string>

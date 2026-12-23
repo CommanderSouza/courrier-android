@@ -2,7 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="expand_content_description">Expandir</string>
     <string name="license">Licença</string>
-    <string name="app_license">Licença Apache, Versão 2.0</string>
     <string name="get_help_title">Obter ajuda</string>
     <string name="source_code">Código fonte</string>
     <string name="about_libraries">Bibliotecas</string>

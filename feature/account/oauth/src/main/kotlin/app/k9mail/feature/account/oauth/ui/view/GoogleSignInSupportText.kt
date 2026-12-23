@@ -14,7 +14,7 @@ import app.k9mail.feature.account.oauth.R
 import net.thunderbird.components.ui.bolt.atom.text.TextBodySmall
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
 
-private const val GOOGLE_OAUTH_SUPPORT_PAGE = "https://support.thunderbird.net/kb/gmail-thunderbird-android"
+private const val GOOGLE_OAUTH_SUPPORT_PAGE = "https://github.com/CommanderSouza/courrier-android#gmail-and-other-big-providers"
 
 @Composable
 internal fun GoogleSignInSupportText() {

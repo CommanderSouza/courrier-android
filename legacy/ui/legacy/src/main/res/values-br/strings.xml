@@ -2,10 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
-    <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">Ar bourmenerien K-9</string>
-    <string name="app_license">Lañvaz Apache, Handelv 2.0</string>
     <string name="about_libraries">Levraouegoù</string>
     <string name="license">Lañvaz</string>
     <!--Displayed in a "snack bar" at the bottom of the screen when the app was updated.-->
@@ -678,10 +674,8 @@
     <string name="dialog_autocrypt_mutual_title">Mod Autocrypt kenetre</string>
     <string name="dialog_autocrypt_mutual_description_1">Enrineget e vo ar c\'hemennadennoù dre zibab, pe en ur respont d\'ur gemennadenn enrineget.</string>
     <string name="dialog_autocrypt_mutual_description_2">M\'eo gweredekaet ar mod kenetre gant ar c\'haser hag an degemerer e vo gweredekaet an enrinegañ dre ziouer.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Gallout a rit klikañ <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">amañ</a>evit gouzout hiroc\'h.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Gallout a rit klikañ <a href="https://autocrypt.org/">amañ</a>evit gouzout hiroc\'h.</string>
     <string name="general_settings_title">Arventennoù hollek</string>
-    <string name="dialog_openkeychain_info_title">Arload OpenPGP staliet ebet</string>
-    <string name="dialog_openkeychain_info_install">Staliañ</string>
     <string name="account_settings_crypto_encrypt_subject">Enrinegañ danvez ar c\'hemennadennoù</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Gallout a ra bezañ anskor evit degemererien \'zo</string>
     <string name="toast_account_not_found">Fazi diabarzh: kont didalvoudek!</string>
@@ -726,8 +720,6 @@
     <string name="clipboard_label_email_address">Chomlec’h postel</string>
     <!--A user visible label for the name and email address copied to the clipboard-->
     <!--Might be displayed in a notification when deleting an account (in the background)-->
-    <!--For unread messages the first line of a message list item is modified by this to improve the experience for people with screen readers.-->
-    <string name="about_app_authors_thunderbird">Skipailh Thunderbird evit ardivinkoù hezoug</string>
     <string name="get_help_title">Bezañ skoazellet</string>
     <string name="changelog_loading_error">N\'eus ket bet gallet kargañ marilh ar c\'hemmoù.</string>
     <string name="changelog_recent_changes_title">Petra nevez</string>
@@ -735,7 +727,6 @@
     <string name="source_code">Kod tarzh</string>
     <string name="changelog_version_title">Stumm %s</string>
     <string name="about_project_title">Raktres digor e god tarzh</string>
-    <string name="user_forum_title">Forom an implijerien</string>
     <string name="changelog_title">Marilh ar c\'hemmoù</string>
     <string name="changelog_show_recent_changes">Diskouez ar c\'hemmoù diwezhañ goude hizivadenn an arload</string>
     <string name="changelog_snackbar_text">Taolit ur sell war ar pezh zo nevez er stumm-mañ</string>
@@ -791,7 +782,6 @@
     <string name="notification_notify_error_title">Fazi rebuzadur</string>
     <string name="account_settings_ignore_chat_messages_label">Leuskel kemennadennoù ar c\'haozeadennoù a-gostez</string>
     <string name="account_settings_ignore_chat_messages_summary">Na ziskouez ar rebuzadurioù evit kemennadennoù a zo en ur gaozeadenn dre bostel</string>
-    <string name="dialog_openkeychain_info_text">Dleout a rankit kaout an arload OpenKeychain evit merañ an enrinegañ penn-da-benn.</string>
     <string name="push_info_configure_notification_text">Android a ro an tu deoc\'h da guzhat ar rebuzadur-mañ avat.</string>
     <string name="unknown_sender">&lt;Dianav eo ar c\'haser&gt;</string>
     <string name="generic_loading_error">Degouezhet ez eus bet ur fazi en ur gargañ ar roadennoù</string>

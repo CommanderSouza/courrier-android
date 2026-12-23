@@ -5,7 +5,6 @@
     <!--Used in AndroidManifest.xml-->
     <!--Used in the about dialog-->
     <string name="source_code">קוד מקור</string>
-    <string name="app_license">רישיון Apache, גירסה 2.0</string>
     <string name="about_project_title">פרויקט קוד פתוח</string>
     <string name="about_libraries">ספריות</string>
     <string name="license">רישיון</string>
@@ -524,11 +523,8 @@
     <string name="clipboard_label_email_address">כתובת דוא\"ל</string>
     <!--A user visible label for the name and email address copied to the clipboard-->
     <!--Might be displayed in a notification when deleting an account (in the background)-->
-    <!--For unread messages the first line of a message list item is modified by this to improve the experience for people with screen readers.-->
-    <string name="about_app_authors_k9">Dog Walkers של K-9</string>
     <string name="about_website_title">אתר אינטרנט</string>
     <string name="get_help_title">עזרה</string>
-    <string name="user_forum_title">פורום משתמשים</string>
     <string name="edit_as_new_message_action">ערוך כהודעה חדשה</string>
     <string name="unsubscribe_action">ביטול הרשמה</string>
     <string name="status_loading_error">שגיאה בטעינת הודעה</string>
@@ -752,8 +748,7 @@
     <string name="disable_encryption">בטל הצפנה</string>
     <string name="dialog_autocrypt_mutual_description_1">הודעות בד\"כ יוצפנו לפי בחירה, או כאשר עונים להודעה מוצפנת.</string>
     <string name="dialog_autocrypt_mutual_description_2">אם גם השולח וגם הנמען מפעילים מצב הדדי (mutual mode), ההצפנה תהיה מופעלת כברירת מחדל.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">אפשר <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">ללחוץ כאן</a> כדי ללמוד עוד.</string>
-    <string name="dialog_openkeychain_info_install">התקן</string>
+    <string name="dialog_autocrypt_mutual_learn_more">אפשר <a href="https://autocrypt.org/">ללחוץ כאן</a> כדי ללמוד עוד.</string>
     <string name="account_settings_crypto_encrypt_subject">הצפן נושא הודעה</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">אולי לא נתמך ע\"י חלק מהנמענים</string>
     <string name="account_settings_open_notification_settings_messages_summary">הגדרת התראות עבור הודעות חדשות</string>
@@ -774,7 +769,6 @@
     <string name="unsigned_text_divider_label">טקסט לא חתום</string>
     <string name="openpgp_enabled_error_msg">חלק מהנמענים שנבחרו לא תומכים בתכונה הזאת!</string>
     <string name="openpgp_encryption">הצפנת OpenPGP</string>
-    <string name="dialog_openkeychain_info_title">לא מותקן יישומון OpenPGP</string>
     <string name="toast_account_not_found">שגיאה פנימית! חשבון לא חוקי!</string>
     <string name="account_settings_crypto_encrypt_all_drafts_off">הצפן טיוטות רק אם מופעלת הצפנה</string>
     <string name="account_settings_strip_signature_summary">חתימות יוסרו מהודעות מצוטטות</string>
@@ -870,8 +864,6 @@
     <string name="clipboard_label_name_and_email_address">שם וכתובת דוא\"ל</string>
     <string name="push_notification_state_alarm_permission_missing">חסרות הרשאות לתזמון התרעות</string>
     <string name="push_notification_grant_alarm_permission">לחצו למתן הרשאות.</string>
-    <string name="about_app_authors_thunderbird">קבוצת המובייל של Thunderbird</string>
-    <string name="dialog_openkeychain_info_text">האפליקציה OpenKeychain נחוצה על מנת לאפשר תמיכה בהצפנת קצה אל קצה.</string>
     <string name="account_delete_dlg_instructions_fmt">החשבון \"<xliff:g id="account">%1$s</xliff:g>\" יוסר מ <xliff:g id="app_name">%2$s</xliff:g>.</string>
     <string name="push_info_notification_explanation_text">כאשר משתמשים בדחיפה, <xliff:g id="app_name">%1$s</xliff:g> שומר על קשר עם שרת הדואר. אנדרואיד צורך הצגת התראה מתמשכת בזמן שהאפליקציה פועלת ברקע. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
     <string name="about_title">אודות <xliff:g id="app_name">%s</xliff:g></string>

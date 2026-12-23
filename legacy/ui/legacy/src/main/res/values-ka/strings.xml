@@ -2,10 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
-    <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
-    <string name="app_license">ლიცენზია: Apache, ვერსია 2.0</string>
     <string name="about_libraries">ბიბლიოთეკები</string>
     <string name="license">ლიცენზია</string>
     <!--Displayed in a "snack bar" at the bottom of the screen when the app was updated.-->
@@ -448,8 +444,6 @@
     <string name="account_settings_crypto_prefer_encrypt">ორმხრივი ავტოშიფრაციის რეჟიმი</string>
     <string name="dialog_autocrypt_mutual_title">ორმხრივი ავტოშიფრაციის რეჟიმი</string>
     <string name="general_settings_title">ზოგადი პარამეტრები</string>
-    <string name="dialog_openkeychain_info_title">OpenPGP აპი არ არის დაყენებული</string>
-    <string name="dialog_openkeychain_info_install">დაყენება</string>
     <string name="account_settings_crypto_encrypt_subject">მესიჯის საგნის დაშიფვრა</string>
     <string name="toast_account_not_found">შიდა შეცდომა: არასწორი ანგარიში!</string>
     <string name="toast_openpgp_provider_error">შეცდომა %s-თან დაკავშირებისას!</string>

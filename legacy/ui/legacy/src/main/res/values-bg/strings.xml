@@ -3,13 +3,9 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="source_code">Изходен код</string>
-    <string name="app_license">Apache License, Version 2.0</string>
     <string name="about_project_title">Проект с отворен код</string>
     <string name="about_website_title">Уебстраница</string>
-    <string name="user_forum_title">Потребителски форум</string>
     <string name="about_libraries">Библиотеки</string>
     <string name="license">Лиценз</string>
     <string name="changelog_title">Списък на промените</string>
@@ -702,10 +698,8 @@
     <string name="dialog_autocrypt_mutual_title">Взаимен режим на Autocrypt</string>
     <string name="dialog_autocrypt_mutual_description_1">Обикновено съобщенията ще бъдат криптирано ако това е изрично зададено или ако се отговаря на криптирано съобщение.</string>
     <string name="dialog_autocrypt_mutual_description_2">Ако както изпращача така и получателите активират взаимния режим, шифрирането ще бъде активирано по подразбиране.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Може да <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">натиснете тук</a>, за да научете повече.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Може да <a href="https://autocrypt.org/">натиснете тук</a>, за да научете повече.</string>
     <string name="general_settings_title">Общи настройки</string>
-    <string name="dialog_openkeychain_info_title">Няма инсталирано OpenPGP приложение</string>
-    <string name="dialog_openkeychain_info_install">Инсталирване</string>
     <string name="account_settings_crypto_encrypt_subject">Шифровай заглавията</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Може да не се поддържа при всички получатели</string>
     <string name="toast_account_not_found">Вътрешна грешка: Невалиден профил!</string>
@@ -850,7 +844,6 @@
     <string name="message_view_show_remote_images_action">Зареди изображения</string>
     <string name="account_settings_autodownload_message_size_256">256 КБ</string>
     <string name="save_attachment_action">Запазване на прикачени</string>
-    <string name="about_app_authors_thunderbird">Екип на Thunderbird Mobile</string>
     <string name="about_title">Относно <xliff:g id="app_name">%s</xliff:g></string>
     <string name="settings_ui_data_collection">Събиране на данни</string>
     <string name="push_notification_state_alarm_permission_missing">Липсва разрешение за настройка на будилник</string>
@@ -864,7 +857,6 @@
     <string name="open_camera">Отваряне на камерата</string>
     <string name="attach_file">Добавяне на файл</string>
     <string name="camera_permission_denied">Достъпът до камерата е отказан! Не е възможно да се направи снимка</string>
-    <string name="dialog_openkeychain_info_text">Приложението OpenKeychain е необходимо, за да се активира поддръжката за шифроване от край до край.</string>
     <string name="empty_spam_action">Изчистване на нежеланата поща</string>
     <string name="debug_enable_sync_debug_logging_title">Активиране на журнала за отстраняване на грешки при синхронизиране</string>
     <string name="debug_enable_sync_debug_logging_summary">Журнализирайте диагностичната информация за 24 часа</string>

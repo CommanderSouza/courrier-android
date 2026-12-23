@@ -217,15 +217,15 @@ fun AboutScreen(
             )
             SectionContent(
                 sectionLabel = stringResource(R.string.authors),
-                sectionText = stringResource(R.string.about_app_authors_k9),
-                secondarySectionText = stringResource(R.string.about_app_authors_thunderbird),
+                sectionText = stringResource(R.string.courrier_author),
+                secondarySectionText = stringResource(R.string.courrier_upstream_authors),
                 sectionImageId = DesignSystemR.drawable.ic_group,
                 onClick = displayAuthors,
             )
 
             SectionContent(
                 sectionLabel = stringResource(R.string.license),
-                sectionText = stringResource(R.string.app_license),
+                sectionText = stringResource(R.string.courrier_license),
                 sectionImageId = DesignSystemR.drawable.ic_code,
                 onClick = displayLicense,
             )
@@ -240,7 +240,7 @@ fun AboutScreen(
             )
 
             SectionContent(
-                sectionLabel = stringResource(R.string.user_forum_title),
+                sectionLabel = stringResource(R.string.courrier_issues_title),
                 sectionText = stringResource(R.string.user_forum_url),
                 sectionImageId = DesignSystemR.drawable.ic_forum,
                 onClick = displayForum,

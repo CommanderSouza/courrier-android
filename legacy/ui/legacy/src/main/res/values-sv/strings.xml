@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="source_code">Källkod</string>
-    <string name="app_license">Apachelicens, version 2.0</string>
     <string name="about_project_title">Projekt med öppen källkod</string>
     <string name="about_website_title">Webbplats</string>
     <string name="get_help_title">Få hjälp</string>
-    <string name="user_forum_title">Användarforum</string>
     <string name="about_libraries">Bibliotek</string>
     <string name="license">Licens</string>
     <string name="changelog_title">Ändringslogg</string>
@@ -758,10 +754,8 @@
     <string name="dialog_autocrypt_mutual_title">Autocrypt ömsesidigt läge</string>
     <string name="dialog_autocrypt_mutual_description_1">Meddelanden kommer normalt att krypteras efter eget val, eller när man svarar på ett krypterat meddelande.</string>
     <string name="dialog_autocrypt_mutual_description_2">Om både avsändare och mottagare aktiverar ömsesidigt läge aktiveras kryptering som standard.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Du kan <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">trycka här</a> för att läsa mer.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Du kan <a href="https://autocrypt.org/">trycka här</a> för att läsa mer.</string>
     <string name="general_settings_title">Allmänna inställningar</string>
-    <string name="dialog_openkeychain_info_title">Ingen OpenPGP-app installerad</string>
-    <string name="dialog_openkeychain_info_install">Installera</string>
     <string name="account_settings_crypto_encrypt_subject">Kryptera meddelandeämnen</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Kanske inte stöds av vissa mottagare</string>
     <string name="toast_account_not_found">Internt fel: Ogiltigt konto!</string>
@@ -852,10 +846,8 @@
     <string name="general_settings_post_mark_as_unread_action_return_to_list">Återgå till meddelandelistan</string>
     <string name="push_notification_state_alarm_permission_missing">Saknar behörighet för att schemalägga larm</string>
     <string name="push_notification_grant_alarm_permission">Tryck för att ge behörighet.</string>
-    <string name="dialog_openkeychain_info_text">Appen OpenKeychain krävs för att möjliggöra stöd för end-to-end-kryptering.</string>
     <string name="account_delete_dlg_instructions_fmt">Kontot \"<xliff:g id="account">%1$s</xliff:g>\" kommer att tas bort ifrån <xliff:g id="app_name">%2$s</xliff:g>.</string>
     <string name="about_title">Om <xliff:g id="app_name">%s</xliff:g></string>
-    <string name="about_app_authors_thunderbird">Thunderbird mobilteam</string>
     <string name="folder_settings_push_label">Aktivera pushnotiser</string>
     <string name="folder_settings_notifications_label">Aviseringar</string>
     <string name="folder_settings_sync_label">Aktivera synkronisering</string>

@@ -3,13 +3,9 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">K-9 Dog Walkers</string>
     <string name="source_code">Zdrojový kód</string>
-    <string name="app_license">Licencované pod licenciou Apache 2.0</string>
     <string name="about_project_title">Projekt s otvoreným zdrojovým kódom</string>
     <string name="about_website_title">Webová stránka</string>
-    <string name="user_forum_title">Užívateľské fórum</string>
     <string name="about_libraries">Softwarové knižnice</string>
     <string name="license">Licencia</string>
     <string name="changelog_title">História zmien</string>
@@ -702,7 +698,6 @@
     <string name="message_view_additional_recipient_prefix">+</string>
     <string name="message_view_recipients_format">príjemca <xliff:g id="recipients">%s</xliff:g></string>
     <string name="debug_export_logs_title">Exportovať logy</string>
-    <string name="about_app_authors_thunderbird">Tím Thunderbird Mobile</string>
     <string name="notification_notify_error_text">Vyskytla sa chyba počas pokusu o vytvorenie notifikácie pre noú správu. Dôvodom je pravdepodobne nenastavený zvuk notifikácie.\n\nKliknite pre otvorenie nastavení notifikácií.</string>
     <string name="message_view_show_remote_images_action">Zobraziť vzdialené obrázky</string>
     <string name="message_view_to_me_text">mne</string>
@@ -743,7 +738,7 @@
     <string name="crypto_msg_title_encrypted_unknown">Šifrované</string>
     <string name="crypto_msg_unencrypted_sign_revoked">ale end-to-end kľúč je zrušený</string>
     <string name="dialog_autocrypt_mutual_description_2">Ak prijímateľ aj odosielateľ povolia vzájomný režim automatického šifrovania, šifrovanie bude štandardne zapnuté.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Môžete <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">kliknúť sem</a> aby ste sa dozvedeli viac.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Môžete <a href="https://autocrypt.org/">kliknúť sem</a> aby ste sa dozvedeli viac.</string>
     <string name="ac_transfer_error_send">Nastala chyba počas odosielania správy. Prosím skontrolujte sieťové pripojenie a nastavenia servera odchádzajúcej pošty.</string>
     <string name="settings_ui_data_collection">Zber dát</string>
     <string name="settings_ui_telemetry_description">Zdieľajte výkon, použivanie, hardware a vlastné dáta o aplikácií z Mozzilou, aby ste nám umožnili spraviť Thunderbird lepším</string>
@@ -761,7 +756,6 @@
     <string name="background_work_notification_remove_account">Odstraňujem konto…</string>
     <string name="account_settings_notification_light_disabled">Vypnuté</string>
     <string name="account_settings_notification_light_red">Červená</string>
-    <string name="dialog_openkeychain_info_install">Inštalovať</string>
     <string name="action_add_to_contacts">Prisať do kontaktov</string>
     <string name="crypto_msg_unencrypted_sign_error">end-to-end podpis obsahuje chybu</string>
     <string name="general_settings_ui_density_compact">Kompaktný</string>
@@ -829,7 +823,6 @@
     </plurals>
     <string name="account_settings_crypto_hide_sign_only">Skryť nešifrované podpisy</string>
     <string name="crypto_msg_encrypted_no_provider">ale žiadna šifrovacia aplikácia nie je nastavená</string>
-    <string name="dialog_openkeychain_info_text">Aplikácia OpenKeychain je nevyhnutná na povolenie podpory end-to-end šifrovania.</string>
     <string name="account_settings_crypto_encrypt_subject">Šifrovať predmet správy</string>
     <string name="toast_account_not_found">Vnútorná chyba: Nesprávne konto!</string>
     <string name="toast_openpgp_provider_error">Chyba pripojenia k %s!</string>
@@ -847,7 +840,6 @@
     <string name="crypto_msg_encrypted_sign_revoked">ale end-to-end kľúč je zrušený</string>
     <string name="crypto_msg_encrypted_sign_verified">od overeného odosielateľa</string>
     <string name="crypto_msg_encrypted_sign_unknown">od neznámeho end-to-end kľúča</string>
-    <string name="dialog_openkeychain_info_title">Nie je nainštalovaná žiadna OpenPGP aplikácia</string>
     <string name="openpgp_enabled_error_disable">Vypnúť šifrovanie</string>
     <string name="dialog_autocrypt_mutual_title">Vzájomný režim automatického šifrovania</string>
     <string name="dialog_autocrypt_mutual_description_1">Správy budú štandardne šifrované podľa voľby alebo pri odpovedi na šifrovanú správu.</string>

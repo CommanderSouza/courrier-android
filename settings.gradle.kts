@@ -1,5 +1,5 @@
-// Thunderbird for Android
-rootProject.name = "tfa"
+// Courrier, a K-9 Mail fork
+rootProject.name = "tfa" // upstream's name: generated resource packages use it
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
@@ -34,12 +34,6 @@ dependencyResolutionManagement {
                 includeGroupAndSubgroups("androidx")
                 includeGroupAndSubgroups("com.android")
                 includeGroupAndSubgroups("com.google")
-            }
-        }
-        maven(url = "https://maven.mozilla.org/maven2") {
-            mavenContent {
-                includeGroup("org.mozilla.components")
-                includeGroup("org.mozilla.telemetry")
             }
         }
         maven(url = "https://jitpack.io") {
@@ -82,12 +76,7 @@ if (useLocalComponents || useLocalBolt) {
 
 include(
     ":app-k9mail",
-    ":app-k9mail:benchmarks",
-    ":app-thunderbird",
-    ":app-thunderbird:benchmarks",
 )
-
-include(":benchmarks")
 
 include(
     ":app-common",
@@ -128,8 +117,6 @@ include(
 
 include(
     ":feature:funding:api",
-    ":feature:funding:googleplay",
-    ":feature:funding:link",
     ":feature:funding:noop",
 )
 
@@ -152,10 +139,8 @@ include(
 
 include(
     ":feature:migration:provider",
-    ":feature:migration:qrcode",
     ":feature:migration:launcher:api",
     ":feature:migration:launcher:noop",
-    ":feature:migration:launcher:thunderbird",
 )
 
 include(
@@ -175,7 +160,6 @@ include(
     ":feature:onboarding:welcome",
     ":feature:onboarding:permissions",
     ":feature:onboarding:migration:api",
-    ":feature:onboarding:migration:thunderbird",
     ":feature:onboarding:migration:noop",
 )
 
@@ -190,7 +174,6 @@ include(
 include(
     ":feature:telemetry:api",
     ":feature:telemetry:noop",
-    ":feature:telemetry:glean",
 )
 
 include(
@@ -243,7 +226,6 @@ include(
     ":core:ui:legacy:designsystem",
     ":core:ui:legacy:theme2:common",
     ":core:ui:legacy:theme2:k9mail",
-    ":core:ui:legacy:theme2:thunderbird",
     ":core:ui:navigation",
     ":core:ui:theme:api",
     ":core:ui:theme:manager",
@@ -289,22 +271,10 @@ include(
 include(":plugins:openpgp-api-lib:openpgp-api")
 
 include(
-    ":cli:autodiscovery-cli",
-    ":cli:html-cleaner-cli",
-    ":cli:resource-mover-cli",
-    ":cli:translation-cli",
-    ":cli:weblate-cli",
-)
-
-include(
     ":library:html-cleaner",
     ":library:token-auto-complete",
     ":library:pii-safe:annotations",
     ":library:pii-safe:compiler-plugin",
-)
-
-include(
-    ":quality:konsist",
 )
 
 include(
@@ -314,13 +284,12 @@ include(
 include(
     ":feature:thundermail:api",
     ":feature:thundermail:internal:common",
-    ":feature:thundermail:thunderbird",
     ":feature:thundermail:k9mail",
 )
 
 check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_21)) {
     """
-        Java 21+ is required to build Thunderbird for Android.
+        Java 21+ is required to build Courrier.
         But it found an incompatible Java version ${{ JavaVersion.current() }}.
 
         Java Home: [${System.getProperty("java.home")}]
@@ -330,4 +299,3 @@ check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_21)) {
     """.trimIndent()
 }
 include(":feature:changelog:internal")
-include(":feature:funding:common")

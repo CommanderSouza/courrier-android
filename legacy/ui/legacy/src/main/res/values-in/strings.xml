@@ -3,14 +3,10 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="source_code">Kode Sumber</string>
-    <string name="app_license">Lisensi Apache, Versi 2.0</string>
     <string name="about_project_title">Proyek Sumber Terbuka</string>
     <string name="about_website_title">Situs</string>
     <string name="get_help_title">Dapatkan bantuan</string>
-    <string name="user_forum_title">Forum Pengguna</string>
     <string name="about_libraries">Perpustakaan</string>
     <string name="license">Lisensi</string>
     <string name="changelog_title">Catatan Perubahan</string>
@@ -695,10 +691,8 @@
     <string name="dialog_autocrypt_mutual_title">Mode bersama Autocrypt</string>
     <string name="dialog_autocrypt_mutual_description_1">Pesan biasanya akan dienkripsi berdasarkan pilihan atau saat membalas pesan terenkripsi.</string>
     <string name="dialog_autocrypt_mutual_description_2">Jika pengirim dan penerima mengaktifkan mode bersama, enkripsi akan diaktifkan secara bawaan.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Anda dapat <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">mengeklik di sini</a> untuk mempelajari lebih lanjut.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Anda dapat <a href="https://autocrypt.org/">mengeklik di sini</a> untuk mempelajari lebih lanjut.</string>
     <string name="general_settings_title">Pengaturan umum</string>
-    <string name="dialog_openkeychain_info_title">Tidak ada aplikasi OpenPGP yang terpasang</string>
-    <string name="dialog_openkeychain_info_install">Memasang</string>
     <string name="account_settings_crypto_encrypt_subject">Enkripsikan subjek pesan</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Mungkin tidak didukung oleh beberapa penerima</string>
     <string name="toast_account_not_found">Kesalahan internal: Akun tidak valid!</string>
@@ -848,9 +842,7 @@
     <string name="general_settings_post_remove_action_show_previous_message">Tampilkan pesan yang sebelumnya</string>
     <string name="general_settings_post_remove_action_show_next_message">Tampilkan pesan selanjutnya</string>
     <string name="general_settings_post_remove_action_return_to_list">Kembali ke daftar pesan</string>
-    <string name="dialog_openkeychain_info_text">Aplikasi OpenKeychain diperlukan untuk mengaktifkan dukungan untuk enkripsi ujung-ke-ujung.</string>
     <string name="push_info_notification_explanation_text">Saat menggunakan Dorongan, <xliff:g id="app_name">%1$s</xliff:g> mempertahankan koneksi ke server surel. Android memerlukan tampilan notifikasi yang sedang berlangsung saat aplikasi aktif di latar belakang. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
-    <string name="about_app_authors_thunderbird">Tim Thunderbird Mobile</string>
     <string name="about_title">Tentang <xliff:g id="app_name">%s</xliff:g></string>
     <string name="account_delete_dlg_instructions_fmt">Akun \"<xliff:g id="account">%1$s</xliff:g>\" akan dihapus dari <xliff:g id="app_name">%2$s</xliff:g>.</string>
     <string name="save_attachment_action">Simpan lampiran</string>

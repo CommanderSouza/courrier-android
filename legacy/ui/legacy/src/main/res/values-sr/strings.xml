@@ -3,13 +3,9 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <string name="source_code">Изворни кôд</string>
-    <string name="app_license">Apache лиценца, верзија 2.0</string>
     <string name="about_project_title">Пројекат отвореног кода</string>
     <string name="about_website_title">Веб-сајт</string>
-    <string name="user_forum_title">Кориснички форум</string>
     <string name="about_libraries">Библиотеке</string>
     <string name="license">Лиценца</string>
     <string name="changelog_title">Евиденција промена</string>
@@ -705,10 +701,8 @@
     <string name="dialog_autocrypt_mutual_title">Узајамни режим аутоматског шифровања</string>
     <string name="dialog_autocrypt_mutual_description_1">Поруке ће обично бити шифроване по избору или када се одговара на шифровану поруку.</string>
     <string name="dialog_autocrypt_mutual_description_2">Ако и пошиљалац и прималац омогуће узајамни режим, шифровање ће подразумевано бити омогућено.</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Можете <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">додирнути овде</a> да сазнате више.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Можете <a href="https://autocrypt.org/">додирнути овде</a> да сазнате више.</string>
     <string name="general_settings_title">Општа подешавања</string>
-    <string name="dialog_openkeychain_info_title">Ниједна апликација за OpenPGP није инсталирана</string>
-    <string name="dialog_openkeychain_info_install">Инсталирај</string>
     <string name="account_settings_crypto_encrypt_subject">Шифруј тему поруке</string>
     <string name="account_settings_crypto_encrypt_subject_subtitle">Неки примаоци можда не подржавају</string>
     <string name="toast_account_not_found">Интерна грешка: Неважећи налог!</string>
@@ -763,8 +757,6 @@
     <string name="clipboard_label_email_address">Имејл адреса</string>
     <!--A user visible label for the name and email address copied to the clipboard-->
     <!--Might be displayed in a notification when deleting an account (in the background)-->
-    <!--For unread messages the first line of a message list item is modified by this to improve the experience for people with screen readers.-->
-    <string name="about_app_authors_thunderbird">Тим Thunderbird Mobile-а</string>
     <string name="changelog_show_recent_changes">Прикажи недавне промене након ажурирања апликације</string>
     <string name="changelog_recent_changes_title">Шта је ново</string>
     <string name="get_help_title">Потражи помоћ</string>
@@ -832,7 +824,6 @@
     <string name="push_info_disable_push_action">Онемогући push</string>
     <string name="message_details_loading_error">Дошло је до грешке при учитавању детаља поруке.</string>
     <string name="background_work_notification_remove_account">Уклањање налога…</string>
-    <string name="dialog_openkeychain_info_text">Апликација OpenKeychain је неопходна за омогућавање подршке за шифровање с краја на крај.</string>
     <string name="push_notification_state_listening">Чекање нових имејлова</string>
     <string name="push_info_configure_notification_text">Међутим, Android вам такође омогућава да сакријете обавештење.</string>
     <string name="push_info_learn_more_text">Сазнај више</string>

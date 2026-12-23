@@ -3,8 +3,6 @@
     <!--=== App-specific strings =============================================================-->
     <!--This should make it easier for forks to change the branding-->
     <!--Used in AndroidManifest.xml-->
-    <!--Used in the about dialog-->
-    <string name="about_app_authors_k9">The K-9 Dog Walkers</string>
     <!--Displayed in a "snack bar" at the bottom of the screen when the app was updated.-->
     <!--Button text of the "snack bar" that is displayed when the app was updated.-->
     <!--Default signature-->
@@ -492,9 +490,7 @@
     <string name="changelog_show_recent_changes">Vis nylege endringar etter at appen har blitt oppdatert</string>
     <string name="search_everywhere_action">Søk overalt</string>
     <string name="get_help_title">Få hjelp</string>
-    <string name="user_forum_title">Brukarforum</string>
     <string name="source_code">Kjeldekode</string>
-    <string name="app_license">Apache-lisens, versjon 2.0</string>
     <string name="about_project_title">Open kjeldekode-prosjekt</string>
     <string name="about_website_title">Nettstad</string>
     <string name="remove_attachment_action">Fjern vedlegg</string>
@@ -536,7 +532,6 @@
     <string name="global_settings_show_contact_name_label">Vis kontaktnamn</string>
     <string name="message_view_show_remote_images_action">Vis eksterne bilete</string>
     <string name="message_compose_attachments_forward_toast">Meldinga kan ikkje vidaresendast fordi nokre av vedlegga ikkje har vorte lasta ned.</string>
-    <string name="about_app_authors_thunderbird">Thunderbird Mobile Team</string>
     <string name="debug_export_logs_title">Eksporter loggar</string>
     <string name="compose_error_incomplete_recipient">Mottakarfelt inneheld ufullstendig inndata!</string>
     <string name="general_settings_post_mark_as_unread_action_title">Etter markering av melding som ulesen</string>
@@ -780,7 +775,6 @@
     <string name="crypto_msg_encrypted_unsigned">men ikkje ende-til-ende</string>
     <string name="error_crypto_provider_ui_required">Klarte ikkje initialisere ende-til-ende kryptering, sjekk innstillingane dine</string>
     <string name="crypto_msg_encrypted_no_provider">Men ingen krypteringsapp er konfigurert</string>
-    <string name="dialog_openkeychain_info_title">Ingen OpenPGP app installert</string>
     <string name="ac_transfer_setting_summary">Sikker deling av ende-til-ende oppsett med andre einingar</string>
     <string name="push_notification_state_alarm_permission_missing">Manglande løyve til å planleggje alarmar</string>
     <string name="background_work_notification_remove_account">Fjernar konto…</string>
@@ -825,7 +819,6 @@
     <string name="push_info_notification_explanation_text">Under bruk av dytting, held <xliff:g id="app_name">%1$s</xliff:g> ein forbindelse med e-posttenaren. Android påkrev vising av ein pågåande notifikasjon medan appen er aktiv i bakgrunnen. <xliff:g id="optional_extended_explanation">%2$s</xliff:g></string>
     <string name="message_details_loading_error">Feil under lasting av meldingsdetaljar.</string>
     <string name="openpgp_enabled_error_gotit">Eg forstår</string>
-    <string name="dialog_openkeychain_info_text">Appen OpenKeychain er påkravd for å aktivere stønad for ende-til-ende kryptering.</string>
     <string name="ac_transfer_sending_to">Sender melding til:</string>
     <string name="account_settings_crypto_prefer_encrypt">Gjensidig autokrypteringsmodus</string>
     <string name="message_details_missing_date">Manglande \'dato\'-hovud</string>
@@ -848,8 +841,7 @@
     <string name="settings_ui_telemetry_description">Deler yting, bruk, maskinvare og tiplassingsdata om denne appen til Mozilla for å hjelpe oss å gjere Thunderbird betre</string>
     <string name="settings_ui_data_collection">Datainnsamling</string>
     <string name="ac_transfer_setting_title">Send Autocrypt oppsett-melding</string>
-    <string name="dialog_openkeychain_info_install">Installer</string>
-    <string name="dialog_autocrypt_mutual_learn_more">Du kan <a href="https://k9mail.app/2018/02/26/OpenPGP-Considerations-Part-III-Autocrypt.html">klikke her</a> for å lære meir.</string>
+    <string name="dialog_autocrypt_mutual_learn_more">Du kan <a href="https://autocrypt.org/">klikke her</a> for å lære meir.</string>
     <string name="settings_ui_telemetry_title">Bruk og teknisk data</string>
     <string name="action_copy_name_and_email_address">Kopier namn og e-postadresse</string>
     <string name="message_list_content_description_unread_prefix">ulesne, %s</string>

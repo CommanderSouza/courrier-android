@@ -67,11 +67,8 @@
     <string name="copy_action">कॉपी करें</string>
     <string name="choose_folder_copy_title">कॉपी ले जाएं…</string>
     <string name="remove_account_action">अकाउंट हटाएं</string>
-    <string name="about_app_authors_k9">के-9 डॉग वॉकर</string>
     <string name="reply_action">जवाब दें</string>
     <string name="show_headers_action">हैडर दिखाएं</string>
-    <string name="user_forum_title">यूज़र फॉरम</string>
-    <string name="app_license">अपाचे लाइसेंस 2.0</string>
     <string name="about_website_title">वेबसाइट</string>
     <string name="get_help_title">मदद मांगे</string>
     <string name="changelog_loading_error">चेंजलॉग लोड नहीं कर सके।</string>
@@ -156,6 +153,5 @@
     <string name="size_format_gigabytes">%.1f जीबी</string>
     <string name="debug_export_logs_failure">एक्सपोर्ट पूरा नहीं हुआ।</string>
     <string name="notification_action_delete_all">सब मिटाएं</string>
-    <string name="about_app_authors_thunderbird">थंडरबर्ड मोबाइल टीम</string>
     <string name="open_camera">कैमरा खोलें</string>
 </resources>

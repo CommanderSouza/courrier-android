@@ -4,7 +4,6 @@
     <string name="attach_file">แนบไฟล์</string>
     <string name="camera_permission_denied">ไม่ได้รับอนุญาติให้ถ่ายรูป! ไม่สามารถถ่ายรูปได้</string>
     <string name="source_code">ซอร์สโค้ด</string>
-    <string name="app_license">ใบอนุญาต Apache เวอร์ชัน 2.0</string>
     <string name="about_project_title">โครงการโอเพ่นซอร์ส</string>
     <string name="about_website_title">เว็บไซต์</string>
     <string name="get_help_title">รับความช่วยเหลือ</string>
@@ -57,5 +56,4 @@
     <string name="mark_as_read_action">ทำเครื่องหมายอ่านแล้ว</string>
     <string name="send_alternate_action">แชร์</string>
     <string name="send_alternate_chooser_title">เลือกผู้ส่ง</string>
-    <string name="about_app_authors_thunderbird">ทีมงาน Thunderbird Mobile</string>
 </resources>
