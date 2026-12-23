@@ -35,13 +35,8 @@
         </intent>
 
         <intent>
-            <!-- Used by OpenPgpAppSelectDialog -->
-            <action android:name="android.intent.action.VIEW" />
-            <data
-                android:mimeType="*/*"
-                android:scheme="market"
-                android:host="details"
-                />
+            <!-- Used by OpenPgpAppSelectDialog to open Escale's settings -->
+            <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
         </intent>
 
         <intent>

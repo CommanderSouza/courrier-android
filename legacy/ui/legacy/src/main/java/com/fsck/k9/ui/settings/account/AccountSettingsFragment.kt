@@ -372,7 +372,7 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), ConfirmationDialogFr
 
         configureEnablePgpSupport(account, isPgpConfigured, pgpProviderName)
         configurePgpKey(account, pgpProvider)
-        configureAutocryptTransfer(account.id)
+        configureAutocryptTransfer(account.id, pgpProvider)
     }
 
     private fun getOpenPgpProviderName(pgpProvider: String?): String? {
@@ -421,7 +421,13 @@ class AccountSettingsFragment : PreferenceFragmentCompat(), ConfirmationDialogFr
         }
     }
 
-    private fun configureAutocryptTransfer(accountId: AccountId) {
+    private fun configureAutocryptTransfer(accountId: AccountId, pgpProvider: String?) {
+        // Escale keeps keys on the phone and has no Autocrypt Setup Message.
+        if (pgpProvider?.startsWith("local.escale.android") == true) {
+            findPreference<Preference>(PREFERENCE_AUTOCRYPT_TRANSFER)?.isVisible = false
+            return
+        }
+        findPreference<Preference>(PREFERENCE_AUTOCRYPT_TRANSFER)?.isVisible = true
         findPreference<Preference>(PREFERENCE_AUTOCRYPT_TRANSFER)!!.onClick {
             val intent = AutocryptKeyTransferActivity.createIntent(requireContext(), accountId.toString())
             startActivity(intent)
