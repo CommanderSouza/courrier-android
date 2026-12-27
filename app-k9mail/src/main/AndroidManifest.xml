@@ -25,6 +25,12 @@
             android:label="@string/app_launcher_name"
             />
 
+        <!-- Recent apps names a task after the screen it began with: this one from a widget, a notification or Escale -->
+        <activity
+            android:name="com.fsck.k9.activity.MessageHomeActivity"
+            android:label="@string/app_launcher_name"
+            />
+
         <activity
             android:name="com.fsck.k9.ui.settings.account.OpenPgpAppSelectDialog"
             android:configChanges="locale"
