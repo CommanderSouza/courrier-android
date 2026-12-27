@@ -14,17 +14,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.dp
 import net.thunderbird.components.ui.bolt.atom.DividerHorizontal
 import net.thunderbird.components.ui.bolt.atom.Surface
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
@@ -84,6 +82,7 @@ internal fun DrawerContent(
             .fillMaxHeight()
             .testTag("DrawerContent"),
         color = BoltTheme.colors.surfaceContainerLow,
+        shape = BoltTheme.shapes.extraLarge.copy(topStart = ZeroCornerSize, bottomStart = ZeroCornerSize),
     ) {
         val selectedAccount = state.accounts.firstOrNull { it.id == state.selectedAccountId }
 
@@ -146,7 +145,6 @@ private fun AccountContent(
             AccountSettingList(
                 onAddAccountClick = { onEvent(Event.OnAddAccountClick) },
                 onSyncAllAccountsClick = { onEvent(Event.OnSyncAllAccounts) },
-                onSettingsClick = { onEvent(Event.OnSettingsClick) },
                 isLoading = state.isLoading,
             )
         }
@@ -180,7 +178,6 @@ private fun FolderContent(
             FolderSettingList(
                 onSyncAccountClick = { onEvent(Event.OnSyncAccount) },
                 onSyncAllAccountsClick = { onEvent(Event.OnSyncAllAccounts) },
-                onSettingsClick = { onEvent(Event.OnSettingsClick) },
                 isUnifiedAccount = isUnifiedAccount,
                 isLoading = state.isLoading,
             )

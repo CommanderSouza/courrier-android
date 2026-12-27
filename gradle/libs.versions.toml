@@ -114,6 +114,7 @@ okhttp = "5.5.1"
 okio = "3.18.2"
 preferencesFix = "1.1.0"
 robolectric = "4.17"
+roborazzi = "1.83.0"
 safeContentResolver = "1.0.0"
 searchPreference = "2.7.3"
 spotlessPlugin = "8.10.4"
@@ -124,6 +125,7 @@ uri = "0.0.21"
 xmlpull = "1.0"
 
 [plugins]
+roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
 android-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidGradlePlugin" }
@@ -299,6 +301,7 @@ preferencex = { module = "com.takisoft.preferencex:preferencex", version.ref = "
 preferencex-colorpicker = { module = "com.takisoft.preferencex:preferencex-colorpicker", version.ref = "preferencesFix" }
 preferencex-datetimepicker = { module = "com.takisoft.preferencex:preferencex-datetimepicker", version.ref = "preferencesFix" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
 safeContentResolver = { module = "de.cketti.safecontentresolver:safe-content-resolver-v21", version.ref = "safeContentResolver" }
 searchPreference = { module = "com.github.ByteHamster:SearchPreference", version.ref = "searchPreference" }
 tb-mobile-components-bom = { module = "net.thunderbird.components:bom", version.ref = "tbMobileComponents" }

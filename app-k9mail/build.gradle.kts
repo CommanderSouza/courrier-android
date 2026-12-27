@@ -1,5 +1,6 @@
 plugins {
     id(ThunderbirdPlugins.App.androidCompose)
+    alias(libs.plugins.roborazzi)
 }
 
 // The release key lives outside the repo and the cloud: ~/.secrets/courrier-android.jks, its
@@ -182,6 +183,17 @@ dependencies {
 
     testImplementation(libs.appauth)
     testImplementation(libs.robolectric)
+
+    // For ScreensTest
+    testImplementation(projects.mail.common)
+    testImplementation(projects.core.android.account)
+    testImplementation(projects.feature.mail.account.api)
+    testImplementation(projects.feature.account.setup)
+    testImplementation(projects.legacy.message)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.preferencex)
+    testImplementation(libs.searchPreference)
+    testImplementation(libs.roborazzi)
 }
 
 codeCoverage {

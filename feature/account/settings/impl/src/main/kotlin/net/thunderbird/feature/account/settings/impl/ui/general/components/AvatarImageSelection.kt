@@ -28,7 +28,7 @@ internal fun AvatarImageSelection(
         modifier = modifier,
     ) {
         TextTitleMedium(text = stringResource(R.string.account_settings_general_avatar_image_title))
-        TextBodyMedium(text = stringResource(R.string.account_settings_general_avatar_image_description))
+        TextBodyMedium(text = stringResource(R.string.account_settings_general_avatar_image_description), color = BoltTheme.colors.onSurfaceVariant)
         Spacer(modifier = Modifier.height(BoltTheme.spacings.default))
         Row(
             verticalAlignment = Alignment.CenterVertically,

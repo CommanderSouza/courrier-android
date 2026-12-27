@@ -2,31 +2,37 @@ package com.fsck.k9.contacts
 
 import android.content.Context
 import android.view.ContextThemeWrapper
-import com.fsck.k9.ui.R
-import com.fsck.k9.ui.getIntArray
 import com.fsck.k9.ui.resolveColorAttribute
 import net.thunderbird.core.preference.display.visualSettings.message.list.MessageListPreferencesManager
 import net.thunderbird.core.ui.theme.manager.ThemeManager
+import com.google.android.material.R as MaterialR
 
+/**
+ * The colours of a contact without a picture: pairs of Escale's palette, as in the other apps, or
+ * only the `secondary` pair when the letters are not to be coloured.
+ */
 class ContactLetterBitmapConfig(
     context: Context,
     themeManager: ThemeManager,
     messageListPreferencesManager: MessageListPreferencesManager,
 ) {
-    val hasDefaultBackgroundColor: Boolean = !messageListPreferencesManager.getConfig().isColorizeMissingContactPictures
-    val defaultBackgroundColor: Int
-    val backgroundColors: IntArray
+    /** Background to letter colour. */
+    val colors: List<Pair<Int, Int>>
 
     init {
-        val themedContext = ContextThemeWrapper(context, themeManager.appThemeResourceId)
-        val theme = themedContext.theme
+        val theme = ContextThemeWrapper(context, themeManager.appThemeResourceId).theme
+        fun pair(background: Int, letter: Int) =
+            theme.resolveColorAttribute(background) to theme.resolveColorAttribute(letter)
 
-        if (hasDefaultBackgroundColor) {
-            defaultBackgroundColor = theme.resolveColorAttribute(R.attr.contactPictureFallbackDefaultBackgroundColor)
-            backgroundColors = intArrayOf()
+        val secondary = pair(MaterialR.attr.colorSecondaryContainer, MaterialR.attr.colorOnSecondaryContainer)
+        colors = if (messageListPreferencesManager.getConfig().isColorizeMissingContactPictures) {
+            listOf(
+                pair(MaterialR.attr.colorPrimaryContainer, MaterialR.attr.colorOnPrimaryContainer),
+                secondary,
+                pair(MaterialR.attr.colorTertiaryContainer, MaterialR.attr.colorOnTertiaryContainer),
+            )
         } else {
-            defaultBackgroundColor = 0
-            backgroundColors = theme.getIntArray(R.attr.contactPictureFallbackBackgroundColors)
+            listOf(secondary)
         }
     }
 }

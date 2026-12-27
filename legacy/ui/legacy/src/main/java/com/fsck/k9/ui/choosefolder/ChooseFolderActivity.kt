@@ -18,6 +18,7 @@ import com.fsck.k9.ui.R
 import com.fsck.k9.ui.base.BaseActivity
 import com.mikepenz.fastadapter.FastAdapter
 import com.mikepenz.fastadapter.adapters.ItemAdapter
+import local.escale.theme.EscaleGroups
 import java.util.Locale
 import net.thunderbird.feature.account.AccountId
 import net.thunderbird.feature.account.AccountIdFactory
@@ -107,6 +108,7 @@ class ChooseFolderActivity : BaseActivity() {
 
         recyclerView = findViewById(R.id.folderList)
         recyclerView.adapter = folderListAdapter
+        EscaleGroups.attach(recyclerView) { true }
     }
 
     private fun updateFolderList(displayFolders: List<DisplayFolder>) {

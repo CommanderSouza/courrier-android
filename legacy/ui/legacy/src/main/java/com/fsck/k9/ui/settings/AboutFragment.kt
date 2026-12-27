@@ -11,9 +11,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,6 +29,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
@@ -142,7 +146,7 @@ private fun Context.openUrl(url: String) {
 private fun LibraryList(
     libraries: ImmutableList<Library>,
 ) {
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Group {
         libraries.forEach { library ->
             LibraryItem(library = library)
         }
@@ -157,13 +161,8 @@ fun LibraryItem(
     val context = LocalContext.current
     Column(
         modifier = modifier
-            .clickable(
-                onClick = { context.openUrl(library.url) },
-            )
-            .padding(
-                horizontal = BoltTheme.spacings.double,
-                vertical = BoltTheme.spacings.oneHalf,
-            )
+            .groupRow(onClick = { context.openUrl(library.url) })
+            .padding(BoltTheme.spacings.double)
             .fillMaxWidth()
             .wrapContentHeight(),
     ) {
@@ -175,6 +174,7 @@ fun LibraryItem(
         )
         TextBodyMedium(
             text = library.license,
+            color = BoltTheme.colors.onSurfaceVariant,
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentHeight(),
@@ -205,46 +205,53 @@ fun AboutScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(scrollState),
+                .verticalScroll(scrollState)
+                .padding(horizontal = BoltTheme.spacings.oneHalf)
+                .padding(bottom = BoltTheme.spacings.oneHalf),
         ) {
             AppLogo(logoResId = appLogoResId)
             SectionTitle(title = aboutTitle)
-            SectionContent(
-                sectionLabel = stringResource(R.string.version),
-                sectionText = versionNumber,
-                sectionImageId = DesignSystemR.drawable.ic_info,
-                onClick = displayChangeLog,
-            )
-            SectionContent(
-                sectionLabel = stringResource(R.string.authors),
-                sectionText = stringResource(R.string.courrier_author),
-                secondarySectionText = stringResource(R.string.courrier_upstream_authors),
-                sectionImageId = DesignSystemR.drawable.ic_group,
-                onClick = displayAuthors,
-            )
 
-            SectionContent(
-                sectionLabel = stringResource(R.string.license),
-                sectionText = stringResource(R.string.courrier_license),
-                sectionImageId = DesignSystemR.drawable.ic_code,
-                onClick = displayLicense,
-            )
+            Group {
+                SectionContent(
+                    sectionLabel = stringResource(R.string.version),
+                    sectionText = versionNumber,
+                    sectionImageId = DesignSystemR.drawable.ic_info,
+                    onClick = displayChangeLog,
+                )
+                SectionContent(
+                    sectionLabel = stringResource(R.string.authors),
+                    sectionText = stringResource(R.string.courrier_author),
+                    secondarySectionText = stringResource(R.string.courrier_upstream_authors),
+                    sectionImageId = DesignSystemR.drawable.ic_group,
+                    onClick = displayAuthors,
+                )
+
+                SectionContent(
+                    sectionLabel = stringResource(R.string.license),
+                    sectionText = stringResource(R.string.courrier_license),
+                    sectionImageId = DesignSystemR.drawable.ic_code,
+                    onClick = displayLicense,
+                )
+            }
 
             SectionTitle(title = projectTitle)
 
-            SectionContent(
-                sectionLabel = stringResource(R.string.about_website_title),
-                sectionText = stringResource(R.string.app_webpage_url),
-                sectionImageId = DesignSystemR.drawable.ic_link,
-                onClick = displayWebSite,
-            )
+            Group {
+                SectionContent(
+                    sectionLabel = stringResource(R.string.about_website_title),
+                    sectionText = stringResource(R.string.app_webpage_url),
+                    sectionImageId = DesignSystemR.drawable.ic_link,
+                    onClick = displayWebSite,
+                )
 
-            SectionContent(
-                sectionLabel = stringResource(R.string.courrier_issues_title),
-                sectionText = stringResource(R.string.user_forum_url),
-                sectionImageId = DesignSystemR.drawable.ic_forum,
-                onClick = displayForum,
-            )
+                SectionContent(
+                    sectionLabel = stringResource(R.string.courrier_issues_title),
+                    sectionText = stringResource(R.string.user_forum_url),
+                    sectionImageId = DesignSystemR.drawable.ic_forum,
+                    onClick = displayForum,
+                )
+            }
 
             SectionTitle(title = librariesTitle)
             LibraryList(libraries = libraries)
@@ -271,10 +278,27 @@ fun AppLogo(
     }
 }
 
+/** A group of cards, as in Escale's settings; its rows use [groupRow]. */
+@Composable
+private fun Group(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(BoltTheme.spacings.quarter),
+        modifier = Modifier.clip(BoltTheme.shapes.medium),
+        content = content,
+    )
+}
+
+@Composable
+private fun Modifier.groupRow(onClick: () -> Unit) = this
+    .clip(BoltTheme.shapes.extraSmall)
+    .background(BoltTheme.colors.surfaceContainer)
+    .clickable(onClick = onClick)
+
 @Composable
 fun SectionTitle(title: String, modifier: Modifier = Modifier) {
     TextTitleSmall(
         text = title,
+        color = BoltTheme.colors.secondary,
         modifier = modifier
             .fillMaxWidth()
             .padding(
@@ -297,8 +321,8 @@ fun SectionContent(
 ) {
     Row(
         modifier = modifier
-            .clickable(onClick = onClick)
-            .padding(horizontal = BoltTheme.spacings.double, vertical = BoltTheme.spacings.default)
+            .groupRow(onClick = onClick)
+            .padding(BoltTheme.spacings.double)
             .fillMaxWidth()
             .wrapContentHeight(),
         horizontalArrangement = Arrangement.Start,
@@ -306,6 +330,7 @@ fun SectionContent(
     ) {
         Image(
             painter = painterResource(id = sectionImageId),
+            colorFilter = ColorFilter.tint(BoltTheme.colors.primary),
             modifier = Modifier
                 .size(BoltTheme.sizes.icon),
             contentDescription = null,
@@ -325,6 +350,7 @@ fun SectionContent(
 
             TextBodyMedium(
                 text = sectionText,
+                color = BoltTheme.colors.onSurfaceVariant,
                 modifier = Modifier
                     .fillMaxWidth()
                     .wrapContentHeight(),
@@ -333,6 +359,7 @@ fun SectionContent(
             secondarySectionText?.let {
                 TextBodyMedium(
                     text = it,
+                    color = BoltTheme.colors.onSurfaceVariant,
                     modifier = Modifier
                         .fillMaxWidth()
                         .wrapContentHeight(),

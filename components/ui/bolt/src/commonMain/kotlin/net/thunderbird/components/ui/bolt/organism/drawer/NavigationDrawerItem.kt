@@ -133,6 +133,7 @@ fun NavigationDrawerItem(
             .then(modifier),
         icon = icon,
         badge = badge,
+        shape = BoltTheme.shapes.medium,
     )
 }
 

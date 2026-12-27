@@ -16,6 +16,7 @@ import com.fsck.k9.ui.base.livedata.observeNotNull
 import com.google.android.material.textview.MaterialTextView
 import com.mikepenz.fastadapter.FastAdapter
 import com.mikepenz.fastadapter.adapters.ItemAdapter
+import local.escale.theme.EscaleGroups
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SettingsExportFragment : Fragment() {
@@ -70,6 +71,7 @@ class SettingsExportFragment : Fragment() {
         }
 
         recyclerView.adapter = settingsExportAdapter
+        EscaleGroups.attach(recyclerView) { true }
     }
 
     private fun ViewHolder.updateUi(model: SettingsExportUiModel) {

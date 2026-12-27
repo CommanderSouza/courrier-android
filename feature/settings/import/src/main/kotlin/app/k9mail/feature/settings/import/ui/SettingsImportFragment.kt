@@ -24,6 +24,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.textview.MaterialTextView
 import com.mikepenz.fastadapter.FastAdapter
 import com.mikepenz.fastadapter.adapters.ItemAdapter
+import local.escale.theme.EscaleGroups
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import com.fsck.k9.ui.base.R as BaseR
@@ -109,6 +110,7 @@ class SettingsImportFragment : Fragment() {
         }
 
         recyclerView.adapter = settingsImportAdapter
+        EscaleGroups.attach(recyclerView) { true }
     }
 
     private fun ViewHolder.updateUi(model: SettingsImportUiModel) {

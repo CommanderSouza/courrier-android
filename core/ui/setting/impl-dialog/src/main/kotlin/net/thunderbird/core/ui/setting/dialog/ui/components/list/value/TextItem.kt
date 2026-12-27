@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import net.thunderbird.components.ui.bolt.atom.text.TextBodyMedium
 import net.thunderbird.components.ui.bolt.atom.text.TextTitleMedium
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.core.ui.setting.SettingValue
 import net.thunderbird.core.ui.setting.component.list.item.SettingItemLayout
 
@@ -23,6 +24,6 @@ internal fun TextItem(
         modifier = modifier.alpha(if (enabled) 1f else DISABLED_ROW_ALPHA),
     ) {
         TextTitleMedium(text = setting.title())
-        TextBodyMedium(text = setting.value)
+        TextBodyMedium(text = setting.value, color = BoltTheme.colors.onSurfaceVariant)
     }
 }

@@ -30,7 +30,6 @@ internal class DrawerViewKtTest : ComposeTest() {
                 openAccount = { counter.openAccountCount++ },
                 openFolder = { _, _ -> counter.openFolderCount++ },
                 openUnifiedFolder = { counter.openUnifiedFolderCount++ },
-                openSettings = { counter.openSettingsCount++ },
                 openAddAccount = { counter.openAddAccountCount++ },
                 closeDrawer = { counter.closeDrawerCount++ },
                 viewModel = viewModel,
@@ -55,9 +54,6 @@ internal class DrawerViewKtTest : ComposeTest() {
         verifyCounter.openUnifiedFolderCount++
         viewModel.effect(Effect.OpenUnifiedFolder)
 
-        verifyCounter.openSettingsCount++
-        viewModel.effect(Effect.OpenSettings)
-
         verifyCounter.closeDrawerCount++
         viewModel.effect(Effect.CloseDrawer)
 
@@ -80,7 +76,6 @@ internal class DrawerViewKtTest : ComposeTest() {
                 openAccount = { },
                 openFolder = { _, _ -> },
                 openUnifiedFolder = { },
-                openSettings = { },
                 openAddAccount = { },
                 closeDrawer = { },
                 viewModel = viewModel,
@@ -109,7 +104,6 @@ internal class DrawerViewKtTest : ComposeTest() {
         var openAccountCount: Int = 0,
         var openFolderCount: Int = 0,
         var openUnifiedFolderCount: Int = 0,
-        var openSettingsCount: Int = 0,
         var openAddAccountCount: Int = 0,
         var closeDrawerCount: Int = 0,
     )

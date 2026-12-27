@@ -4,7 +4,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import net.thunderbird.components.ui.bolt.atom.text.TextTitleMedium
+import androidx.compose.ui.graphics.takeOrElse
+import net.thunderbird.components.ui.bolt.atom.text.TextTitleSmall
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.core.ui.setting.SettingDecoration
 
@@ -13,10 +14,17 @@ internal fun SectionHeaderItem(
     setting: SettingDecoration.SectionHeader,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.padding(BoltTheme.spacings.double)) {
-        TextTitleMedium(
+    Column(
+        modifier = modifier.padding(
+            start = BoltTheme.spacings.double,
+            top = BoltTheme.spacings.double,
+            end = BoltTheme.spacings.double,
+            bottom = BoltTheme.spacings.default,
+        ),
+    ) {
+        TextTitleSmall(
             text = setting.title(),
-            color = setting.color(),
+            color = setting.color().takeOrElse { BoltTheme.colors.secondary },
         )
     }
 }

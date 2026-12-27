@@ -18,7 +18,6 @@ import net.thunderbird.feature.navigation.drawer.dropdown.R
 internal fun FolderSettingList(
     onSyncAccountClick: () -> Unit,
     onSyncAllAccountsClick: () -> Unit,
-    onSettingsClick: () -> Unit,
     isUnifiedAccount: Boolean,
     isLoading: Boolean,
     modifier: Modifier = Modifier,
@@ -60,13 +59,5 @@ internal fun FolderSettingList(
                     isLoading = isLoading,
                 )
             }
-        }
-        item(span = { if (hideText) GridItemSpan(1) else GridItemSpan(maxLineSpan) }) {
-            SettingListItem(
-                label = stringResource(id = R.string.navigation_drawer_dropdown_action_settings),
-                onClick = onSettingsClick,
-                icon = Icons.Outlined.Settings,
-            )
-        }
-    }
+        }    }
 }

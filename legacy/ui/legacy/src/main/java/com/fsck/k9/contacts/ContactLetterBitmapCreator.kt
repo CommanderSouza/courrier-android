@@ -16,7 +16,7 @@ class ContactLetterBitmapCreator(
     fun drawBitmap(bitmap: Bitmap, pictureSizeInPx: Int, address: Address): Bitmap {
         val canvas = Canvas(bitmap)
 
-        val backgroundColor = calcUnknownContactColor(address)
+        val (backgroundColor, letterColor) = colorsOf(address)
         bitmap.eraseColor(backgroundColor)
 
         val letter = letterExtractor.extractContactLetter(address)
@@ -24,8 +24,8 @@ class ContactLetterBitmapCreator(
         val paint = Paint().apply {
             isAntiAlias = true
             style = Paint.Style.FILL
-            setARGB(255, 255, 255, 255)
-            textSize = pictureSizeInPx.toFloat() * 0.65f
+            color = letterColor
+            textSize = pictureSizeInPx.toFloat() * 0.5f
         }
 
         val rect = Rect()
@@ -42,18 +42,11 @@ class ContactLetterBitmapCreator(
         return bitmap
     }
 
-    fun calcUnknownContactColor(address: Address): Int {
-        if (config.hasDefaultBackgroundColor) {
-            return config.defaultBackgroundColor
-        }
+    fun calcUnknownContactColor(address: Address): Int = colorsOf(address).first
 
-        val hash = address.hashCode()
-        val backgroundColors = config.backgroundColors
-        val colorIndex = (hash and Integer.MAX_VALUE) % backgroundColors.size
-        return backgroundColors[colorIndex]
-    }
+    private fun colorsOf(address: Address): Pair<Int, Int> = config.colors[address.hashCode().mod(config.colors.size)]
 
     fun signatureOf(address: Address): String {
-        return calcUnknownContactColor(address).toString()
+        return colorsOf(address).toString()
     }
 }

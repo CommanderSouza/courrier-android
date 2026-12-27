@@ -26,7 +26,7 @@ internal fun IconListItem(
     ) {
         TextTitleMedium(text = setting.title())
         setting.description()?.let {
-            TextBodyMedium(text = it)
+            TextBodyMedium(text = it, color = BoltTheme.colors.onSurfaceVariant)
         }
         Spacer(modifier = Modifier.height(BoltTheme.spacings.half))
 
