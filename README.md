@@ -3,6 +3,13 @@
 Courrier is a mail app for Android. It is a fork of [K-9 Mail](https://github.com/thunderbird/thunderbird-android),
 made to look and work as one with [Escale](https://github.com/CommanderSouza/escale), a launcher.
 
+<p>
+  <img src="app-k9mail/src/test/screenshots/drawer_light_r24.png" width="24%" alt="Folders">
+  <img src="app-k9mail/src/test/screenshots/list_light_r24.png" width="24%" alt="Message list">
+  <img src="app-k9mail/src/test/screenshots/settings_light_r24.png" width="24%" alt="Settings">
+  <img src="app-k9mail/src/test/screenshots/list_dark_r0.png" width="24%" alt="Message list, dark">
+</p>
+
 ## Install
 
 With [Obtainium](https://github.com/ImranR98/Obtainium): add
