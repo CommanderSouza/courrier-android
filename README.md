@@ -25,6 +25,7 @@ Android 12 or newer.
   Autocrypt keys to it. Turn it on in Escale (Settings > Integrations > OpenPGP), then pick it per account.
 - **Colours and corners** from Escale when it is the launcher, else the phone's dynamic colours. They change at
   once; notifications take the same colour.
+- **Called Mail** under its icon (E-mail in Portuguese), so the launcher shows what it is.
 - **In Escale**: mail in the search, and a widget with the newest mail and the unread count. A tap opens the
   mail in Courrier.
 - **Settings from K-9 Mail**: export them in K-9 Mail (Settings > Export settings) and import the file in
