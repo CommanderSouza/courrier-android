@@ -13,14 +13,3 @@ fun Theme.resolveColorAttribute(attrId: Int): Int {
 
     return typedValue.data
 }
-
-fun Theme.getIntArray(attrId: Int): IntArray {
-    val typedValue = TypedValue()
-
-    val found = resolveAttribute(attrId, typedValue, true)
-    if (!found) {
-        throw IllegalStateException("Couldn't resolve attribute ($attrId)")
-    }
-
-    return resources.getIntArray(typedValue.resourceId)
-}

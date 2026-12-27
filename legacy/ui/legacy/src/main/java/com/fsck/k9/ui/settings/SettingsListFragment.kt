@@ -28,6 +28,7 @@ import com.mikepenz.fastadapter.adapters.ItemAdapter
 import com.mikepenz.fastadapter.drag.ItemTouchCallback
 import com.mikepenz.fastadapter.drag.SimpleDragCallback
 import com.mikepenz.fastadapter.utils.DragDropUtil
+import local.escale.theme.EscaleGroups
 import net.thunderbird.core.android.account.LegacyAccount
 import net.thunderbird.core.common.provider.BrandNameProvider
 import net.thunderbird.feature.funding.api.FundingManager
@@ -78,6 +79,7 @@ class SettingsListFragment : Fragment(), ItemTouchCallback {
         recyclerView.adapter = settingsListAdapter
         recyclerView.layoutManager = LinearLayoutManager(context)
         touchHelper.attachToRecyclerView(recyclerView)
+        EscaleGroups.attach(recyclerView) { position -> settingsListAdapter.getItem(position) !is SettingsDividerItem }
     }
 
     private fun populateSettingsList() {

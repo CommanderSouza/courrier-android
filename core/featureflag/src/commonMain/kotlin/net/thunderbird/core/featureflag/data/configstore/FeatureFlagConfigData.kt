@@ -16,7 +16,6 @@ import net.thunderbird.core.featureflag.model.FlagOverrides
 @Serializable
 @ConsistentCopyVisibility
 data class FeatureFlagConfigData internal constructor(
-    val remoteCatalogConfig: RemoteCatalogConfig = RemoteCatalogConfig(),
     val targetingKey: Uuid? = null,
     val overrides: FlagOverrides = emptyMap(),
 ) {
@@ -26,7 +25,6 @@ data class FeatureFlagConfigData internal constructor(
 }
 
 internal object FeatureFlagConfigKeys {
-    val REMOTE_CATALOG_CONFIG_KEY = ConfigKey.StringKey("remote_catalog_config_key")
     val TARGETING_KEY = ConfigKey.StringKey("targeting_key")
 
     /** JSON-encoded [FlagOverrides], since the backend only supports scalar values. */

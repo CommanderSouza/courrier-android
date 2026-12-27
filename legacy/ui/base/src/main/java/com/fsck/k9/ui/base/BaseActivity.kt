@@ -23,6 +23,7 @@ import androidx.lifecycle.asLiveData
 import com.fsck.k9.controller.push.PushController
 import java.util.Locale
 import kotlin.math.max
+import local.escale.theme.EscaleGroups
 import net.thunderbird.core.ui.theme.api.Theme
 import net.thunderbird.core.ui.theme.manager.ThemeManager
 import org.koin.android.ext.android.inject
@@ -58,6 +59,7 @@ abstract class BaseActivity(
             isAppearanceLightStatusBars = themeManager.appTheme == Theme.LIGHT
         }
 
+        EscaleGroups.follow(this)
         super.onCreate(savedInstanceState)
 
         setLayoutDirection()

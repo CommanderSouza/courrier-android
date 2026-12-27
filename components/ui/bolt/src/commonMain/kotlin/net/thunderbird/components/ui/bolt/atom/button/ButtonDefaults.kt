@@ -7,6 +7,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import androidx.compose.material3.ButtonColors as Material3ButtonColors
 import androidx.compose.material3.ButtonDefaults as Material3ButtonDefaults
 
@@ -14,6 +16,9 @@ import androidx.compose.material3.ButtonDefaults as Material3ButtonDefaults
  * Contains the default values used by buttons in the design system.
  */
 data object ButtonDefaults {
+    /** The height of buttons in a screen's content, the same as Escale's search field. */
+    internal val MinHeight = 48.dp
+
     val ContentPadding = Material3ButtonDefaults.ContentPadding
 
     /**
@@ -108,7 +113,7 @@ data object ButtonDefaults {
      */
     @Composable
     fun filledShape(
-        shape: Shape = Material3ButtonDefaults.shape,
+        shape: Shape = BoltTheme.shapes.medium,
     ): ButtonShape = ButtonShape(shape = shape)
 
     /**
@@ -121,7 +126,7 @@ data object ButtonDefaults {
     @Composable
     fun outlinedShape(
         enabled: Boolean = true,
-        shape: Shape = Material3ButtonDefaults.outlinedShape,
+        shape: Shape = BoltTheme.shapes.medium,
         border: ButtonBorderStroke = outlinedButtonBorder(enabled),
     ): ButtonShape = ButtonShape(shape = shape, borderStroke = border)
 

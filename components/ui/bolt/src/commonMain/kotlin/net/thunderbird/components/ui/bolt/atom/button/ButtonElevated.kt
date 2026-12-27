@@ -1,12 +1,14 @@
 package net.thunderbird.components.ui.bolt.atom.button
 
-import androidx.compose.material3.ElevatedButton as Material3ElevatedButton
-import androidx.compose.material3.Text as Material3Text
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import net.thunderbird.components.ui.bolt.PreviewWithThemes
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
+import androidx.compose.material3.ElevatedButton as Material3ElevatedButton
+import androidx.compose.material3.Text as Material3Text
 
 @Composable
 fun ButtonElevated(
@@ -17,7 +19,8 @@ fun ButtonElevated(
 ) {
     Material3ElevatedButton(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.heightIn(min = ButtonDefaults.MinHeight),
+        shape = BoltTheme.shapes.medium,
         enabled = enabled,
     ) {
         Material3Text(

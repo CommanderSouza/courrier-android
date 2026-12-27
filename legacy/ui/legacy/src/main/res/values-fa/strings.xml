@@ -950,7 +950,6 @@
     <string name="account_settings_signature_clear_label">پاک کردن امضا</string>
     <string name="sort_by_then_by">سپس بر اساس…</string>
     <string name="sort_by_indicator">•</string>
-    <string name="remote_feature_flag_preferences">پرچم‌های قابلیت از راه دور</string>
     <string name="animation_setting_on">روشن</string>
     <string name="animation_setting_off">خاموش</string>
     <string name="animation_setting_follow_system">پیروی از تنظیمات پیش‌فرض سیستم</string>

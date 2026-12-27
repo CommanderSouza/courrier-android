@@ -11,7 +11,6 @@ internal fun SettingListPreview() {
         FolderSettingList(
             onSyncAccountClick = {},
             onSyncAllAccountsClick = {},
-            onSettingsClick = {},
             isUnifiedAccount = false,
             isLoading = true,
         )
@@ -25,7 +24,6 @@ internal fun SettingListWithUnifiedAccountPreview() {
         FolderSettingList(
             onSyncAccountClick = {},
             onSyncAllAccountsClick = {},
-            onSettingsClick = {},
             isUnifiedAccount = true,
             isLoading = false,
         )

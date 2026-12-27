@@ -180,7 +180,6 @@ internal class DrawerViewModel(
                 }
             }
 
-            Event.OnSettingsClick -> emitEffect(Effect.OpenSettings)
 
             Event.OnSyncAccount -> onSyncAccount()
 

@@ -282,9 +282,6 @@ include(
 )
 
 include(
-    ":feature:thundermail:api",
-    ":feature:thundermail:internal:common",
-    ":feature:thundermail:k9mail",
 )
 
 check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_21)) {

@@ -450,18 +450,6 @@ internal class DrawerViewModelTest {
             }
         }
 
-    @Test
-    fun `should emit OpenSettings effect when OnSettingsClick event is received`() = runMviTest {
-        val testSubject = createTestSubject()
-        val turbines = turbinesWithInitialStateCheck(testSubject, State())
-
-        testSubject.event(Event.OnSettingsClick)
-
-        turbines.assertThatAndEffectTurbineConsumed {
-            isEqualTo(Effect.OpenSettings)
-        }
-    }
-
     private fun createTestSubject(
         initialState: State = State(),
         drawerConfigFlow: Flow<DrawerConfig> = flow { emit(createDrawerConfig()) },

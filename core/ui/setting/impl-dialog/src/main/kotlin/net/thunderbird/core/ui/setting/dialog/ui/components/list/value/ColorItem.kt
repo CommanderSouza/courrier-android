@@ -31,7 +31,7 @@ internal fun ColorItem(
     ) {
         TextTitleMedium(text = setting.title())
         setting.description()?.let {
-            TextBodyMedium(text = it)
+            TextBodyMedium(text = it, color = BoltTheme.colors.onSurfaceVariant)
         }
     }
 }

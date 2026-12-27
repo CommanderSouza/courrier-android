@@ -64,7 +64,7 @@ fun OnboardingNavHost(
     ) {
         composable(route = NESTED_NAVIGATION_ROUTE_WELCOME) {
             WelcomeScreen(
-                onStartClick = { onFinish(OnboardingRoute.ThundermailAddAccount) },
+                onStartClick = { navController.navigateToAccountSetup() },
                 onImportClick = { navController.navigateToSettingsImport() },
                 appNameProvider = koinInject(),
             )
@@ -73,7 +73,6 @@ fun OnboardingNavHost(
         composable(route = NESTED_NAVIGATION_ROUTE_MIGRATION) {
             onboardingMigrationManager.OnboardingMigrationScreen(
                 onQrCodeScan = { navController.navigateToSettingsImportQrCode() },
-                onThundermailClick = { onFinish(OnboardingRoute.ThundermailSignIn) },
                 onAddAccount = { navController.navigateToAccountSetup() },
                 onImport = { navController.navigateToSettingsImport() },
             )
@@ -83,15 +82,8 @@ fun OnboardingNavHost(
             AccountSetupNavHost(
                 onBack = { navController.popBackStack() },
                 onFinish = { route: AccountSetupRoute ->
-                    when (route) {
-                        is AccountSetupRoute.AccountSetup -> {
-                            navController.navigateToPermissions()
-                        }
-
-                        AccountSetupRoute.ThundermailScanQrCode -> onFinish(OnboardingRoute.ThundermailScanQrCode)
-
-                        AccountSetupRoute.ThundermailSignIn -> onFinish(OnboardingRoute.ThundermailSignIn)
-                    }
+                    accountUuid = (route as AccountSetupRoute.AccountSetup).accountId
+                    navController.navigateToPermissions()
                 },
                 skipToIncomingValidation = false,
             )

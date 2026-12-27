@@ -17,9 +17,7 @@ class ContactPictureLoader(
     private val contactLetterBitmapCreator: ContactLetterBitmapCreator,
 ) {
     private val pictureSizeInPx: Int = PICTURE_SIZE.toDip(context)
-    private val backgroundCacheId: String = with(contactLetterBitmapCreator.config) {
-        if (hasDefaultBackgroundColor) defaultBackgroundColor.toString() else "*"
-    }
+    private val backgroundCacheId: String = contactLetterBitmapCreator.config.colors.toString()
 
     fun setContactPicture(imageView: ImageView, address: Address) {
         Glide.with(imageView.context)

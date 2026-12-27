@@ -708,7 +708,6 @@ open class MessageHomeActivity :
             openAddAccount = { launchAddAccountScreen() },
             openFolder = { accountId, folderId -> openFolder(accountId, folderId) },
             openUnifiedFolder = { openUnifiedFolders() },
-            openSettings = { SettingsActivity.launch(this) },
             createDrawerListener = { createDrawerListener() },
         )
     }

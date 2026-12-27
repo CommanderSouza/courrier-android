@@ -925,7 +925,6 @@
     <string name="sort_by_indicator">•</string>
     <string name="folder_list_show_hidden_folders">Amosar cartafoles ocultos</string>
     <string name="navigation_drawer_preferences">Menú lateral</string>
-    <string name="remote_feature_flag_preferences">Indicadores de funcións remotas</string>
     <string name="animation_setting_on">Activado</string>
     <string name="animation_setting_off">Desactivado</string>
     <string name="animation_setting_follow_system">Usar o predeterminado do sistema</string>

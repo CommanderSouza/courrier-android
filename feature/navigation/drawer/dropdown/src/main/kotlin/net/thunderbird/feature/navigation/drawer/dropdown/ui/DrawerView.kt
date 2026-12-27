@@ -17,7 +17,6 @@ internal fun DrawerView(
     openAccount: (accountId: AccountId) -> Unit,
     openFolder: (accountId: AccountId, folderId: Long) -> Unit,
     openUnifiedFolder: () -> Unit,
-    openSettings: () -> Unit,
     openAddAccount: () -> Unit,
     closeDrawer: () -> Unit,
     viewModel: ViewModel = koinViewModel<DrawerViewModel>(),
@@ -33,7 +32,6 @@ internal fun DrawerView(
 
             Effect.OpenUnifiedFolder -> openUnifiedFolder()
 
-            is Effect.OpenSettings -> openSettings()
 
             Effect.OpenAddAccount -> openAddAccount()
 

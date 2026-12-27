@@ -32,7 +32,6 @@ class DropDownDrawer(
     private val openAccount: (accountId: AccountId) -> Unit,
     private val openFolder: (accountId: AccountId, folderId: Long) -> Unit,
     private val openUnifiedFolder: () -> Unit,
-    private val openSettings: () -> Unit,
     private val openAddAccount: () -> Unit,
     createDrawerListener: () -> DrawerLayout.DrawerListener,
 ) : NavigationDrawer, KoinComponent {
@@ -61,7 +60,6 @@ class DropDownDrawer(
                     openAccount = openAccount,
                     openFolder = openFolder,
                     openUnifiedFolder = openUnifiedFolder,
-                    openSettings = openSettings,
                     openAddAccount = openAddAccount,
                     closeDrawer = { close() },
                 )

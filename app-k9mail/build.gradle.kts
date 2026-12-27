@@ -1,5 +1,6 @@
 plugins {
     id(ThunderbirdPlugins.App.androidCompose)
+    alias(libs.plugins.roborazzi)
 }
 
 // The release key lives outside the repo and the cloud: ~/.secrets/courrier-android.jks, its
@@ -156,8 +157,6 @@ dependencies {
     implementation(projects.feature.funding.noop)
     implementation(projects.feature.migration.launcher.noop)
     implementation(projects.feature.onboarding.migration.noop)
-    implementation(projects.feature.thundermail.api)
-    implementation(projects.feature.thundermail.k9mail)
     implementation(projects.feature.telemetry.noop)
     implementation(projects.feature.widget.messageList)
     implementation(projects.feature.widget.messageListGlance)
@@ -175,13 +174,23 @@ dependencies {
     // Required for DependencyInjectionTest
     testImplementation(projects.feature.account.api)
     testImplementation(projects.feature.account.common)
-    testImplementation(projects.feature.thundermail.internal.common)
     testImplementation(projects.plugins.openpgpApiLib.openpgpApi)
     testImplementation(projects.feature.changelog.api)
     testImplementation(projects.feature.changelog.internal)
 
     testImplementation(libs.appauth)
     testImplementation(libs.robolectric)
+
+    // For ScreensTest
+    testImplementation(projects.mail.common)
+    testImplementation(projects.core.android.account)
+    testImplementation(projects.feature.mail.account.api)
+    testImplementation(projects.feature.account.setup)
+    testImplementation(projects.legacy.message)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.preferencex)
+    testImplementation(libs.searchPreference)
+    testImplementation(libs.roborazzi)
 }
 
 codeCoverage {

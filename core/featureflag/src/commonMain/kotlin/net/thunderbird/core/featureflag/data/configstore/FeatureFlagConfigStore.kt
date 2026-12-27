@@ -46,7 +46,6 @@ private class FeatureFlagConfigDefinition(override val id: ConfigId) : ConfigDef
     override val keys: List<ConfigKey<*>> = listOf(
         FeatureFlagConfigKeys.TARGETING_KEY,
         FeatureFlagConfigKeys.OVERRIDES,
-        FeatureFlagConfigKeys.REMOTE_CATALOG_CONFIG_KEY,
     )
     private val json = Json {
         encodeDefaults = true

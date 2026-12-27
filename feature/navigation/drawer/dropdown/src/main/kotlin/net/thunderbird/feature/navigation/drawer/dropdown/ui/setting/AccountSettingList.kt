@@ -3,7 +3,6 @@ package net.thunderbird.feature.navigation.drawer.dropdown.ui.setting
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -19,7 +18,6 @@ import net.thunderbird.feature.navigation.drawer.dropdown.R
 internal fun AccountSettingList(
     onAddAccountClick: () -> Unit,
     onSyncAllAccountsClick: () -> Unit,
-    onSettingsClick: () -> Unit,
     isLoading: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -56,13 +54,5 @@ internal fun AccountSettingList(
                 onClick = onAddAccountClick,
                 icon = Icons.Outlined.Add,
             )
-        }
-        item(span = { if (hideText) GridItemSpan(1) else GridItemSpan(maxLineSpan) }) {
-            SettingListItem(
-                label = stringResource(id = R.string.navigation_drawer_dropdown_action_settings),
-                onClick = onSettingsClick,
-                icon = Icons.Outlined.Settings,
-            )
-        }
-    }
+        }    }
 }
