@@ -938,7 +938,6 @@
     <string name="account_settings_signature_preview">署名のプレビュー</string>
     <string name="account_settings_signature_preview_empty">こちらに署名のプレビューが表示されます</string>
     <string name="account_settings_signature_clear_label">署名をクリア</string>
-    <string name="remote_feature_flag_preferences">リモート機能フラグ</string>
     <string name="animation_setting_on">オン</string>
     <string name="animation_setting_off">オフ</string>
     <string name="animation_setting_follow_system">システム標準を使用</string>

@@ -954,7 +954,6 @@
     <string name="message_view_from_me_text">mig</string>
     <string name="account_settings_signature_preview_empty">Förhandsgranskningen av din signatur visas här</string>
     <string name="error_no_contact_provider">Ingen kontaktapp hittades. Installera en kontaktapp för att lägga till den här adressen.</string>
-    <string name="remote_feature_flag_preferences">Fjärrstyrda funktionsflaggor</string>
     <string name="account_setup_visibility_and_syncing">Synkronisering och push för mappar</string>
     <string name="account_settings_folder_sync_and_push">Synkronisering och push för mappar</string>
     <string name="account_settings_fetching_and_data_limits">Hämtning och databegränsningar</string>

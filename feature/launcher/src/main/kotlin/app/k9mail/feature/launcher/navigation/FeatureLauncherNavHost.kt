@@ -14,7 +14,6 @@ import app.k9mail.feature.launcher.FeatureLauncherExternalContract.AccountSetupC
 import app.k9mail.feature.launcher.FeatureLauncherExternalContract.MessageListLauncher
 import app.k9mail.feature.onboarding.main.navigation.OnboardingNavigation
 import app.k9mail.feature.onboarding.main.navigation.OnboardingRoute
-import net.thunderbird.core.featureflag.navigation.RemoteFeatureFlagNavigation
 import net.thunderbird.feature.account.settings.api.AccountSettingsNavigation
 import net.thunderbird.feature.account.settings.api.AccountSettingsRoute
 import net.thunderbird.feature.debug.settings.navigation.SecretDebugSettingsNavigation
@@ -39,7 +38,6 @@ fun FeatureLauncherNavHost(
     fundingNavigation: FundingNavigation = koinInject(),
     secretDebugSettingsNavigation: SecretDebugSettingsNavigation = koinInject(),
     changelogNavigation: ChangelogNavigation = koinInject(),
-    remoteFeatureFlagNavigation: RemoteFeatureFlagNavigation = koinInject(),
 ) {
     val activity = LocalActivity.current as ComponentActivity
 
@@ -118,16 +116,6 @@ fun FeatureLauncherNavHost(
                     SecretDebugSettingsRoute.Tab.Notification -> onBack()
                     SecretDebugSettingsRoute.Tab.FeatureFlag -> messageListLauncher.launch(accountUuid = null)
                 }
-            },
-        )
-
-        remoteFeatureFlagNavigation.registerRoutes(
-            navGraphBuilder = this,
-            onBack = onBack,
-            onFinish = { route ->
-                navController.navigate(
-                    route = SecretDebugSettingsRoute(tab = SecretDebugSettingsRoute.Tab.FeatureFlag),
-                )
             },
         )
     }

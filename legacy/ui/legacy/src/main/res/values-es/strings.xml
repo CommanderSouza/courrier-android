@@ -960,7 +960,6 @@
     <string name="account_settings_signature_preview_empty">Aquí aparecerá la vista previa de tu firma</string>
     <string name="account_settings_signature_clear_label">Borrar firma</string>
     <string name="sort_by_indicator">•</string>
-    <string name="remote_feature_flag_preferences">Indicadores de funciones remotos</string>
     <string name="message_compose_encrypting_message">Cifrando el mensaje…</string>
     <string name="error_no_contact_provider">No se ha encontrado ninguna aplicación de contactos. Instala una aplicación de contactos para añadir esta dirección.</string>
 </resources>
