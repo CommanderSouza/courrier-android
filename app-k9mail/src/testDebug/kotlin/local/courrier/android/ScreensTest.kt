@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Looper
 import androidx.compose.runtime.snapshots.Snapshot
-import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
@@ -46,6 +45,7 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.Robolectric
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -61,6 +61,8 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
     private val context: Context get() = ApplicationProvider.getApplicationContext()
     private val koin get() = GlobalContext.get()
     private lateinit var account: AccountId
+
+    private val opened = mutableListOf<ActivityController<*>>()
 
     @Before
     fun setUp() {
@@ -88,6 +90,9 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
     /** Each test starts the app anew. Koin is forgotten, not closed: K-9's log asks it for its level while it closes. */
     @After
     fun tearDown() {
+        // Left open, they go on drawing with the resources of the next test
+        opened.forEach { it.close() }
+        settle(3)
         for (field in GlobalContext::class.java.declaredFields) {
             if (field.name.startsWith("_koin")) field.apply { isAccessible = true }.set(GlobalContext, null)
         }
@@ -104,7 +109,7 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
     }
 
     private inline fun <reified T : Activity> open(intent: Intent = Intent(context, T::class.java)): T =
-        Robolectric.buildActivity(T::class.java, intent).setup().get().also { settle() }
+        Robolectric.buildActivity(T::class.java, intent).also { opened += it }.setup().get().also { settle() }
 
     private fun shoot(file: String) {
         settle()
@@ -126,7 +131,7 @@ class ScreensTest(private val dark: Boolean, private val corner: Int) {
 
     @Test
     fun drawer() {
-        home().findViewById<DrawerLayout>(com.fsck.k9.ui.R.id.navigation_drawer_layout).openDrawer(GravityCompat.START, false)
+        home().findViewById<DrawerLayout>(com.fsck.k9.ui.R.id.navigation_drawer_layout).open()
         // The panel is laid out by the first drawing and filled by the second.
         shoot("drawer")
         shoot("drawer")
