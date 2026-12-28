@@ -9,12 +9,19 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
+import androidx.activity.compose.setContent
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.Toolbar
+import androidx.compose.runtime.Composable
 import androidx.core.view.get
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.recyclerview.widget.RecyclerView
+import app.k9mail.feature.account.server.certificate.domain.ServerCertificateDomainContract.ServerCertificateErrorRepository
+import app.k9mail.feature.account.server.certificate.domain.entity.ServerCertificateError
+import app.k9mail.feature.account.server.certificate.ui.ServerCertificateErrorScreen
 import app.k9mail.feature.launcher.FeatureLauncherTarget
+import app.k9mail.feature.onboarding.permissions.ui.PermissionsScreen
 import app.k9mail.legacy.message.controller.MessageReference
 import com.fsck.k9.activity.ChooseIdentity
 import com.fsck.k9.activity.EditIdentity
@@ -26,8 +33,10 @@ import com.fsck.k9.ui.messagesource.MessageSourceActivity
 import com.fsck.k9.ui.messageview.MessageTopView
 import com.fsck.k9.ui.push.PushInfoActivity
 import java.io.ByteArrayInputStream
+import java.security.cert.CertificateFactory
+import java.security.cert.X509Certificate
 import net.thunderbird.core.common.mail.Flag
-import net.thunderbird.feature.changelog.api.ChangeLogMode
+import net.thunderbird.feature.navigation.changelog.api.ChangeLogMode
 import net.thunderbird.feature.search.legacy.LocalMessageSearch
 import org.junit.Test
 import org.robolectric.ParameterizedRobolectricTestRunner
@@ -150,12 +159,16 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
     @Test
     fun attachments() {
         receive("plan")
-        readBody("plan")
+        val mail = readBody("plan")
         shoot("message_files")
+        mail.findViewById<View>(R.id.attachment_summary_container).performClick()
+        shoot("message_files_sheet")
+        shoot("message_files_sheet")
     }
 
     /** Opens [uid] with room for its page, whose text cannot be drawn here. */
     private fun readBody(uid: String) = read(uid).also {
+        for (wait in 1..20) if (it.findViewById<View>(R.id.message_content) == null) settle()
         it.findViewById<View>(R.id.message_content).minimumHeight = (PAGE_HEIGHT * it.resources.displayMetrics.density).toInt()
         settle()
     }
@@ -194,6 +207,32 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
     }
 
     @Test
+    fun permissions() = setup("setup_permissions") { PermissionsScreen(onNext = {}) }
+
+    @Test
+    fun certificate() {
+        koin.get<ServerCertificateErrorRepository>().setCertificateError(
+            ServerCertificateError("mail.example.com", 993, listOf(certificate)),
+        )
+        val screen = setup("setup_certificate") { ServerCertificateErrorScreen(onServerCertificateAcceptClick = {}, onBack = {}) }
+        // Its second button, at the end of the screen
+        val height = screen.window.decorView.height / screen.resources.displayMetrics.density
+        screen.tap(200, (height - 36).toInt())
+        shoot("setup_certificate_more")
+    }
+
+    private val certificate by lazy {
+        javaClass.getResourceAsStream("/certificate.pem")!!.use {
+            CertificateFactory.getInstance("X.509").generateCertificate(it) as X509Certificate
+        }
+    }
+
+    private fun setup(name: String, screen: @Composable () -> Unit) = open<PushInfoActivity>().also {
+        it.setContent { CourrierTheme { screen() } }
+        shoot(name)
+    }
+
+    @Test
     fun changelog() {
         launcher(FeatureLauncherTarget.Changelog(ChangeLogMode.CHANGE_LOG))
         shoot("changelog")
@@ -206,7 +245,10 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
     fun noMessage() = state("message_none", R.layout.empty_message_view)
 
     private fun state(name: String, layout: Int) {
-        open<PushInfoActivity>().setContentView(layout)
+        open<PushInfoActivity>().apply {
+            setContentView(layout)
+            findViewById<TextView>(R.id.message_list_error_message)?.setText(R.string.message_list_error_folder_not_found)
+        }
         shoot(name)
     }
 

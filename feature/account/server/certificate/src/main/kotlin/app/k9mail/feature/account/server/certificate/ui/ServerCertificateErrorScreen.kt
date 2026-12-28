@@ -94,8 +94,8 @@ private fun ButtonBar(
                 .padding(
                     start = BoltTheme.spacings.double,
                     end = BoltTheme.spacings.double,
-                    top = BoltTheme.spacings.half,
-                    bottom = BoltTheme.spacings.half,
+                    top = BoltTheme.spacings.default,
+                    bottom = BoltTheme.spacings.double,
                 ),
         ) { contentPadding ->
             Column(

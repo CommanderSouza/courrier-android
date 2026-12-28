@@ -1,5 +1,6 @@
 package app.k9mail.feature.account.server.certificate.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,9 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.k9mail.feature.account.server.certificate.R
 import app.k9mail.feature.account.server.certificate.domain.entity.ServerCertificateProperties
-import net.thunderbird.components.ui.bolt.atom.text.TextBodyLarge
-import net.thunderbird.components.ui.bolt.atom.text.TextLabelSmall
-import net.thunderbird.components.ui.bolt.atom.text.TextTitleLarge
+import net.thunderbird.components.ui.bolt.atom.text.TextBodyMedium
+import net.thunderbird.components.ui.bolt.atom.text.TextTitleMedium
 import net.thunderbird.components.ui.bolt.atom.text.TextTitleSmall
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import okio.ByteString
@@ -26,13 +26,12 @@ internal fun ServerCertificateView(
     fingerprintFormatter: FingerprintFormatter = koinInject(),
 ) {
     Column(
-        modifier = modifier.padding(
-            start = BoltTheme.spacings.double,
-            end = BoltTheme.spacings.double,
-            top = BoltTheme.spacings.double,
-        ),
+        modifier = modifier
+            .padding(horizontal = BoltTheme.spacings.oneHalf)
+            .background(color = BoltTheme.colors.surfaceBright, shape = BoltTheme.shapes.medium)
+            .padding(BoltTheme.spacings.double),
     ) {
-        TextTitleLarge(stringResource(R.string.account_server_certificate_section_title))
+        TextTitleMedium(stringResource(R.string.account_server_certificate_section_title))
         Spacer(modifier = Modifier.height(BoltTheme.spacings.double))
 
         if (serverCertificateProperties.subjectAlternativeNames.isNotEmpty()) {
@@ -45,26 +44,26 @@ internal fun ServerCertificateView(
         }
 
         TextTitleSmall(stringResource(R.string.account_server_certificate_not_valid_before))
-        TextBodyLarge(text = serverCertificateProperties.notValidBefore)
+        TextBodyMedium(text = serverCertificateProperties.notValidBefore)
 
         Spacer(modifier = Modifier.height(BoltTheme.spacings.default))
 
         TextTitleSmall(stringResource(R.string.account_server_certificate_not_valid_after))
-        TextBodyLarge(text = serverCertificateProperties.notValidAfter)
+        TextBodyMedium(text = serverCertificateProperties.notValidAfter)
 
         Spacer(modifier = Modifier.height(BoltTheme.spacings.double))
 
         TextTitleSmall(stringResource(R.string.account_server_certificate_subject))
-        TextBodyLarge(text = serverCertificateProperties.subject)
+        TextBodyMedium(text = serverCertificateProperties.subject)
 
         Spacer(modifier = Modifier.height(BoltTheme.spacings.double))
 
         TextTitleSmall(stringResource(R.string.account_server_certificate_issuer))
-        TextBodyLarge(text = serverCertificateProperties.issuer)
+        TextBodyMedium(text = serverCertificateProperties.issuer)
 
         Spacer(modifier = Modifier.height(BoltTheme.spacings.double))
 
-        TextLabelSmall(text = stringResource(R.string.account_server_certificate_fingerprints_section))
+        TextTitleMedium(text = stringResource(R.string.account_server_certificate_fingerprints_section))
         Spacer(modifier = Modifier.height(BoltTheme.spacings.default))
 
         Fingerprint("SHA-1", serverCertificateProperties.fingerprintSha1, fingerprintFormatter)
@@ -86,7 +85,7 @@ private fun Fingerprint(
 
     Column {
         TextTitleSmall(text = title)
-        TextBodyLarge(text = formattedFingerprint)
+        TextBodyMedium(text = formattedFingerprint)
         Spacer(modifier = Modifier.height(BoltTheme.spacings.double))
     }
 }
@@ -94,10 +93,10 @@ private fun Fingerprint(
 @Composable
 private fun BulletedListItem(text: String) {
     Row {
-        TextBodyLarge(
+        TextBodyMedium(
             text = "\u2022",
             modifier = Modifier.padding(horizontal = BoltTheme.spacings.half),
         )
-        TextBodyLarge(text = text)
+        TextBodyMedium(text = text)
     }
 }

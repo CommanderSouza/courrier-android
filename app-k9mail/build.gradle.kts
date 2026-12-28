@@ -187,6 +187,8 @@ dependencies {
     testImplementation(projects.core.android.account)
     testImplementation(projects.feature.mail.account.api)
     testImplementation(projects.feature.account.setup)
+    testImplementation(projects.feature.account.server.certificate)
+    testImplementation(projects.feature.onboarding.permissions)
     testImplementation(projects.legacy.message)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.preferencex)

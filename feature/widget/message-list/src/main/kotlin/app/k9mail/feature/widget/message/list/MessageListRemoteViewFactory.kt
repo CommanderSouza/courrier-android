@@ -85,6 +85,7 @@ internal class MessageListRemoteViewFactory(private val context: Context) : Remo
 
         remoteView.setTextViewText(R.id.mail_date, item.displayDate)
         remoteView.setTextViewText(R.id.mail_preview, item.preview)
+        remoteView.setViewVisibility(R.id.mail_preview, if (item.preview.isBlank()) View.GONE else View.VISIBLE)
 
         if (item.threadCount > 1) {
             remoteView.setTextViewText(R.id.thread_count, item.threadCount.toString())

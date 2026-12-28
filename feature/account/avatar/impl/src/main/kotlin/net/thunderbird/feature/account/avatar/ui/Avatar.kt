@@ -58,7 +58,6 @@ fun Avatar(
                 is Avatar.Monogram -> {
                     AvatarMonogram(
                         monogram = avatar.value,
-                        color = color,
                         size = size,
                     )
                 }

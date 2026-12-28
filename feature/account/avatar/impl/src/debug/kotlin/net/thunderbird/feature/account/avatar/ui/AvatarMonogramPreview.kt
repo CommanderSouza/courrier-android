@@ -1,7 +1,6 @@
 package net.thunderbird.feature.account.avatar.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import net.thunderbird.components.ui.bolt.PreviewWithTheme
 
@@ -11,7 +10,6 @@ internal fun AvatarMonogramPreview() {
     PreviewWithTheme {
         AvatarMonogram(
             monogram = "AB",
-            color = Color.Red,
             size = AvatarSize.MEDIUM,
         )
     }
@@ -23,7 +21,6 @@ internal fun AvatarMonogramLargePreview() {
     PreviewWithTheme {
         AvatarMonogram(
             monogram = "AB",
-            color = Color.Red,
             size = AvatarSize.LARGE,
         )
     }

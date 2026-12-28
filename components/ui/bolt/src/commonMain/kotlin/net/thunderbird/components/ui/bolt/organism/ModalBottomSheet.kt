@@ -5,6 +5,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import androidx.compose.material3.ModalBottomSheet as MaterialModalBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -20,6 +21,7 @@ fun ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
         modifier = modifier,
+        containerColor = BoltTheme.colors.surfaceContainer,
         content = content,
     )
 }

@@ -4,6 +4,7 @@ package local.courrier.android
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Looper
 import android.os.SystemClock
 import android.view.MotionEvent
@@ -24,6 +25,7 @@ import com.fsck.k9.mail.MessageDownloadState
 import com.fsck.k9.mail.internet.MimeMessage
 import com.fsck.k9.mailstore.LocalStoreProvider
 import com.fsck.k9.mailstore.SaveMessageDataCreator
+import com.fsck.k9.provider.AttachmentProvider
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import java.time.Duration
@@ -63,6 +65,8 @@ abstract class AppTest(private val dark: Boolean, private val corner: Int) {
     fun setUp() {
         if (dark) RuntimeEnvironment.setQualifiers("+night")
         SampleLook.use(context, corner)
+        // Known once Android has started the provider, which happens late here
+        AttachmentProvider.CONTENT_URI = Uri.parse("content://${context.packageName}.attachmentprovider")
         // From the test before
         koin.get<LegacyAccountManager>().findAll().forEach { koin.get<AccountRemover>().removeAccount(it.id) }
         K9.setDatabasesUpToDate(false)
