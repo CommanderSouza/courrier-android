@@ -16,6 +16,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
 
+/** As the pictures of people in lists. */
+private val LIST_AVATAR_SIZE = 40.dp
+
 @Composable
 internal fun AvatarLayout(
     color: Color,
@@ -56,7 +59,7 @@ internal fun AvatarLayout(
 @Composable
 private fun getAvatarSize(size: AvatarSize): Dp {
     return when (size) {
-        AvatarSize.MEDIUM -> BoltTheme.sizes.iconAvatar
+        AvatarSize.MEDIUM -> LIST_AVATAR_SIZE
         AvatarSize.LARGE -> BoltTheme.sizes.large
     }
 }

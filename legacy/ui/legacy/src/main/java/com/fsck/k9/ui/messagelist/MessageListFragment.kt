@@ -69,6 +69,7 @@ import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import app.k9mail.core.android.common.contact.ContactRepository
+import local.escale.theme.showIcons
 import net.thunderbird.components.ui.bolt.atom.DividerHorizontal
 import net.thunderbird.components.ui.bolt.atom.Surface
 import net.thunderbird.components.ui.bolt.atom.text.TextBodyLarge
@@ -2165,6 +2166,7 @@ class MessageListFragment :
 
         override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
             mode.menuInflater.inflate(R.menu.message_list_context_menu, menu)
+            showIcons(menu)
 
             setContextCapabilities(account, menu)
             return true

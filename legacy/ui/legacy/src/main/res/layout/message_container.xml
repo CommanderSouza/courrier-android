@@ -7,67 +7,85 @@
     android:layout_height="match_parent"
     >
 
-    <!-- Content area -->
-    <com.fsck.k9.view.MessageWebView
-        android:id="@+id/message_content"
-        android:layout_height="wrap_content"
-        android:layout_width="fill_parent"
-        />
-
-    <!-- Unsigned content area -->
-    <LinearLayout
+    <!-- One card, whose corners clip the page -->
+    <local.escale.theme.EscaleGroup
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:id="@+id/message_unsigned_container"
-        android:visibility="gone"
-        tools:visibility="visible"
+        android:layout_marginHorizontal="12dp"
         >
 
         <LinearLayout
-            android:id="@+id/message_unsigned_divider"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:clipToOutline="true"
+            android:orientation="vertical"
             >
 
-            <View
-                android:layout_width="16dp"
-                android:layout_height="4dp"
-                android:layout_marginTop="1dp"
-                android:layout_gravity="center_vertical"
-                android:background="#d55"
-                />
-
-            <com.google.android.material.textview.MaterialTextView
+            <!-- Content area -->
+            <com.fsck.k9.view.MessageWebView
+                android:id="@+id/message_content"
                 android:layout_height="wrap_content"
-                android:layout_width="wrap_content"
-                android:layout_marginLeft="8dp"
-                android:layout_marginRight="8dp"
-                android:textAppearance="?android:textAppearanceSmall"
-                android:text="@string/unsigned_text_divider_label"
-                android:textColor="#d55"
+                android:layout_width="fill_parent"
                 />
 
-            <View
-                android:layout_width="wrap_content"
-                android:layout_height="4dp"
-                android:layout_marginTop="1dp"
-                android:layout_gravity="center_vertical"
-                android:background="#d55"
-                />
+            <!-- Unsigned content area -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:id="@+id/message_unsigned_container"
+                android:visibility="gone"
+                tools:visibility="visible"
+                >
+
+                <LinearLayout
+                    android:id="@+id/message_unsigned_divider"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    >
+
+                    <View
+                        android:layout_width="16dp"
+                        android:layout_height="4dp"
+                        android:layout_marginTop="1dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="?attr/colorError"
+                        />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginRight="8dp"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:text="@string/unsigned_text_divider_label"
+                        android:textColor="?attr/colorError"
+                        />
+
+                    <View
+                        android:layout_width="wrap_content"
+                        android:layout_height="4dp"
+                        android:layout_marginTop="1dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="?attr/colorError"
+                        />
+
+                </LinearLayout>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/message_unsigned_text"
+                    android:layout_height="wrap_content"
+                    android:layout_width="fill_parent"
+                    android:padding="16dp"
+                    tools:text="Unsigned text content"
+                    />
+
+            </LinearLayout>
 
         </LinearLayout>
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/message_unsigned_text"
-            android:layout_height="wrap_content"
-            android:layout_width="fill_parent"
-            android:padding="8dp"
-            tools:text="Unsigned text content"
-            />
-
-    </LinearLayout>
+    </local.escale.theme.EscaleGroup>
 
     <!-- Attachments area -->
     <LinearLayout

@@ -86,6 +86,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import local.escale.theme.EscaleGroups
+import local.escale.theme.showIcons
 import net.jcip.annotations.GuardedBy
 import net.thunderbird.components.core.logging.Logger
 import net.thunderbird.components.core.outcome.Outcome
@@ -592,7 +593,7 @@ class LegacyMessageListFragment :
         itemTouchHelper.attachToRecyclerView(recyclerView)
 
         recyclerView.adapter = adapter
-        EscaleGroups.attach(recyclerView) { position ->
+        EscaleGroups.attach(recyclerView, hasTitles = false) { position ->
             adapter.viewItems.getOrNull(position) !is MessageListViewItem.InAppNotificationBannerList
         }
 
@@ -2068,6 +2069,7 @@ class LegacyMessageListFragment :
             activity?.reportFullyDrawn()
         }
         initialMessageListLoad = false
+        view?.findViewById<View>(R.id.message_list_empty)?.isVisible = messageListItems.isEmpty()
 
         currentFolder?.let { currentFolder ->
             currentFolder.moreMessages = messageListInfo.hasMoreMessages
@@ -2550,6 +2552,7 @@ class LegacyMessageListFragment :
 
         override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
             mode.menuInflater.inflate(R.menu.message_list_context_menu, menu)
+            showIcons(menu)
 
             setContextCapabilities(account, menu)
             return true

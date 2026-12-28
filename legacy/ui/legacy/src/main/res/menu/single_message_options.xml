@@ -3,26 +3,32 @@
     xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/reply"
+        android:icon="@drawable/ic_reply"
         android:title="@string/reply_action"
         />
     <item
         android:id="@+id/reply_all"
+        android:icon="@drawable/ic_reply_all"
         android:title="@string/reply_all_action"
         />
     <item
         android:id="@+id/forward"
+        android:icon="@drawable/ic_forward"
         android:title="@string/forward_action"
         />
     <item
         android:id="@+id/forward_as_attachment"
+        android:icon="@drawable/ic_attachment"
         android:title="@string/forward_as_attachment_action"
         />
     <item
         android:id="@+id/edit_as_new_message"
+        android:icon="@drawable/ic_edit"
         android:title="@string/edit_as_new_message_action"
         />
     <item
         android:id="@+id/share"
+        android:icon="@drawable/ic_share"
         android:title="@string/send_alternate_action"
         />
 </menu>

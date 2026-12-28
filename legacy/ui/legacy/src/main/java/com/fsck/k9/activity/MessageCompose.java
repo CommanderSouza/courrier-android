@@ -45,7 +45,7 @@ import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.PopupMenu;
+import androidx.appcompat.widget.PopupMenu;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
@@ -1160,6 +1160,7 @@ public class MessageCompose extends BaseActivity implements OnClickListener,
             }
             return false;
         });
+        popup.setForceShowIcon(true);
         popup.show();
     }
 

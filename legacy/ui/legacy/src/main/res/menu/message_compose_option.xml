@@ -17,6 +17,7 @@
         />
     <item
         android:id="@+id/add_from_contacts"
+        android:icon="@drawable/ic_contacts"
         android:title="@string/add_from_contacts"
         />
     <item
@@ -27,40 +28,46 @@
     <item
         android:id="@+id/discard"
         android:title="@string/discard_action"
-        android:icon="@drawable/ic_close"
+        android:icon="@drawable/ic_delete"
         />
     <item
         android:id="@+id/read_receipt"
         android:title="@string/read_receipt"
-        android:icon="@drawable/ic_action_request_read_receipt_light"
+        android:icon="@drawable/ic_mark_chat_read"
         />
     <item
         android:id="@+id/openpgp_encrypt_enable"
+        android:icon="@drawable/ic_lock"
         android:title="@string/enable_encryption"
         app:showAsAction="never"
         />
     <item
         android:id="@+id/openpgp_encrypt_disable"
+        android:icon="@drawable/ic_no_encryption"
         android:title="@string/disable_encryption"
         app:showAsAction="never"
         />
     <item
         android:id="@+id/openpgp_sign_only"
+        android:icon="@drawable/ic_check_circle"
         android:title="@string/enable_sign_only"
         app:showAsAction="never"
         />
     <item
         android:id="@+id/openpgp_sign_only_disable"
+        android:icon="@drawable/ic_close"
         android:title="@string/disable_sign_only"
         app:showAsAction="never"
         />
     <item
         android:id="@+id/openpgp_inline_enable"
+        android:icon="@drawable/ic_healing"
         android:title="@string/enable_inline_pgp"
         app:showAsAction="never"
         />
     <item
         android:id="@+id/openpgp_inline_disable"
+        android:icon="@drawable/ic_close"
         android:title="@string/disable_inline_pgp"
         app:showAsAction="never"
         />

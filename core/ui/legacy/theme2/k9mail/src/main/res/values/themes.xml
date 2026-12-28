@@ -76,7 +76,8 @@
 
         <!-- Courrier: content buttons take the medium corner, not a pill -->
         <item name="materialButtonStyle">@style/Widget.K9.Button</item>
-        <item name="materialButtonOutlinedStyle">@style/Widget.K9.Button.Outlined</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.K9.Button.Tonal</item>
+        <item name="materialButtonTonalStyle">@style/Widget.K9.Button.Tonal</item>
 
         <!-- Custom attributes -->
         <item name="appLogo">@drawable/ic_app_logo</item>
@@ -157,7 +158,8 @@
 
         <!-- Courrier: content buttons take the medium corner, not a pill -->
         <item name="materialButtonStyle">@style/Widget.K9.Button</item>
-        <item name="materialButtonOutlinedStyle">@style/Widget.K9.Button.Outlined</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.K9.Button.Tonal</item>
+        <item name="materialButtonTonalStyle">@style/Widget.K9.Button.Tonal</item>
 
         <!-- Custom attributes -->
         <item name="appLogo">@drawable/ic_app_logo</item>
@@ -171,7 +173,7 @@
         <item name="android:insetBottom">0dp</item>
     </style>
 
-    <style name="Widget.K9.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+    <style name="Widget.K9.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
         <item name="shapeAppearance">?attr/shapeAppearanceMediumComponent</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:insetTop">0dp</item>

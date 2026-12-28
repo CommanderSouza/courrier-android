@@ -1,5 +1,6 @@
 package net.thunderbird.feature.mail.message.reader.api.ui.component.organism
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -18,12 +19,11 @@ import androidx.compose.ui.res.stringResource
 import net.thunderbird.components.ui.bolt.atom.CircularProgressIndicator
 import net.thunderbird.components.ui.bolt.atom.Surface
 import net.thunderbird.components.ui.bolt.atom.button.ButtonIcon
-import net.thunderbird.components.ui.bolt.atom.card.CardOutlined
 import net.thunderbird.components.ui.bolt.atom.icon.Icon
 import net.thunderbird.components.ui.bolt.atom.icon.Icons
 import net.thunderbird.components.ui.bolt.atom.image.RemoteImage
 import net.thunderbird.components.ui.bolt.atom.text.TextBodyMedium
-import net.thunderbird.components.ui.bolt.atom.text.TextBodySmall
+import net.thunderbird.components.ui.bolt.atom.text.TextTitleMedium
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.feature.mail.message.reader.api.R
 import net.thunderbird.feature.mail.message.reader.api.ui.attachment.AttachmentUiItem
@@ -35,14 +35,15 @@ fun <TPart> AttachmentCard(
     onDownloadClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    CardOutlined(
-        modifier = modifier,
-        onClick = onClick,
+    Surface(
+        color = BoltTheme.colors.surfaceBright,
+        shape = BoltTheme.shapes.extraSmall,
+        modifier = modifier.clickable(onClick = onClick),
     ) {
         Column {
             AttachmentThumbnail(attachment)
 
-            Surface(color = BoltTheme.colors.surfaceContainerHigh) {
+            Box {
                 Row(
                     modifier = Modifier
                         .padding(
@@ -64,14 +65,17 @@ fun <TPart> AttachmentCard(
                     Column(
                         modifier = Modifier.weight(1f),
                     ) {
-                        TextBodyMedium(
+                        TextTitleMedium(
                             text = when (val filename = attachment.filename) {
                                 null -> stringResource(R.string.unnamed_attachment_title)
                                 else if attachment.encrypted -> stringResource(R.string.encrypted_attachment_title)
                                 else -> filename
                             },
                         )
-                        TextBodySmall(text = attachment.formattedSize, color = BoltTheme.colors.primary)
+                        TextBodyMedium(
+                            text = attachment.formattedSize,
+                            color = BoltTheme.colors.onSurfaceVariant,
+                        )
                     }
                     ButtonIcon(
                         onClick = onDownloadClick,

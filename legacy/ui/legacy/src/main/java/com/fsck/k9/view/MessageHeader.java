@@ -172,6 +172,7 @@ public class MessageHeader extends LinearLayout implements OnClickListener, OnLo
         });
         popupMenu.inflate(R.menu.single_message_options);
         setAdditionalReplyActions(popupMenu);
+        popupMenu.setForceShowIcon(true);
         popupMenu.show();
     }
 

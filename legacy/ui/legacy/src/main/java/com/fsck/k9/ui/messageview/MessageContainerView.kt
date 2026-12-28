@@ -31,6 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.app.ShareCompat.IntentBuilder
@@ -524,8 +525,9 @@ class MessageContainerView(context: Context, attrs: AttributeSet?) :
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(BoltTheme.spacings.double),
-                            verticalArrangement = Arrangement.spacedBy(BoltTheme.spacings.default),
+                                .padding(BoltTheme.spacings.oneHalf)
+                                .clip(BoltTheme.shapes.medium),
+                            verticalArrangement = Arrangement.spacedBy(BoltTheme.spacings.quarter),
                         ) {
                             state.attachments
                                 .forEach { attachment ->

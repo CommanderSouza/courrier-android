@@ -6,12 +6,14 @@
 
     <item
         android:id="@+id/exportLogs"
+        android:icon="@drawable/ic_upload"
         android:title="@string/debug_export_logs_title"
         app:showAsAction="never"
         />
 
     <item
         android:id="@+id/exportSyncLogs"
+        android:icon="@drawable/ic_upload"
         android:title="@string/debug_sync_export_logs_title"
         app:showAsAction="never"
         />

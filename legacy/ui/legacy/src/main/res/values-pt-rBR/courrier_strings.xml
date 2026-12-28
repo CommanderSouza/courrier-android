@@ -2,4 +2,5 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
     <string name="courrier_settings">Configurações</string>
+    <string name="message_list_empty">Nenhuma mensagem</string>
 </resources>

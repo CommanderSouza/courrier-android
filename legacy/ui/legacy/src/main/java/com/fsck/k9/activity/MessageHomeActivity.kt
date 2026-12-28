@@ -1434,6 +1434,7 @@ open class MessageHomeActivity :
                 val margin = if (isField) resources.getDimensionPixelSize(R.dimen.messageListBarMargin) else 0
                 marginStart = margin
                 marginEnd = margin
+                topMargin = resources.getDimensionPixelSize(R.dimen.messageListBarMarginTop)
             }
         }
     }

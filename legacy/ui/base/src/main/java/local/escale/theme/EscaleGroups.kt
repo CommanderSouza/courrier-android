@@ -21,6 +21,7 @@ import com.google.android.material.color.MaterialColors
  * edges). [isRow] tells rows from titles by their position. Row layouts need no background.
  */
 class EscaleGroups private constructor(
+    private val hasTitles: Boolean,
     private val isRow: (Int) -> Boolean,
 ) : RecyclerView.ItemDecoration() {
 
@@ -36,7 +37,7 @@ class EscaleGroups private constructor(
             return
         }
         if (!card(parent, position)) {
-            outRect.set(side, 0, side, 0)
+            outRect.set(side, if (position == 0 && !hasTitles) side else 0, side, 0)
             return
         }
         val first = !card(parent, position - 1)
@@ -54,9 +55,12 @@ class EscaleGroups private constructor(
         private const val SIDE = 12
         private const val AFTER = 8
 
-        /** Groups the rows of [list], whose adapter must be set. */
-        fun attach(list: RecyclerView, isRow: (position: Int) -> Boolean) {
-            list.addItemDecoration(EscaleGroups(isRow))
+        /**
+         * Groups the rows of [list], whose adapter must be set. What is no row is a title with its own space above,
+         * unless there are none ([hasTitles]).
+         */
+        fun attach(list: RecyclerView, hasTitles: Boolean = true, isRow: (position: Int) -> Boolean) {
+            list.addItemDecoration(EscaleGroups(hasTitles, isRow))
             // A row's corners depend on its neighbours, which a change does not measure again.
             list.adapter?.registerAdapterDataObserver(
                 object : RecyclerView.AdapterDataObserver() {

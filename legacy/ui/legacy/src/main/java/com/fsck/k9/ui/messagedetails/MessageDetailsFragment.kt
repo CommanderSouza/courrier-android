@@ -14,7 +14,6 @@ import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
-import androidx.core.view.MenuCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.setFragmentResult
 import androidx.recyclerview.widget.RecyclerView
@@ -35,6 +34,7 @@ import com.mikepenz.fastadapter.FastAdapter
 import com.mikepenz.fastadapter.GenericItem
 import com.mikepenz.fastadapter.adapters.ItemAdapter
 import com.mikepenz.fastadapter.listeners.ClickEventHook
+import local.escale.theme.EscaleGroups
 import net.thunderbird.legacy.logging.Log
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -154,6 +154,12 @@ class MessageDetailsFragment : ToolbarBottomSheetDialogFragment() {
             addEventHook(addToContactsClickEventHook)
             addEventHook(overflowClickEventHook)
         }
+        EscaleGroups.attach(recyclerView) { position ->
+            when (itemAdapter.adapterItems.getOrNull(position)) {
+                is CryptoStatusItem, is ParticipantItem, is FolderNameItem -> true
+                else -> false
+            }
+        }
     }
 
     private fun setMessageDetails(details: MessageDetailsUi, appearance: MessageDetailsAppearance) {
@@ -165,8 +171,6 @@ class MessageDetailsFragment : ToolbarBottomSheetDialogFragment() {
             addParticipants(details.from, R.string.message_details_from_section_title, appearance)
             addParticipants(details.sender, R.string.message_details_sender_section_title, appearance)
             addParticipants(details.replyTo, R.string.message_details_replyto_section_title, appearance)
-
-            add(MessageDetailsDividerItem())
 
             addParticipants(details.to, R.string.message_details_to_section_title, appearance)
             addParticipants(details.cc, R.string.message_details_cc_section_title, appearance)
@@ -313,7 +317,7 @@ class MessageDetailsFragment : ToolbarBottomSheetDialogFragment() {
         }
 
         val menu = popupMenu.menu
-        MenuCompat.setGroupDividerEnabled(menu, true)
+        popupMenu.setForceShowIcon(true)
 
         if (participant.address.personal == null) {
             menu.findItem(R.id.copy_name_and_email_address).isVisible = false

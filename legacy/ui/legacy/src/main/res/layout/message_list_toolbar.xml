@@ -8,8 +8,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_alignParentTop="true"
-    android:layout_marginHorizontal="@dimen/messageListBarMargin"
-    android:layout_marginBottom="4dp"
     android:minHeight="?attr/actionBarSize"
     tools:navigationIcon="@drawable/ic_arrow_back"
     >

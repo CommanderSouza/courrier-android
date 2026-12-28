@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.enableEdgeToEdge
@@ -24,6 +25,7 @@ import com.fsck.k9.controller.push.PushController
 import java.util.Locale
 import kotlin.math.max
 import local.escale.theme.EscaleGroups
+import local.escale.theme.showIcons
 import net.thunderbird.core.ui.theme.api.Theme
 import net.thunderbird.core.ui.theme.manager.ThemeManager
 import org.koin.android.ext.android.inject
@@ -169,6 +171,11 @@ abstract class BaseActivity(
         subDecor.children
             .singleOrNull { it.javaClass == View::class.java && it.id == View.NO_ID }
             ?.setBackgroundColor(Color.TRANSPARENT)
+    }
+
+    override fun onPreparePanel(featureId: Int, view: View?, menu: Menu): Boolean {
+        showIcons(menu)
+        return super.onPreparePanel(featureId, view, menu)
     }
 
     protected fun recreateCompat() {
