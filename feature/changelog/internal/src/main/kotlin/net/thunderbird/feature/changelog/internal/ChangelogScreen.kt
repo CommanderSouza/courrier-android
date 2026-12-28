@@ -1,49 +1,43 @@
 package net.thunderbird.feature.changelog.internal
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import app.k9mail.core.ui.compose.common.text.bold
 import kotlinx.collections.immutable.ImmutableList
 import net.thunderbird.components.ui.bolt.atom.Checkbox
-import net.thunderbird.components.ui.bolt.atom.DividerHorizontal
-import net.thunderbird.components.ui.bolt.atom.DividerVertical
 import net.thunderbird.components.ui.bolt.atom.Surface
 import net.thunderbird.components.ui.bolt.atom.button.ButtonIcon
-import net.thunderbird.components.ui.bolt.atom.card.CardFilled
 import net.thunderbird.components.ui.bolt.atom.icon.Icon
 import net.thunderbird.components.ui.bolt.atom.icon.Icons
 import net.thunderbird.components.ui.bolt.atom.text.TextBodyMedium
 import net.thunderbird.components.ui.bolt.atom.text.TextLabelLarge
-import net.thunderbird.components.ui.bolt.atom.text.TextLabelMedium
-import net.thunderbird.components.ui.bolt.atom.text.TextLabelSmall
-import net.thunderbird.components.ui.bolt.atom.text.TextTitleLarge
+import net.thunderbird.components.ui.bolt.atom.text.TextTitleMedium
 import net.thunderbird.components.ui.bolt.organism.TopAppBar
 import net.thunderbird.components.ui.bolt.template.Scaffold
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
+
+private val ROW_HEIGHT = 56.dp
 
 @Composable
 internal fun ChangelogScreen(
@@ -81,7 +75,7 @@ internal fun ChangelogScreen(
                         items = releaseItems,
                         key = { it.version },
                     ) { releaseItem ->
-                        Spacer(modifier = Modifier.height(BoltTheme.spacings.triple))
+                        Spacer(modifier = Modifier.height(BoltTheme.spacings.default))
                         ReleaseComposable(
                             releaseItem = releaseItem,
                         )
@@ -90,7 +84,11 @@ internal fun ChangelogScreen(
 
                 Row(
                     modifier = Modifier
+                        .padding(BoltTheme.spacings.oneHalf)
+                        .clip(BoltTheme.shapes.medium)
+                        .background(BoltTheme.colors.surfaceBright)
                         .fillMaxWidth()
+                        .heightIn(min = ROW_HEIGHT)
                         .clickable {
                             onShowRecentChangesCheck(showRecentChanges)
                         },
@@ -103,7 +101,7 @@ internal fun ChangelogScreen(
                         },
                     )
 
-                    TextLabelMedium(
+                    TextTitleMedium(
                         text = stringResource(R.string.changelog_show_recent_changes),
                     )
                 }
@@ -117,45 +115,44 @@ private fun ReleaseComposable(
     releaseItem: ReleaseUiModel,
     modifier: Modifier = Modifier,
 ) {
-    Row(
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = BoltTheme.spacings.double)
-            .height(IntrinsicSize.Min),
+            .padding(horizontal = BoltTheme.spacings.oneHalf),
     ) {
-        ReleaseItemTimeline()
-
-        Column {
-            ReleaseItemHeader(
-                release = releaseItem.version,
-                isLatest = releaseItem.isLatest,
-                date = releaseItem.date ?: "",
-            )
-            CardFilled {
-                Column(modifier = Modifier.padding(horizontal = BoltTheme.spacings.double)) {
-                    releaseItem.changes.forEach { changeGroup ->
-                        val color = when (changeGroup.key) {
-                            ChangeType.NEW.name -> BoltTheme.colors.onSuccessContainer
-                            ChangeType.FIXED.name -> BoltTheme.colors.onWarningContainer
-                            else -> BoltTheme.colors.onInfoContainer
-                        }
-                        val backgroundColor = when (changeGroup.key) {
-                            ChangeType.NEW.name -> BoltTheme.colors.successContainer
-                            ChangeType.FIXED.name -> BoltTheme.colors.warningContainer
-                            else -> BoltTheme.colors.infoContainer
-                        }
-
-                        ChangeGroupHeader(changeGroup = changeGroup, color = color, backgroundColor = backgroundColor)
-
-                        Spacer(modifier = Modifier.height(BoltTheme.spacings.half))
-
-                        changeGroup.value.forEach { change ->
-                            Change(change = change, color = color)
-                            Spacer(modifier = Modifier.height(BoltTheme.spacings.default))
-                        }
-                        Spacer(modifier = Modifier.height(BoltTheme.spacings.default))
+        ReleaseItemHeader(
+            release = releaseItem.version,
+            isLatest = releaseItem.isLatest,
+            date = releaseItem.date ?: "",
+        )
+        Surface(
+            color = BoltTheme.colors.surfaceBright,
+            shape = BoltTheme.shapes.medium,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(
+                modifier = Modifier.padding(BoltTheme.spacings.double),
+                verticalArrangement = Arrangement.spacedBy(BoltTheme.spacings.default),
+            ) {
+                releaseItem.changes.forEach { changeGroup ->
+                    val color = when (changeGroup.key) {
+                        ChangeType.NEW.name -> BoltTheme.colors.onSuccessContainer
+                        ChangeType.FIXED.name -> BoltTheme.colors.onWarningContainer
+                        else -> BoltTheme.colors.onInfoContainer
                     }
-                    Spacer(modifier = Modifier.height(BoltTheme.spacings.default))
+                    val backgroundColor = when (changeGroup.key) {
+                        ChangeType.NEW.name -> BoltTheme.colors.successContainer
+                        ChangeType.FIXED.name -> BoltTheme.colors.warningContainer
+                        else -> BoltTheme.colors.infoContainer
+                    }
+                    Label(
+                        text = changeGroup.key.toLocalizedText(),
+                        color = color,
+                        backgroundColor = backgroundColor,
+                    )
+                    changeGroup.value.forEach { change ->
+                        Change(change = change, color = color)
+                    }
                 }
             }
         }
@@ -163,121 +160,46 @@ private fun ReleaseComposable(
 }
 
 @Composable
-fun ReleaseItemTimeline(
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier
-            .width(BoltTheme.spacings.triple)
-            .fillMaxHeight(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Spacer(modifier = Modifier.height(BoltTheme.spacings.default))
-        TimelineDot(
-            color = BoltTheme.colors.outlineVariant,
-            size = BoltTheme.spacings.oneHalf,
-        )
-        Spacer(modifier = Modifier.height(BoltTheme.spacings.default))
-        DividerVertical(
-            modifier = Modifier
-                .padding(horizontal = BoltTheme.spacings.default)
-                .weight(1.0f),
-            thickness = BoltTheme.spacings.quarter,
-        )
-    }
-}
-
-@Suppress("MultipleEmitters")
-@Composable
-fun ReleaseItemHeader(
+private fun ReleaseItemHeader(
     release: String,
     isLatest: Boolean,
     date: String,
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier.padding(
-            end = BoltTheme.spacings.default,
-            bottom = BoltTheme.spacings.half,
-        ),
+        modifier = modifier.padding(horizontal = BoltTheme.spacings.double, vertical = BoltTheme.spacings.default),
+        horizontalArrangement = Arrangement.spacedBy(BoltTheme.spacings.default),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TextTitleLarge(
-            text = release.bold(),
-            color = BoltTheme.colors.onSurface,
-        )
+        TextTitleMedium(text = release, color = BoltTheme.colors.secondary)
         if (isLatest) {
-            Spacer(Modifier.width(BoltTheme.spacings.default))
-            Box(
-                modifier = Modifier
-                    .background(
-                        color = BoltTheme.colors.outlineVariant.copy(alpha = 0.1f),
-                        shape = BoltTheme.shapes.extraSmall,
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = BoltTheme.colors.outlineVariant,
-                        shape = BoltTheme.shapes.extraSmall,
-                    ),
-            ) {
-                TextLabelSmall(
-                    text = stringResource(R.string.changelog_latest_label_text),
-                    modifier = Modifier.padding(
-                        horizontal = BoltTheme.spacings.double,
-                        vertical = BoltTheme.spacings.half,
-                    ),
-                )
-            }
+            Label(
+                text = stringResource(R.string.changelog_latest_label_text),
+                color = BoltTheme.colors.onSecondaryContainer,
+                backgroundColor = BoltTheme.colors.secondaryContainer,
+            )
         }
+        Spacer(modifier = Modifier.weight(1f))
+        TextBodyMedium(text = date, color = BoltTheme.colors.onSurfaceVariant)
     }
-
-    TextLabelMedium(
-        modifier = Modifier.padding(bottom = BoltTheme.spacings.double),
-        text = date,
-        color = BoltTheme.colors.onSurfaceVariant,
-    )
 }
 
 @Composable
-private fun ChangeGroupHeader(
-    changeGroup: Map.Entry<String, List<String>>,
+private fun Label(
+    text: String,
     color: Color,
     backgroundColor: Color,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier = modifier
-            .padding(
-                top = BoltTheme.spacings.double,
-                bottom = BoltTheme.spacings.default,
-            ),
-        verticalAlignment = Alignment.CenterVertically,
+    Surface(
+        color = backgroundColor,
+        shape = BoltTheme.shapes.small,
+        modifier = modifier,
     ) {
-        Box(
-            modifier = Modifier
-                .background(
-                    color = backgroundColor,
-                    shape = BoltTheme.shapes.extraSmall,
-                )
-                .border(
-                    color = color.copy(alpha = 0.5f),
-                    width = 1.dp,
-                ),
-        ) {
-            TextLabelLarge(
-                text = changeGroup.key.toLocalizedText().bold(),
-                color = color,
-                modifier = Modifier.padding(
-                    horizontal = BoltTheme.spacings.double,
-                    vertical = BoltTheme.spacings.half,
-                ),
-            )
-        }
-        DividerHorizontal(
-            modifier = Modifier
-                .padding(horizontal = BoltTheme.spacings.default)
-                .weight(1.0f),
-            thickness = BoltTheme.spacings.quarter,
+        TextLabelLarge(
+            text = text,
+            color = color,
+            modifier = Modifier.padding(horizontal = BoltTheme.spacings.default, vertical = BoltTheme.spacings.half),
         )
     }
 }
@@ -298,19 +220,6 @@ private fun Change(
             color = BoltTheme.colors.onSurfaceVariant,
         )
     }
-}
-
-@Composable
-private fun TimelineDot(
-    color: Color,
-    modifier: Modifier = Modifier,
-    size: Dp = BoltTheme.sizes.smaller,
-) {
-    Box(
-        modifier = modifier
-            .size(size)
-            .background(color, shape = CircleShape),
-    )
 }
 
 @Composable

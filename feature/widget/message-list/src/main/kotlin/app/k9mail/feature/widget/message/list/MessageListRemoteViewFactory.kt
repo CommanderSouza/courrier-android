@@ -4,14 +4,17 @@ import android.content.Context
 import android.graphics.Typeface
 import android.text.SpannableString
 import android.text.style.StyleSpan
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService.RemoteViewsFactory
-import androidx.core.content.ContextCompat
 import com.fsck.k9.CoreResourceProvider
 import com.fsck.k9.activity.MessageHomeActivity
+import com.google.android.material.R as MaterialR
+import local.escale.theme.EscaleWidget
 import net.thunderbird.core.android.account.SortType
 import net.thunderbird.core.preference.GeneralSettingsManager
+import net.thunderbird.core.ui.theme.api.ThemeProvider
 import net.thunderbird.feature.search.legacy.LocalMessageSearch
 import net.thunderbird.feature.search.legacy.SearchAccount
 import org.koin.core.component.KoinComponent
@@ -22,13 +25,13 @@ internal class MessageListRemoteViewFactory(private val context: Context) : Remo
     private val messageListLoader: MessageListLoader by inject()
     private val coreResourceProvider: CoreResourceProvider by inject()
     private val generalSettingsManager: GeneralSettingsManager by inject()
+    private val themeProvider: ThemeProvider by inject()
 
     private lateinit var unifiedInboxFolders: LocalMessageSearch
 
     private var messageListItems = emptyList<MessageListItem>()
     private var senderAboveSubject = false
-    private var readTextColor = 0
-    private var unreadTextColor = 0
+    private var look = EscaleWidget(context, themeProvider)
 
     override fun onCreate() {
         unifiedInboxFolders = SearchAccount.createUnifiedInboxSearch(
@@ -37,11 +40,10 @@ internal class MessageListRemoteViewFactory(private val context: Context) : Remo
         ).relatedSearch
 
         senderAboveSubject = generalSettingsManager.getConfig().display.inboxSettings.isMessageListSenderAboveSubject
-        readTextColor = ContextCompat.getColor(context, R.color.message_list_widget_text_read)
-        unreadTextColor = ContextCompat.getColor(context, R.color.message_list_widget_text_unread)
     }
 
     override fun onDataSetChanged() {
+        look = EscaleWidget(context, themeProvider)
         loadMessageList()
     }
 
@@ -91,11 +93,7 @@ internal class MessageListRemoteViewFactory(private val context: Context) : Remo
             remoteView.setInt(R.id.thread_count, "setVisibility", View.GONE)
         }
 
-        val textColor = getTextColor(item)
-        remoteView.setTextColor(R.id.sender, textColor)
-        remoteView.setTextColor(R.id.mail_subject, textColor)
-        remoteView.setTextColor(R.id.mail_date, textColor)
-        remoteView.setTextColor(R.id.mail_preview, textColor)
+        draw(remoteView, item)
 
         if (item.hasAttachments) {
             remoteView.setInt(R.id.attachment, "setVisibility", View.VISIBLE)
@@ -130,7 +128,21 @@ internal class MessageListRemoteViewFactory(private val context: Context) : Remo
         }
     }
 
-    private fun getTextColor(messageListItem: MessageListItem): Int {
-        return if (messageListItem.isRead) readTextColor else unreadTextColor
+    private fun draw(row: RemoteViews, item: MessageListItem) = with(look) {
+        background(row, R.id.mail_list_item, MaterialR.attr.colorSurfaceBright)
+        corners(row, R.id.mail_list_item, MaterialR.attr.shapeCornerSizeExtraSmall)
+        text(row, R.id.sender, MaterialR.attr.colorOnSurface)
+        text(row, R.id.mail_subject, MaterialR.attr.colorOnSurface)
+        text(row, R.id.mail_preview, MaterialR.attr.colorOnSurfaceVariant)
+        text(row, R.id.mail_date, if (item.isRead) MaterialR.attr.colorOnSurfaceVariant else android.R.attr.colorPrimary)
+        icon(row, R.id.attachment, MaterialR.attr.colorOnSurfaceVariant)
+        background(row, R.id.thread_count, MaterialR.attr.colorSurfaceContainerHighest)
+        text(row, R.id.thread_count, MaterialR.attr.colorOnSurfaceVariant)
+        corners(row, R.id.thread_count, MaterialR.attr.shapeCornerSizeExtraSmall)
+        row.setViewOutlinePreferredRadius(R.id.chip, CHIP_RADIUS, TypedValue.COMPLEX_UNIT_DIP)
+    }
+
+    private companion object {
+        const val CHIP_RADIUS = 4f
     }
 }

@@ -1,15 +1,14 @@
 package app.k9mail.feature.onboarding.permissions.ui
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,11 +22,11 @@ import androidx.compose.ui.unit.dp
 import app.k9mail.feature.onboarding.permissions.R
 import app.k9mail.feature.onboarding.permissions.ui.PermissionsContract.UiPermissionState
 import net.thunderbird.components.ui.bolt.atom.Surface
-import net.thunderbird.components.ui.bolt.atom.button.ButtonFilled
+import net.thunderbird.components.ui.bolt.atom.button.ButtonFilledTonal
 import net.thunderbird.components.ui.bolt.atom.icon.Icon
 import net.thunderbird.components.ui.bolt.atom.icon.Icons
 import net.thunderbird.components.ui.bolt.atom.text.TextBodyMedium
-import net.thunderbird.components.ui.bolt.atom.text.TextTitleLarge
+import net.thunderbird.components.ui.bolt.atom.text.TextTitleMedium
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
 
 private val MAX_WIDTH = 500.dp
@@ -40,42 +39,32 @@ internal fun PermissionBox(
     description: String,
     onAllowClick: () -> Unit,
 ) {
-    Column(
-        modifier = Modifier
-            .width(MAX_WIDTH)
-            .padding(horizontal = BoltTheme.spacings.double),
+    Surface(
+        color = BoltTheme.colors.surfaceBright,
+        shape = BoltTheme.shapes.medium,
+        modifier = Modifier.widthIn(max = MAX_WIDTH).fillMaxWidth(),
     ) {
-        Row {
-            Box(
-                modifier = Modifier.padding(
-                    end = BoltTheme.spacings.double,
-                    top = BoltTheme.spacings.default,
-                    bottom = BoltTheme.spacings.default,
-                ),
-            ) {
+        Column(modifier = Modifier.padding(BoltTheme.spacings.double)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(BoltTheme.spacings.double)) {
                 IconWithPermissionStateOverlay(icon, permissionState)
+                Column {
+                    TextTitleMedium(text = title)
+                    TextBodyMedium(text = description, color = BoltTheme.colors.onSurfaceVariant)
+                }
             }
-            Column {
-                TextTitleLarge(text = title)
-                TextBodyMedium(text = description)
-            }
-        }
 
-        val buttonAlpha by animateFloatAsState(
-            targetValue = if (permissionState == UiPermissionState.Granted) 0f else 1f,
-            label = "AllowButtonAlpha",
-        )
+            val buttonAlpha by animateFloatAsState(
+                targetValue = if (permissionState == UiPermissionState.Granted) 0f else 1f,
+                label = "AllowButtonAlpha",
+            )
 
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.End,
-        ) {
-            Spacer(modifier = Modifier.height(BoltTheme.spacings.default))
-
-            ButtonFilled(
+            ButtonFilledTonal(
                 text = stringResource(R.string.onboarding_permissions_allow_button),
                 onClick = onAllowClick,
-                modifier = Modifier.alpha(buttonAlpha),
+                modifier = Modifier
+                    .align(Alignment.End)
+                    .padding(top = BoltTheme.spacings.default)
+                    .alpha(buttonAlpha),
             )
         }
     }
@@ -91,6 +80,7 @@ private fun IconWithPermissionStateOverlay(
     ) {
         Icon(
             imageVector = icon,
+            tint = BoltTheme.colors.primary,
             modifier = Modifier.size(BoltTheme.sizes.iconLarge),
         )
 
@@ -121,7 +111,7 @@ private fun OverlayIcon(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        color = BoltTheme.colors.surface,
+        color = BoltTheme.colors.surfaceBright,
         shape = CircleShape,
         modifier = modifier,
     ) {

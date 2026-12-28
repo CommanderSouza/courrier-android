@@ -5,6 +5,7 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,7 +27,7 @@ import app.k9mail.feature.account.server.certificate.ui.ServerCertificateErrorCo
 import app.k9mail.feature.account.server.certificate.ui.ServerCertificateErrorContract.ViewModel
 import net.thunderbird.components.ui.bolt.atom.Surface
 import net.thunderbird.components.ui.bolt.atom.button.ButtonFilled
-import net.thunderbird.components.ui.bolt.atom.button.ButtonOutlined
+import net.thunderbird.components.ui.bolt.atom.button.ButtonFilledTonal
 import net.thunderbird.components.ui.bolt.template.ResponsiveWidthContainer
 import net.thunderbird.components.ui.bolt.template.Scaffold
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
@@ -97,7 +98,10 @@ private fun ButtonBar(
                     bottom = BoltTheme.spacings.half,
                 ),
         ) { contentPadding ->
-            Column(modifier = Modifier.animateContentSize().padding(contentPadding)) {
+            Column(
+                modifier = Modifier.animateContentSize().padding(contentPadding),
+                verticalArrangement = Arrangement.spacedBy(BoltTheme.spacings.default),
+            ) {
                 ButtonFilled(
                     text = stringResource(R.string.account_server_certificate_button_back),
                     onClick = { dispatch(Event.OnBackClicked) },
@@ -109,7 +113,7 @@ private fun ButtonBar(
                     label = "ContinueButton",
                 ) { isShowServerCertificate ->
                     if (isShowServerCertificate) {
-                        ButtonOutlined(
+                        ButtonFilledTonal(
                             text = stringResource(R.string.account_server_certificate_button_continue),
                             onClick = { dispatch(Event.OnCertificateAcceptedClicked) },
                             modifier = Modifier
@@ -117,7 +121,7 @@ private fun ButtonBar(
                                 .testTag(ServerCertificateTestTags.TEST_TAG_BTN_ACCEPT_RISK_AND_CONTINUE),
                         )
                     } else {
-                        ButtonOutlined(
+                        ButtonFilledTonal(
                             text = stringResource(R.string.account_server_certificate_button_advanced),
                             onClick = { dispatch(Event.OnShowAdvancedClicked) },
                             modifier = Modifier

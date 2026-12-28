@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What a menu and a list of suggestions stand on, as in Escale -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="?attr/colorSurfaceContainerHigh" />
+    <corners android:radius="?attr/shapeCornerSizeMedium" />
+    <padding
+        android:bottom="8dp"
+        android:top="8dp"
+        />
+</shape>

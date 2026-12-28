@@ -8,6 +8,8 @@ dependencies {
 
     implementation(projects.legacy.ui.legacy)
     implementation(projects.legacy.core)
+    implementation(projects.core.ui.theme.api)
+    implementation(projects.legacy.ui.base)
     implementation(projects.core.android.account)
 
     implementation(libs.preferencex)
@@ -18,6 +20,10 @@ dependencies {
 }
 
 android {
+    // Courrier runs from Android 12 on, whose widgets take colours and corners
+    defaultConfig {
+        minSdk = 31
+    }
     namespace = "app.k9mail.feature.widget.unread"
 
     testOptions {

@@ -5,14 +5,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="?android:listPreferredItemHeight"
+    android:minHeight="56dp"
     android:orientation="vertical"
     >
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="?android:listPreferredItemHeight"
+        android:minHeight="56dp"
         android:gravity="center"
         android:orientation="horizontal"
         android:background="?android:selectableItemBackground"
@@ -20,10 +20,10 @@
         >
 
         <com.fsck.k9.ui.ContactBadge
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:layout_marginLeft="12dp"
-            android:layout_marginRight="12dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="10dp"
             android:id="@+id/alternate_contact_photo"
             tools:src="@drawable/ic_account_circle"
             />
@@ -38,7 +38,7 @@
             <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/alternate_header_name"
                 android:textColor="?attr/textColorPrimaryRecipientDropdown"
-                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
@@ -62,10 +62,10 @@
         </LinearLayout>
 
         <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="6dp"
-            android:padding="8dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/manage_identities_remove_action"
+            android:scaleType="center"
             android:id="@+id/alternate_remove"
             android:background="?android:selectableItemBackground"
             app:srcCompat="@drawable/ic_close"
@@ -76,7 +76,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="?android:listPreferredItemHeight"
+        android:minHeight="56dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:background="?android:selectableItemBackground"
@@ -87,10 +87,11 @@
             android:id="@+id/alternate_address_label"
             android:textColor="?attr/textColorSecondaryRecipientDropdown"
             android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:layout_width="60dp"
+            android:layout_width="66dp"
             android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingEnd="0dp"
             android:singleLine="true"
-            android:gravity="center_horizontal"
             android:ellipsize="end"
             tools:text="Home"
             />
@@ -102,8 +103,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:paddingLeft="6dip"
-            android:paddingRight="6dip"
+            android:paddingStart="16dp"
+            android:paddingEnd="8dp"
             android:singleLine="true"
             android:ellipsize="end"
             tools:text="address@example.com"

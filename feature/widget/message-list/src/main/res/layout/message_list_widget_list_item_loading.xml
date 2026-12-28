@@ -9,6 +9,8 @@
     android:gravity="center"
     android:maxLines="1"
     android:padding="16dp"
-    android:textSize="15sp"
+    android:textColor="?android:attr/textColorSecondary"
+    android:textSize="14sp"
+    android:theme="@android:style/Theme.DeviceDefault.DayNight"
     tools:text="@string/message_list_widget_list_item_loading"
     />

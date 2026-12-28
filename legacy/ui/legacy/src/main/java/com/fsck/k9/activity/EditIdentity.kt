@@ -14,7 +14,7 @@ import com.fsck.k9.EmailAddressValidator
 import com.fsck.k9.activity.account.identity.LegacyIdentitySignatureWebViewConfigurator
 import com.fsck.k9.ui.R
 import com.fsck.k9.ui.base.BaseActivity
-import com.google.android.material.checkbox.MaterialCheckBox
+import com.google.android.material.materialswitch.MaterialSwitch
 import net.thunderbird.core.android.account.Identity
 import net.thunderbird.core.android.account.LegacyAccount
 import net.thunderbird.core.android.account.LegacyAccountManager
@@ -34,9 +34,9 @@ class EditIdentity : BaseActivity() {
     private lateinit var name: EditText
     private lateinit var email: EditText
     private lateinit var replyTo: EditText
-    private lateinit var signatureUse: MaterialCheckBox
+    private lateinit var signatureUse: MaterialSwitch
     private lateinit var signature: EditText
-    private lateinit var signatureIsHtml: MaterialCheckBox
+    private lateinit var signatureIsHtml: MaterialSwitch
     private lateinit var signatureLayout: View
 
     private var identityIndex: Int = 0

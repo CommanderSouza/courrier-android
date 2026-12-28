@@ -127,7 +127,7 @@
                     android:layout_gravity="center"
                     android:id="@+id/crypto_status_disabled"
                     app:srcCompat="@drawable/ic_no_encryption"
-                    app:tint="?attr/openpgp_dark_grey"
+                    app:tint="?attr/openpgp_grey"
                     />
 
                 <ImageView

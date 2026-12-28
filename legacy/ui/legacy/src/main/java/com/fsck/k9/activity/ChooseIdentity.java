@@ -4,14 +4,17 @@ package com.fsck.k9.activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.Toast;
+import local.escale.theme.EscaleCard;
 import net.thunderbird.core.android.account.Identity;
 import net.thunderbird.core.android.account.LegacyAccount;
 import net.thunderbird.core.android.account.LegacyAccountManager;
 import app.k9mail.legacy.di.DI;
+import androidx.annotation.NonNull;
 import com.fsck.k9.ui.R;
 import com.fsck.k9.ui.identity.IdentityFormatter;
 import net.thunderbird.feature.account.AccountIdFactory;
@@ -45,7 +48,15 @@ public class ChooseIdentity extends BaseListActivity {
         String accountUuid = intent.getStringExtra(EXTRA_ACCOUNT);
         mAccount = accountManager.findById(AccountIdFactory.INSTANCE.of(accountUuid));
 
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1);
+        adapter = new ArrayAdapter<String>(this, R.layout.identity_list_item) {
+            @NonNull
+            @Override
+            public View getView(int position, View convertView, @NonNull ViewGroup parent) {
+                View view = super.getView(position, convertView, parent);
+                EscaleCard.row(view, position, getCount());
+                return view;
+            }
+        };
 
         setListAdapter(adapter);
         setupClickListeners();

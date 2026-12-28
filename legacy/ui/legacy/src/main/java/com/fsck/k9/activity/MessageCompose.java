@@ -2183,6 +2183,7 @@ public class MessageCompose extends BaseActivity implements OnClickListener,
             if (attachment.getSize() != null && attachment.getSize() >= 0) {
                 MaterialTextView sizeView = view.findViewById(R.id.attachment_size);
                 sizeView.setText(sizeFormatter.formatSize(attachment.getSize()));
+                sizeView.setVisibility(View.VISIBLE);
             }
 
             View progressBar = view.findViewById(R.id.progressBar);

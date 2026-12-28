@@ -1,11 +1,14 @@
 package net.thunderbird.components.ui.bolt.atom.button
 
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import net.thunderbird.components.ui.bolt.PreviewWithThemes
+import net.thunderbird.components.ui.bolt.atom.icon.Icon
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import androidx.compose.material3.FilledTonalButton as Material3FilledTonalButton
 import androidx.compose.material3.Text as Material3Text
@@ -16,6 +19,7 @@ fun ButtonFilledTonal(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    icon: ImageVector? = null,
 ) {
     Material3FilledTonalButton(
         onClick = onClick,
@@ -23,6 +27,13 @@ fun ButtonFilledTonal(
         shape = BoltTheme.shapes.medium,
         enabled = enabled,
     ) {
+        icon?.let {
+            Icon(
+                imageVector = it,
+                contentDescription = null,
+                modifier = Modifier.padding(end = BoltTheme.spacings.default),
+            )
+        }
         Material3Text(
             text = text,
             textAlign = TextAlign.Center,

@@ -1,0 +1,36 @@
+From: Marina de Albuquerque Figueiredo <marina@example.com>
+To: Ana <ana@example.com>, Bruno Takahashi <bruno@example.com>
+Cc: Workshop Team <workshop@example.org>
+Subject: Workshop on Saturday: the final plan, the list of materials and who brings what
+Date: Fri, 06 Mar 2020 10:15:00 +0000
+Message-ID: <plan@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="cut"
+
+--cut
+Content-Type: text/plain; charset=utf-8
+
+Hello everyone,
+
+Here is the plan for Saturday. We start at nine, and lunch is at half past twelve.
+
+See you there,
+Marina
+--cut
+Content-Type: application/pdf; name="plan.pdf"
+Content-Disposition: attachment; filename="plan.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKJWEgbWFkZS11cCBmaWxlCg==
+--cut
+Content-Type: text/csv; name="list-of-materials-for-the-workshop-on-saturday-final-version-2.csv"
+Content-Disposition: attachment; filename="list-of-materials-for-the-workshop-on-saturday-final-version-2.csv"
+
+wood,4
+glue,2
+--cut
+Content-Type: text/plain; name="notes.txt"
+Content-Disposition: attachment; filename="notes.txt"
+
+Bring gloves.
+--cut--

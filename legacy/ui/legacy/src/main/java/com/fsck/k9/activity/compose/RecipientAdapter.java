@@ -20,6 +20,7 @@ import com.fsck.k9.activity.misc.ContactPicture;
 import com.fsck.k9.ui.R;
 import com.fsck.k9.view.RecipientSelectView.Recipient;
 import com.fsck.k9.view.RecipientSelectView.RecipientCryptoStatus;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.textview.MaterialTextView;
 
 
@@ -161,7 +162,7 @@ public class RecipientAdapter extends BaseAdapter implements Filterable {
         Matcher matcher = pattern.matcher(text);
         while (matcher.find()) {
             highlightedSpannable.setSpan(
-                    new ForegroundColorSpan(context.getResources().getColor(android.R.color.holo_blue_light)),
+                    new ForegroundColorSpan(MaterialColors.getColor(context, android.R.attr.colorPrimary, 0)),
                     matcher.start(), matcher.end(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
 

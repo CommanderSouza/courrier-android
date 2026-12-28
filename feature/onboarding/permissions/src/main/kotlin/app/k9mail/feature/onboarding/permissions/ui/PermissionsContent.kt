@@ -114,7 +114,7 @@ private fun ContentArea(state: State, onEvent: (Event) -> Unit) {
         verticalArrangement = Arrangement.Center,
         modifier = Modifier
             .fillMaxHeight()
-            .padding(BoltTheme.spacings.double),
+            .padding(horizontal = BoltTheme.spacings.oneHalf),
     ) {
         if (state.isLoading) {
             DelayedCircularProgressIndicator()
@@ -138,7 +138,7 @@ private fun PermissionBoxes(
     )
 
     if (state.isNotificationsPermissionVisible) {
-        Spacer(modifier = Modifier.height(BoltTheme.spacings.quadruple))
+        Spacer(modifier = Modifier.height(BoltTheme.spacings.oneHalf))
 
         PermissionBox(
             icon = Icons.Filled.Notifications,

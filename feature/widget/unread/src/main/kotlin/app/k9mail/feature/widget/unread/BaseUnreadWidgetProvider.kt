@@ -5,15 +5,19 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.app.PendingIntentCompat
+import com.google.android.material.R as MaterialR
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import local.escale.theme.EscaleWidget
 import net.thunderbird.components.core.logging.Logger
+import net.thunderbird.core.ui.theme.api.ThemeProvider
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
@@ -52,6 +56,7 @@ private const val TAG = "BaseUnreadWidgetProvider"
 abstract class BaseUnreadWidgetProvider : AppWidgetProvider(), KoinComponent {
     private val repository: UnreadWidgetRepository by inject()
     private val logger: Logger by inject()
+    private val themeProvider: ThemeProvider by inject()
     private val widgetScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
@@ -138,6 +143,11 @@ abstract class BaseUnreadWidgetProvider : AppWidgetProvider(), KoinComponent {
 
                 val displayCount = if (unreadCount <= MAX_COUNT) unreadCount.toString() else "$MAX_COUNT+"
                 remoteViews.setTextViewText(R.id.unread_count, displayCount)
+                EscaleWidget(context, themeProvider).apply {
+                    background(remoteViews, R.id.unread_count, android.R.attr.colorPrimary)
+                    text(remoteViews, R.id.unread_count, MaterialR.attr.colorOnPrimary)
+                }
+                remoteViews.setViewOutlinePreferredRadius(R.id.unread_count, BADGE_RADIUS, TypedValue.COMPLEX_UNIT_DIP)
             }
 
             remoteViews.setTextViewText(R.id.title, data.title)
@@ -158,5 +168,6 @@ abstract class BaseUnreadWidgetProvider : AppWidgetProvider(), KoinComponent {
 
     companion object {
         private const val MAX_COUNT = 9999
+        private const val BADGE_RADIUS = 10f
     }
 }

@@ -134,6 +134,12 @@ public class RecipientSelectView extends TokenCompleteTextView<Recipient> implem
         setLongClickable(true);
     }
 
+    /** Leaves room for the number of hidden recipients, so that a long name does not hide the first one. */
+    @Override
+    public int getMaxViewSpanWidth() {
+        return Math.max(0, super.getMaxViewSpanWidth() - (int) Math.ceil(getPaint().measureText(" +000")));
+    }
+
     @Override
     public boolean shouldIgnoreToken(Recipient token) {
         // don't allow duplicates, based on equality of recipient objects, which is email addresses

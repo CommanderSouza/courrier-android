@@ -152,8 +152,12 @@ the 'composer theme' setting).
                             style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
                             android:id="@+id/quoted_text_edit"
                             android:contentDescription="@string/message_compose_description_edit_quoted_text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="8dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            app:shapeAppearance="?attr/shapeAppearanceMediumComponent"
                             app:icon="@drawable/ic_edit"
                             />
 
@@ -161,8 +165,12 @@ the 'composer theme' setting).
                             style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
                             android:id="@+id/quoted_text_delete"
                             android:contentDescription="@string/message_compose_description_delete_quoted_text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="8dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            app:shapeAppearance="?attr/shapeAppearanceMediumComponent"
                             app:icon="@drawable/ic_close"
                             />
 

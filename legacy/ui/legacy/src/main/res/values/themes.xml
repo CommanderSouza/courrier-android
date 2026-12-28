@@ -9,7 +9,6 @@
         <item name="openpgp_green">#669900</item>
         <item name="openpgp_blue">#336699</item>
         <item name="openpgp_grey">#bbb</item>
-        <item name="openpgp_dark_grey">#888</item>
     </style>
 
 </resources>

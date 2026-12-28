@@ -15,18 +15,27 @@
         tools:visibility="visible"
         >
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/message_source"
+        <local.escale.theme.EscaleGroup
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="none"
-            android:padding="16dp"
-            android:singleLine="false"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            android:textColor="?attr/colorSecondary"
-            android:textIsSelectable="true"
-            tools:text="From: alice@domain.example\nTo: bob@domain.example\nSubject: Hi Bob"
-            />
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginBottom="12dp"
+            >
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/message_source"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="none"
+                android:padding="16dp"
+                android:singleLine="false"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurface"
+                android:textIsSelectable="true"
+                tools:text="From: alice@domain.example\nTo: bob@domain.example\nSubject: Hi Bob"
+                />
+
+        </local.escale.theme.EscaleGroup>
 
     </ScrollView>
 

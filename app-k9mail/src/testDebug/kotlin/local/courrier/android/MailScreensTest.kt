@@ -8,21 +8,27 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.get
+import androidx.drawerlayout.widget.DrawerLayout
 import androidx.recyclerview.widget.RecyclerView
+import app.k9mail.feature.launcher.FeatureLauncherTarget
 import app.k9mail.legacy.message.controller.MessageReference
+import com.fsck.k9.activity.ChooseIdentity
 import com.fsck.k9.activity.EditIdentity
 import com.fsck.k9.activity.MessageCompose
 import com.fsck.k9.activity.MessageHomeActivity
 import com.fsck.k9.controller.MessagingController
-import net.thunderbird.core.common.mail.Flag
 import com.fsck.k9.ui.R
+import com.fsck.k9.ui.messagesource.MessageSourceActivity
 import com.fsck.k9.ui.messageview.MessageTopView
 import com.fsck.k9.ui.push.PushInfoActivity
 import java.io.ByteArrayInputStream
-import net.thunderbird.feature.mail.folder.FolderType
+import net.thunderbird.core.common.mail.Flag
+import net.thunderbird.feature.changelog.api.ChangeLogMode
+import net.thunderbird.feature.search.legacy.LocalMessageSearch
 import org.junit.Test
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -49,8 +55,6 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
     private fun read(uid: String): MessageHomeActivity = message(uid).also { it.top.displayViewOnLoadFinished(false) }
 
     private val Activity.top get() = findViewById<MessageTopView>(R.id.message_view)
-
-    private fun shortcut(type: FolderType) = open<MessageHomeActivity>(MessageHomeActivity.shortcutIntent(context, account, type))
 
     private fun compose(action: String, uid: String? = null) = open<MessageCompose>(
         Intent(context, MessageCompose::class.java).setAction(action).apply {
@@ -94,7 +98,11 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
 
     @Test
     fun emptyFolder() {
-        shortcut(FolderType.TRASH)
+        val empty = LocalMessageSearch().apply {
+            addAccountId(account)
+            addAllowedFolder(folder("trash"))
+        }
+        open<MessageHomeActivity>(MessageHomeActivity.intentDisplaySearch(context, empty, noThreading = false, newTask = false, clearTop = false))
         shoot("list_empty")
     }
 
@@ -118,28 +126,88 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
 
     @Test
     fun accounts() {
-        home().apply {
-            findViewById<androidx.drawerlayout.widget.DrawerLayout>(R.id.navigation_drawer_layout).open()
-            shoot("drawer_accounts")
-            tap(200, 40)
-        }
+        addAccount("work@example.org", "Work, with quite a long account name")
+        drawer("drawer_unified")
+        opened.last().get().let { it as Activity }.tap(200, 40)
         shoot("drawer_accounts")
+        shoot("drawer_accounts")
+    }
+
+    private fun drawer(name: String) = home().also {
+        it.findViewById<DrawerLayout>(R.id.navigation_drawer_layout).open()
+        // The panel is laid out by the first drawing and filled by the second.
+        shoot(name)
+        shoot(name)
     }
 
     @Test
     fun nestedFolders() {
-        home().apply {
-            findViewById<androidx.drawerlayout.widget.DrawerLayout>(R.id.navigation_drawer_layout).open()
-            shoot("drawer_nested")
-            tap(296, 528)
-        }
+        drawer("drawer_nested").tap(296, 528)
+        shoot("drawer_nested")
         shoot("drawer_nested")
     }
 
     @Test
     fun attachments() {
-        read("06-inline-image-attachment")
-        shoot("message_body")
+        receive("plan")
+        readBody("plan")
+        shoot("message_files")
+    }
+
+    /** Opens [uid] with room for its page, whose text cannot be drawn here. */
+    private fun readBody(uid: String) = read(uid).also {
+        it.findViewById<View>(R.id.message_content).minimumHeight = (PAGE_HEIGHT * it.resources.displayMetrics.density).toInt()
+        settle()
+    }
+
+    @Test
+    fun ownMails() {
+        receive("plan")
+        receive("lunch")
+        home().list.scrollToPosition(8)
+        shoot("list_own")
+    }
+
+    @Test
+    fun chooseIdentity() {
+        open<ChooseIdentity>(Intent(context, ChooseIdentity::class.java).putExtra(ChooseIdentity.EXTRA_ACCOUNT, account.toString()))
+        shoot("identity_choose")
+    }
+
+    @Test
+    fun identityOfMail() {
+        addAccount("work@example.org", "Work")
+        compose(MessageCompose.ACTION_COMPOSE).findViewById<View>(R.id.identity).performClick()
+        shoot("compose_identity")
+    }
+
+    @Test
+    fun source() {
+        open<MessageSourceActivity>(MessageSourceActivity.createLaunchIntent(context, MessageReference(account, folder("inbox"), "01-intro")))
+        shoot("message_source")
+    }
+
+    @Test
+    fun welcome() {
+        launcher(FeatureLauncherTarget.Onboarding)
+        shoot("welcome")
+    }
+
+    @Test
+    fun changelog() {
+        launcher(FeatureLauncherTarget.Changelog(ChangeLogMode.CHANGE_LOG))
+        shoot("changelog")
+    }
+
+    @Test
+    fun listError() = state("list_error", R.layout.message_list_error)
+
+    @Test
+    fun noMessage() = state("message_none", R.layout.empty_message_view)
+
+    private fun state(name: String, layout: Int) {
+        open<PushInfoActivity>().setContentView(layout)
+        shoot(name)
     }
 
     @Test
@@ -176,6 +244,7 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
         val body = read("01-intro").findViewById<ViewGroup>(R.id.message_container)
         body.removeAllViews()
         LayoutInflater.from(body.context).inflate(layout, body)
+        body.findViewById<ImageView>(R.id.crypto_error_icon)?.setImageResource(R.drawable.status_lock_error)
         shoot("message_crypto_$name")
     }
 
@@ -191,6 +260,8 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
     @Test
     fun replyAll() {
         compose(MessageCompose.ACTION_REPLY_ALL, "02-many-recipients")
+        shoot("compose_reply")
+        // Pictures of people come after the first drawing
         shoot("compose_reply")
     }
 
@@ -210,6 +281,7 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
                 .putExtra(Intent.EXTRA_EMAIL, arrayOf("bruno@example.com", "Marina de Albuquerque Figueiredo <marina@example.com>"))
                 .putExtra(Intent.EXTRA_SUBJECT, "Notes from the workshop").putExtra(Intent.EXTRA_TEXT, "Hello, here they are."),
         )
+        shoot("compose_attached")
         shoot("compose_attached")
     }
 
@@ -244,7 +316,7 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
     @Test
     fun largeFontDrawer() {
         RuntimeEnvironment.setFontScale(2f)
-        home().findViewById<androidx.drawerlayout.widget.DrawerLayout>(R.id.navigation_drawer_layout).open()
+        home().findViewById<DrawerLayout>(R.id.navigation_drawer_layout).open()
         shoot("large_drawer")
         shoot("large_drawer")
     }
@@ -259,7 +331,7 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
     @Test
     fun wide() {
         RuntimeEnvironment.setQualifiers("+w800dp-h400dp-land")
-        home().findViewById<androidx.drawerlayout.widget.DrawerLayout>(R.id.navigation_drawer_layout).open()
+        home().findViewById<DrawerLayout>(R.id.navigation_drawer_layout).open()
         shoot("wide_drawer")
         shoot("wide_drawer")
     }
@@ -277,6 +349,8 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
     }
 
     companion object {
+        private const val PAGE_HEIGHT = 200
+
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "dark={0} corner={1}")
         fun looks() = LOOKS

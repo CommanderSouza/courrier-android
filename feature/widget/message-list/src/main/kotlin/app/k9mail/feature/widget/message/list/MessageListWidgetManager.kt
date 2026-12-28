@@ -35,6 +35,12 @@ class MessageListWidgetManager(
         }
     }
 
+    /** Draws the widgets again, with new colours. */
+    fun redraw() {
+        resetMessageListWidget()
+        triggerMessageListWidgetUpdate()
+    }
+
     @Suppress("TooGenericExceptionCaught")
     private fun onMessageListChanged() {
         try {

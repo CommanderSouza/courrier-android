@@ -15,11 +15,15 @@ import app.k9mail.feature.account.common.domain.entity.AccountOptions
 import app.k9mail.feature.account.setup.AccountSetupExternalContract
 import app.k9mail.feature.launcher.FeatureLauncherActivity
 import app.k9mail.feature.launcher.FeatureLauncherTarget
+import app.k9mail.legacy.mailstore.MessageStoreManager
 import app.k9mail.legacy.message.controller.MessageReference
 import com.fsck.k9.K9
 import com.fsck.k9.activity.MessageHomeActivity
 import com.fsck.k9.controller.MessagingController
+import com.fsck.k9.mail.MessageDownloadState
+import com.fsck.k9.mail.internet.MimeMessage
 import com.fsck.k9.mailstore.LocalStoreProvider
+import com.fsck.k9.mailstore.SaveMessageDataCreator
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import java.time.Duration
@@ -62,20 +66,32 @@ abstract class AppTest(private val dark: Boolean, private val corner: Int) {
         // From the test before
         koin.get<LegacyAccountManager>().findAll().forEach { koin.get<AccountRemover>().removeAccount(it.id) }
         K9.setDatabasesUpToDate(false)
-        account = AccountIdFactory.create()
-        val made = runBlocking {
-            koin.get<AccountSetupExternalContract.AccountCreator>().createAccount(
-                Account(
-                    account, "ana@example.com", DemoServerSettings.serverSettings, DemoServerSettings.serverSettings, null, null,
-                    AccountOptions("Personal", "Ana", "Ana", checkFrequencyInMinutes = 60, messageDisplayCount = 100, showNotification = false),
-                ),
-            )
-        }
-        check(made is AccountSetupExternalContract.AccountCreator.AccountCreatorResult.Success) { made }
+        account = addAccount("ana@example.com", "Personal")
         for (folder in listOf("inbox", "turing")) {
             koin.get<MessagingController>().synchronizeMailboxBlocking(account, folder)
         }
         settle()
+    }
+
+    protected fun addAccount(email: String, name: String): AccountId {
+        val id = AccountIdFactory.create()
+        val made = runBlocking {
+            koin.get<AccountSetupExternalContract.AccountCreator>().createAccount(
+                Account(
+                    id, email, DemoServerSettings.serverSettings, DemoServerSettings.serverSettings, null, null,
+                    AccountOptions(name, "Ana", "Ana", checkFrequencyInMinutes = 60, messageDisplayCount = 100, showNotification = false),
+                ),
+            )
+        }
+        check(made is AccountSetupExternalContract.AccountCreator.AccountCreatorResult.Success) { made }
+        return id
+    }
+
+    /** Puts the made-up mail [name] into the inbox. */
+    protected fun receive(name: String) {
+        val mail = javaClass.getResourceAsStream("/mails/$name.eml")!!.use { MimeMessage.parseMimeMessage(it, true) }
+        val data = koin.get<SaveMessageDataCreator>().createSaveMessageData(mail, MessageDownloadState.FULL)
+        koin.get<MessageStoreManager>().getMessageStore(account).saveRemoteMessage(folder("inbox"), name, data)
     }
 
     /** Each test starts the app anew. Koin is forgotten, not closed: K-9's log asks it for its level while it closes. */

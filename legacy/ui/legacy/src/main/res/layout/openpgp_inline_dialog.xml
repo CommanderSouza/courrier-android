@@ -6,7 +6,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="10dp"
+    android:padding="24dp"
     tools:context="com.fsck.k9.activity.compose.PgpInlineDialog"
     >
 
@@ -20,20 +20,19 @@
 
         <ImageView
             android:layout_width="wrap_content"
-            android:layout_height="20dp"
+            android:layout_height="24dp"
             android:layout_gravity="center_vertical"
             app:srcCompat="@drawable/ic_healing"
             android:scaleType="fitCenter"
-            app:tint="@color/light_black"
+            app:tint="?attr/colorPrimary"
             />
 
         <com.google.android.material.textview.MaterialTextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
-            android:layout_marginLeft="6dp"
-            android:layout_marginRight="6dp"
-            android:textAppearance="?android:textAppearanceMedium"
+            android:layout_marginStart="16dp"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
             android:text="@string/openpgp_inline_title"
             />
 
@@ -42,7 +41,7 @@
     <com.google.android.material.textview.MaterialTextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textAppearance="?android:textAppearanceSmall"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
         android:layout_marginBottom="4dp"
         android:text="@string/openpgp_inline_text"
         />
@@ -55,8 +54,8 @@
         >
 
         <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             style="@style/PositiveBulletPoint"
             />
 
@@ -64,9 +63,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
-            android:layout_marginLeft="4dp"
-            android:layout_marginRight="4dp"
-            android:textAppearance="?android:textAppearanceSmall"
+            android:layout_marginStart="16dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
             android:text="@string/openpgp_inline_plus_compat"
             />
 
@@ -80,8 +78,8 @@
         >
 
         <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             style="@style/NegativeBulletPoint"
             />
 
@@ -89,9 +87,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
-            android:layout_marginLeft="4dp"
-            android:layout_marginRight="4dp"
-            android:textAppearance="?android:textAppearanceSmall"
+            android:layout_marginStart="16dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
             android:text="@string/openpgp_inline_minus_transit"
             />
 
@@ -106,8 +103,8 @@
         >
 
         <ImageView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             style="@style/NegativeBulletPoint"
             />
 
@@ -115,9 +112,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
-            android:layout_marginLeft="4dp"
-            android:layout_marginRight="4dp"
-            android:textAppearance="?android:textAppearanceSmall"
+            android:layout_marginStart="16dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
             android:text="@string/openpgp_inline_minus_attach"
             />
 

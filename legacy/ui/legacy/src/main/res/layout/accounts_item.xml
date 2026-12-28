@@ -5,7 +5,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="?android:attr/listPreferredItemHeight"
+    android:minHeight="56dp"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="8dp"
     android:orientation="horizontal"
     android:descendantFocusability="blocksDescendants"
     android:gravity="center_vertical"
@@ -13,10 +15,11 @@
 
     <View
         android:id="@+id/chip"
-        android:layout_height="match_parent"
-        android:layout_width="8dp"
-        android:layout_marginEnd="8dp"
-        tools:background="@sample/accounts.json/data/color"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginEnd="38dp"
+        android:background="@drawable/account_dot"
         />
 
 
@@ -26,8 +29,6 @@
         android:layout_weight="1"
         android:orientation="vertical"
         android:gravity="center_vertical"
-        android:paddingStart="1dp"
-        android:paddingEnd="0dp"
         >
 
         <com.google.android.material.textview.MaterialTextView
@@ -46,7 +47,7 @@
             android:layout_height="wrap_content"
             android:singleLine="true"
             android:ellipsize="end"
-            android:textColor="?attr/colorSecondary"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:textAppearance="?attr/textAppearanceBodyMedium"
             tools:text="@sample/accounts.json/data/email"
             />

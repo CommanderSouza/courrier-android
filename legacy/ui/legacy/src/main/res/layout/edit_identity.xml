@@ -33,145 +33,180 @@
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/edit_identity_screen_padding"
+            android:paddingHorizontal="12dp"
+            android:paddingBottom="12dp"
             >
 
-            <com.google.android.material.textview.MaterialTextView
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/edit_identity_description_label"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                />
-
-            <EditText
-                android:id="@+id/description"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/edit_identity_description_hint"
-                android:singleLine="true"
-                />
-
-            <com.google.android.material.textview.MaterialTextView
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/edit_identity_name_label"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                />
-
-            <EditText
-                android:id="@+id/name"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/edit_identity_name_hint"
-                android:singleLine="true"
-                />
-
-            <com.google.android.material.textview.MaterialTextView
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/edit_identity_email_label"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                />
-
-            <EditText
-                android:id="@+id/email"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/edit_identity_email_hint"
-                android:inputType="textEmailAddress"
-                android:singleLine="true"
-                />
-
-            <com.google.android.material.textview.MaterialTextView
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/edit_identity_reply_to_label"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                />
-
-            <EditText
-                android:id="@+id/reply_to"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/edit_identity_reply_to_hint"
-                android:inputType="textEmailAddress"
-                android:singleLine="true"
-                />
-            <!--
-        <com.google.android.material.textview.MaterialTextView
-            android:text="@string/edit_identity_always_bcc_label"
-            android:layout_height="wrap_content"
-            android:layout_width="fill_parent"
-            android:textAppearance="?attr/textAppearanceBodyMedium"
-            />
-        <EditText
-            android:id="@+id/account_always_bcc"
-            android:singleLine="true"
-            android:layout_height="wrap_content"
-            android:layout_width="fill_parent" />
-            -->
-            <com.google.android.material.checkbox.MaterialCheckBox
-                android:id="@+id/signature_use"
+            <com.google.android.material.textfield.TextInputLayout
+                style="?attr/textInputOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/edit_identity_screen_signature_layout_spacing"
-                android:text="@string/account_settings_signature_use_label"
-                />
+                android:layout_marginTop="8dp"
+                android:hint="@string/edit_identity_description_label"
+                app:placeholderText="@string/edit_identity_description_hint"
+                >
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="?attr/textInputOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/edit_identity_name_label"
+                app:placeholderText="@string/edit_identity_name_hint"
+                >
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:singleLine="true"
+                    />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="?attr/textInputOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/edit_identity_email_label"
+                app:placeholderText="@string/edit_identity_email_hint"
+                >
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress"
+                    android:singleLine="true"
+                    />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="?attr/textInputOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/edit_identity_reply_to_label"
+                app:placeholderText="@string/edit_identity_reply_to_hint"
+                >
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/reply_to"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress"
+                    android:singleLine="true"
+                    />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <local.escale.theme.EscaleGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                >
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/signature_use"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:paddingHorizontal="16dp"
+                    android:text="@string/account_settings_signature_use_label"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    />
+
+            </local.escale.theme.EscaleGroup>
 
             <LinearLayout
                 android:id="@+id/signature_layout"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
                 >
 
-                <com.google.android.material.checkbox.MaterialCheckBox
-                    android:id="@+id/signature_is_html"
+                <local.escale.theme.EscaleGroup
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/edit_identity_screen_signature_layout_spacing"
-                    android:text="@string/account_settings_signature_is_html_label"
-                    />
+                    android:layout_marginTop="12dp"
+                    >
 
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/signature_is_html_summary"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        >
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/signature_is_html"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="56dp"
+                            android:paddingHorizontal="16dp"
+                            android:text="@string/account_settings_signature_is_html_label"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/signature_is_html_summary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingHorizontal="16dp"
+                            android:paddingBottom="16dp"
+                            android:text="@string/account_settings_signature_is_html_summary"
+                            android:textAppearance="?attr/textAppearanceBodyMedium"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            />
+
+                    </LinearLayout>
+
+                </local.escale.theme.EscaleGroup>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/account_settings_signature_is_html_summary"
-                    android:textAppearance="?attr/textAppearanceBodySmall"
-                    />
+                    android:layout_marginTop="8dp"
+                    android:hint="@string/account_settings_signature_label"
+                    app:placeholderText="@string/edit_identity_signature_hint"
+                    >
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/signature"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textMultiLine|textAutoCorrect|textCapSentences"
+                        android:singleLine="false"
+                        />
+
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textview.MaterialTextView
-                    android:layout_width="fill_parent"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/edit_identity_screen_signature_layout_spacing"
-                    android:text="@string/account_settings_signature_label"
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
-                    />
-
-                <EditText
-                    android:id="@+id/signature"
-                    android:layout_width="fill_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/edit_identity_screen_signature_layout_spacing"
-                    android:hint="@string/edit_identity_signature_hint"
-                    android:inputType="textMultiLine|textAutoCorrect|textCapSentences"
-                    android:singleLine="false"
-                    />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:layout_width="fill_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/edit_identity_screen_signature_layout_spacing"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="16dp"
+                    android:paddingBottom="8dp"
                     android:text="@string/account_settings_signature_preview"
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textAppearance="?attr/textAppearanceTitleSmall"
+                    android:textColor="?attr/colorSecondary"
                     />
 
                 <com.fsck.k9.view.MessageWebView
                     android:id="@+id/signature_html_preview"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/edit_identity_screen_signature_layout_spacing"
                     />
             </LinearLayout>
         </LinearLayout>

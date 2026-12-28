@@ -11,6 +11,9 @@ import com.fsck.k9.CoreResourceProvider
 import com.fsck.k9.activity.MessageCompose
 import com.fsck.k9.activity.MessageHomeActivity
 import com.fsck.k9.activity.MessageHomeActivity.Companion.intentDisplaySearch
+import com.google.android.material.R as MaterialR
+import local.escale.theme.EscaleWidget
+import net.thunderbird.core.ui.theme.api.ThemeProvider
 import net.thunderbird.feature.search.legacy.SearchAccount.Companion.createUnifiedInboxSearch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -18,6 +21,7 @@ import org.koin.core.component.inject
 abstract class BaseMessageListWidgetProvider : AppWidgetProvider(), KoinComponent {
     private val messageListWidgetManager: MessageListWidgetManager by inject()
     private val coreResourceProvider: CoreResourceProvider by inject()
+    private val themeProvider: ThemeProvider by inject()
 
     override fun onEnabled(context: Context) {
         messageListWidgetManager.onWidgetAdded()
@@ -37,6 +41,14 @@ abstract class BaseMessageListWidgetProvider : AppWidgetProvider(), KoinComponen
         val views = RemoteViews(context.packageName, R.layout.message_list_widget_layout)
 
         views.setTextViewText(R.id.folder, context.getString(R.string.message_list_widget_inbox_title))
+
+        EscaleWidget(context, themeProvider).apply {
+            background(views, android.R.id.background, MaterialR.attr.colorSurfaceContainer)
+            corners(views, android.R.id.background, MaterialR.attr.shapeCornerSizeLarge)
+            corners(views, R.id.list_card)
+            text(views, R.id.folder, MaterialR.attr.colorOnSurface)
+            icon(views, R.id.new_message, android.R.attr.colorPrimary)
+        }
 
         val intent = Intent(context, MessageListWidgetService::class.java)
         views.setRemoteAdapter(R.id.listView, intent)

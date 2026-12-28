@@ -10,7 +10,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import app.k9mail.feature.account.common.R
 import net.thunderbird.components.ui.bolt.atom.button.ButtonFilled
-import net.thunderbird.components.ui.bolt.atom.button.ButtonOutlined
+import net.thunderbird.components.ui.bolt.atom.button.ButtonFilledTonal
 import net.thunderbird.components.ui.bolt.template.ResponsiveWidthContainer
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
 
@@ -41,7 +41,7 @@ fun WizardNavigationBar(
             horizontalArrangement = getHorizontalArrangement(state),
         ) {
             if (state.showBack) {
-                ButtonOutlined(
+                ButtonFilledTonal(
                     text = backButtonText,
                     onClick = onBackClick,
                     enabled = state.isBackEnabled,

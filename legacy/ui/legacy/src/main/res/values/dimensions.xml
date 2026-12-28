@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="widget_padding">8dp</dimen>
     <dimen name="highlight_radius">48dp</dimen>
 
     <dimen name="message_view_pager_page_margin">16dp</dimen>
@@ -36,6 +35,4 @@
     <dimen name="floatingActionButtonSpacing">88dp</dimen>
 
     <!-- Edit Identity -->
-    <dimen name="edit_identity_screen_padding">16dp</dimen>
-    <dimen name="edit_identity_screen_signature_layout_spacing">8dp</dimen>
 </resources>

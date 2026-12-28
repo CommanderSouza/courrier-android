@@ -46,6 +46,10 @@ object EscaleCard {
         card.shape?.setColor(color)
     }
 
+    /** Makes [view] row [position] of the [count] in a ListView, whose divider is the gap between them. */
+    @JvmStatic
+    fun row(view: View, position: Int, count: Int) = shape(view, first = position == 0, last = position == count - 1)
+
     internal fun shape(row: View, first: Boolean, last: Boolean) {
         val card = card(row)
         val drawn = card.background

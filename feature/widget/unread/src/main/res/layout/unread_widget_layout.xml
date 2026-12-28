@@ -26,6 +26,10 @@
         <TextView
             android:id="@+id/unread_count"
             android:visibility="gone"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:minWidth="20dp"
+            android:minHeight="20dp"
             android:textSize="12dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -34,9 +38,9 @@
             android:paddingBottom="0.5dp"
             android:paddingLeft="5dp"
             android:paddingRight="5dp"
-            android:background="@drawable/unread_count_background"
-            android:textColor="#ffffff"
+            android:clipToOutline="true"
             tools:ignore="SpUsage"
+            tools:targetApi="s"
             />
 
     </FrameLayout>

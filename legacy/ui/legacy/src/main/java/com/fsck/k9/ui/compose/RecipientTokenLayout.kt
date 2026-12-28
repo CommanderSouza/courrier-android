@@ -9,6 +9,8 @@ import com.fsck.k9.ui.R
 /** The picture stands inside the chip, an eighth of its height from its edges. */
 private const val PICTURE_INSET_FRACTION = 8
 
+private const val GAP_DP = 4
+
 /**
  * Custom layout for recipient tokens.
  *
@@ -19,6 +21,9 @@ class RecipientTokenLayout(context: Context, attrs: AttributeSet?) : ViewGroup(c
     private lateinit var contactPicture: View
     private lateinit var recipientName: View
     private lateinit var cryptoStatus: View
+
+    /** Kept free at the end, before the next recipient. */
+    private val gap = (GAP_DP * resources.displayMetrics.density).toInt()
 
     override fun onFinishInflate() {
         super.onFinishInflate()
@@ -40,7 +45,7 @@ class RecipientTokenLayout(context: Context, attrs: AttributeSet?) : ViewGroup(c
         val height = recipientName.measuredHeight.coerceAtLeast(minimumHeight)
 
         val contactPictureWidth = height
-        val fixedWidthComponent = contactPictureWidth + cryptoStatus.measuredWidth
+        val fixedWidthComponent = contactPictureWidth + cryptoStatus.measuredWidth + gap
         val desiredWidth = fixedWidthComponent + recipientName.measuredWidth
 
         if (MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.UNSPECIFIED) {
@@ -58,7 +63,7 @@ class RecipientTokenLayout(context: Context, attrs: AttributeSet?) : ViewGroup(c
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         val contactPictureSize = height
-        background.layout(0, 0, width, height)
+        background.layout(0, 0, width - gap, height)
         val inset = contactPictureSize / PICTURE_INSET_FRACTION
         contactPicture.layout(inset, inset, contactPictureSize - inset, contactPictureSize - inset)
 
@@ -71,6 +76,6 @@ class RecipientTokenLayout(context: Context, attrs: AttributeSet?) : ViewGroup(c
             recipientNameTop + recipientNameHeight,
         )
 
-        cryptoStatus.layout(width - cryptoStatus.measuredWidth, 0, width, cryptoStatus.measuredHeight)
+        cryptoStatus.layout(width - gap - cryptoStatus.measuredWidth, 0, width - gap, cryptoStatus.measuredHeight)
     }
 }

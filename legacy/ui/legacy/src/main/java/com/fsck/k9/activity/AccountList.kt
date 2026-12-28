@@ -1,12 +1,12 @@
 package com.fsck.k9.activity
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.AdapterView.OnItemClickListener
 import android.widget.ArrayAdapter
-import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -16,6 +16,7 @@ import com.google.android.material.textview.MaterialTextView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import local.escale.theme.EscaleCard
 import net.thunderbird.core.android.account.LegacyAccount
 import net.thunderbird.core.android.account.LegacyAccountManager
 import net.thunderbird.core.preference.GeneralSettingsManager
@@ -123,19 +124,8 @@ abstract class AccountList : BaseListActivity(), OnItemClickListener {
                 error("Unknown account type: $account")
             }
 
-            if (account is LegacyAccount) {
-                holder.chip.setBackgroundColor(account.profile.color)
-            } else {
-                holder.chip.setBackgroundColor(
-                    ResourcesCompat.getColor(
-                        resources,
-                        R.color.account_list_item_chip_background,
-                        null,
-                    ),
-                )
-            }
-
-            holder.chip.background.alpha = BACKGROUND_ALPHA
+            holder.chip.backgroundTintList = (account as? LegacyAccount)?.let { ColorStateList.valueOf(it.profile.color) }
+            EscaleCard.row(view, position, count)
 
             return view
         }
@@ -169,9 +159,5 @@ abstract class AccountList : BaseListActivity(), OnItemClickListener {
             var email: MaterialTextView = view.findViewById(R.id.email)
             var chip: View = view.findViewById(R.id.chip)
         }
-    }
-
-    private companion object {
-        const val BACKGROUND_ALPHA = 255
     }
 }

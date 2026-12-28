@@ -6,6 +6,7 @@ import java.util.Collection;
 import java.util.List;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -104,7 +105,7 @@ public class IdentityAdapter extends BaseAdapter {
             LegacyAccount account = (LegacyAccount) item;
             AccountHolder holder = (AccountHolder) view.getTag();
             holder.name.setText(account.getProfile().getName());
-            holder.chip.setBackgroundColor(account.getProfile().getColor());
+            holder.chip.setBackgroundTintList(ColorStateList.valueOf(account.getProfile().getColor()));
         } else if (item instanceof IdentityContainer) {
             if (convertView != null && convertView.getTag() instanceof IdentityHolder) {
                 view = convertView;

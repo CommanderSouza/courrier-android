@@ -12,12 +12,15 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import app.k9mail.core.ui.legacy.theme2.k9mail.R
+import app.k9mail.feature.widget.message.list.MessageListWidgetManager
+import app.k9mail.feature.widget.unread.UnreadWidgetUpdater
 import java.util.WeakHashMap
 import kotlin.concurrent.thread
 import local.escale.theme.EscaleTheme
 import local.escale.theme.EscaleThemeReceiver
 import org.json.JSONException
 import org.json.JSONObject
+import org.koin.core.context.GlobalContext
 
 /**
  * Escale's palette and roundness for K-9's views and XML themes. The `escale_*` colours and corners
@@ -198,6 +201,11 @@ object EscaleViews : Application.ActivityLifecycleCallbacks {
 /** Escale's `local.escale.THEME_CHANGED`: reads the theme again, for the views of the app as well. */
 class ThemeChangedReceiver : EscaleThemeReceiver() {
     override fun changed(context: Context) {
-        Handler(Looper.getMainLooper()).post { EscaleViews.apply(context, context.resources) }
+        Handler(Looper.getMainLooper()).post {
+            EscaleViews.apply(context, context.resources)
+            val koin = GlobalContext.get()
+            koin.get<MessageListWidgetManager>().redraw()
+            koin.get<UnreadWidgetUpdater>().updateAll()
+        }
     }
 }

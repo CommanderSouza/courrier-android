@@ -4,11 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="fill_parent"
     android:layout_height="wrap_content"
-    android:minHeight="?android:attr/listPreferredItemHeight"
+    android:minHeight="56dp"
     android:orientation="vertical"
     android:gravity="center_vertical"
-    android:paddingStart="12dp"
-    android:paddingEnd="4dp"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
+    android:paddingVertical="8dp"
     >
 
     <com.google.android.material.textview.MaterialTextView
@@ -17,7 +18,7 @@
         android:layout_height="wrap_content"
         android:singleLine="true"
         android:ellipsize="end"
-        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
         tools:text="Initial identity"
         />
 
@@ -27,7 +28,7 @@
         android:layout_height="wrap_content"
         android:singleLine="true"
         android:ellipsize="end"
-        android:textColor="?attr/colorSecondary"
+        android:textColor="?attr/colorOnSurfaceVariant"
         android:textAppearance="?attr/textAppearanceBodyMedium"
         tools:text="Firstname Lastname &lt;user@domain.example&gt;"
         />

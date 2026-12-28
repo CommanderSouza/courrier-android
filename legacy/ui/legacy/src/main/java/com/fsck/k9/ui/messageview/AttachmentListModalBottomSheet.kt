@@ -1,6 +1,8 @@
 package com.fsck.k9.ui.messageview
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,25 +15,22 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import net.thunderbird.components.ui.bolt.atom.button.ButtonIcon
-import net.thunderbird.components.ui.bolt.atom.text.TextBodyMedium
-import net.thunderbird.components.ui.bolt.atom.text.TextBodySmall
-import net.thunderbird.components.ui.bolt.atom.text.TextLabelLarge
-import net.thunderbird.components.ui.bolt.atom.text.TextTitleMedium
 import com.fsck.k9.mailstore.AttachmentViewInfo
 import com.fsck.k9.ui.R
 import com.fsck.k9.ui.helper.SizeFormatter
 import kotlinx.collections.immutable.ImmutableList
+import net.thunderbird.components.ui.bolt.atom.button.ButtonIcon
+import net.thunderbird.components.ui.bolt.atom.button.ButtonText
 import net.thunderbird.components.ui.bolt.atom.icon.Icon
 import net.thunderbird.components.ui.bolt.atom.icon.Icons
+import net.thunderbird.components.ui.bolt.atom.text.TextBodyMedium
+import net.thunderbird.components.ui.bolt.atom.text.TextTitleMedium
 import net.thunderbird.components.ui.bolt.organism.ModalBottomSheet
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.feature.mail.message.reader.api.R as MessageReaderR
-
-private const val OPEN_PGP_RED = 0xFFCC0000
 
 internal data class AttachmentListItemModel(
     val attachment: AttachmentViewInfo,
@@ -75,14 +74,22 @@ private fun AttachmentListContent(
     ) {
         AttachmentListHeader(onSaveAllClick = onSaveAllClick)
 
-        attachments.forEach { item ->
-            AttachmentListItem(
-                attachment = item.attachment,
-                isLocked = item.isLocked,
-                sizeFormatter = sizeFormatter,
-                onClick = { onAttachmentClick(item.attachment) },
-                onSaveClick = { onSaveClick(item.attachment) },
-            )
+        Column(
+            modifier = Modifier
+                .padding(horizontal = BoltTheme.spacings.oneHalf)
+                .padding(bottom = BoltTheme.spacings.double)
+                .clip(BoltTheme.shapes.medium),
+            verticalArrangement = Arrangement.spacedBy(BoltTheme.spacings.quarter),
+        ) {
+            attachments.forEach { item ->
+                AttachmentListItem(
+                    attachment = item.attachment,
+                    isLocked = item.isLocked,
+                    sizeFormatter = sizeFormatter,
+                    onClick = { onAttachmentClick(item.attachment) },
+                    onSaveClick = { onSaveClick(item.attachment) },
+                )
+            }
         }
     }
 }
@@ -113,22 +120,10 @@ private fun AttachmentListHeader(
             text = stringResource(R.string.message_view_attachments_title),
             modifier = Modifier.weight(1f),
         )
-        Row(
-            modifier = Modifier.clickable(onClick = onSaveAllClick),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.Download,
-                contentDescription = null,
-                tint = BoltTheme.colors.primary,
-                modifier = Modifier.size(BoltTheme.sizes.iconSmall),
-            )
-            Spacer(modifier = Modifier.width(BoltTheme.spacings.half))
-            TextLabelLarge(
-                text = stringResource(R.string.message_view_attachments_save_all),
-                color = BoltTheme.colors.primary,
-            )
-        }
+        ButtonText(
+            text = stringResource(R.string.message_view_attachments_save_all),
+            onClick = onSaveAllClick,
+        )
     }
 }
 
@@ -143,6 +138,8 @@ private fun AttachmentListItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(BoltTheme.shapes.extraSmall)
+            .background(BoltTheme.colors.surfaceBright)
             .clickable(onClick = onClick)
             .padding(
                 start = BoltTheme.spacings.double,
@@ -155,12 +152,12 @@ private fun AttachmentListItem(
         Icon(
             imageVector = if (isLocked) Icons.Outlined.Lock else Icons.Outlined.Description,
             contentDescription = null,
-            tint = if (isLocked) Color(OPEN_PGP_RED) else BoltTheme.colors.onSurfaceVariant,
+            tint = if (isLocked) BoltTheme.colors.error else BoltTheme.colors.primary,
             modifier = Modifier.size(BoltTheme.sizes.icon),
         )
         Spacer(modifier = Modifier.width(BoltTheme.spacings.double))
         Column(modifier = Modifier.weight(1f)) {
-            TextBodyMedium(
+            TextTitleMedium(
                 text = when (val displayName = attachment.displayName) {
                     null -> stringResource(MessageReaderR.string.unnamed_attachment_title)
                     else if isLocked -> stringResource(MessageReaderR.string.encrypted_attachment_title)
@@ -170,12 +167,12 @@ private fun AttachmentListItem(
                 overflow = TextOverflow.Ellipsis,
             )
             if (isLocked) {
-                TextBodySmall(
+                TextBodyMedium(
                     text = stringResource(R.string.locked_attach_unencrypted),
                     color = BoltTheme.colors.onSurfaceVariant,
                 )
             } else if (attachment.size != AttachmentViewInfo.UNKNOWN_SIZE) {
-                TextBodySmall(
+                TextBodyMedium(
                     text = sizeFormatter.formatSize(attachment.size),
                     color = BoltTheme.colors.onSurfaceVariant,
                 )
