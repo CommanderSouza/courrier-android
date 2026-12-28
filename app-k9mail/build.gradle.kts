@@ -183,6 +183,7 @@ dependencies {
 
     // For ScreensTest
     testImplementation(projects.mail.common)
+    testImplementation(projects.core.common)
     testImplementation(projects.core.android.account)
     testImplementation(projects.feature.mail.account.api)
     testImplementation(projects.feature.account.setup)
@@ -196,4 +197,9 @@ dependencies {
 codeCoverage {
     branchCoverage = 0
     lineCoverage = 24
+}
+
+// Each screen test keeps its activity, fonts and pictures in memory; the default 512 MB runs out.
+tasks.withType<Test>().configureEach {
+    maxHeapSize = "2g"
 }
