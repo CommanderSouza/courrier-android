@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package local.escale.theme
 
+import android.annotation.SuppressLint
 import android.graphics.Rect
 import android.os.Bundle
 import android.view.View
@@ -89,6 +90,8 @@ class EscaleGroups private constructor(
             )
         }
 
+        // Only the adapter tells a row from a title
+        @SuppressLint("RestrictedApi")
         private fun group(fragment: PreferenceFragmentCompat) {
             fragment.setDivider(null)
             // Without icons the rows start at the card's edge, as Escale's do.
