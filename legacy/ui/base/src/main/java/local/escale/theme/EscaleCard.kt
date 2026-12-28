@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Rect
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.drawable.GradientDrawable
@@ -37,7 +38,8 @@ object EscaleCard {
     }
 
     private fun card(view: View): Card = view.getTag(R.id.escale_card) as? Card
-        ?: Card(MaterialColors.getColor(view, MaterialR.attr.colorSurfaceBright)).also { view.setTag(R.id.escale_card, it) }
+        ?: Card(MaterialColors.getColor(view, MaterialR.attr.colorSurfaceBright))
+            .also { view.setTag(R.id.escale_card, it) }
 
     /** Gives [row] another colour, for one that is selected or read. */
     fun color(row: View, @ColorInt color: Int) {
@@ -67,9 +69,9 @@ object EscaleCard {
         card.shape = shape
         card.background = RippleDrawable(ColorStateList.valueOf(ripple), shape, mask)
         // A background brings its own padding, none here, which would replace the row's.
-        val padding = intArrayOf(row.paddingLeft, row.paddingTop, row.paddingRight, row.paddingBottom)
+        val padding = Rect(row.paddingLeft, row.paddingTop, row.paddingRight, row.paddingBottom)
         row.background = card.background
-        row.setPadding(padding[0], padding[1], padding[2], padding[3])
+        row.setPadding(padding.left, padding.top, padding.right, padding.bottom)
     }
 
     /** Clips [canvas] to the shape of [row], for what is drawn under a row that is swiped away. */

@@ -77,7 +77,7 @@ internal fun AccountSettingList(
 }
 
 @Composable
-private fun SettingList(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
+private fun SettingList(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
         modifier = modifier
             .fillMaxWidth()

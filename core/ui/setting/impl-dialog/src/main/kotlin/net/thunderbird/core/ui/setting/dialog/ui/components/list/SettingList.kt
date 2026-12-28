@@ -44,7 +44,9 @@ internal fun SettingList(
                 Surface(
                     color = BoltTheme.colors.surfaceBright,
                     shape = rowShape(first, last),
-                    modifier = Modifier.padding(top = if (first) BoltTheme.spacings.zero else BoltTheme.spacings.quarter),
+                    modifier = Modifier.padding(
+                        top = if (first) BoltTheme.spacings.zero else BoltTheme.spacings.quarter,
+                    ),
                     content = content,
                 )
             } else {

@@ -82,31 +82,36 @@ internal fun ChangelogScreen(
                     }
                 }
 
-                Row(
-                    modifier = Modifier
-                        .padding(BoltTheme.spacings.oneHalf)
-                        .clip(BoltTheme.shapes.medium)
-                        .background(BoltTheme.colors.surfaceBright)
-                        .fillMaxWidth()
-                        .heightIn(min = ROW_HEIGHT)
-                        .clickable {
-                            onShowRecentChangesCheck(showRecentChanges)
-                        },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Checkbox(
-                        checked = showRecentChanges,
-                        onCheckedChange = {
-                            onShowRecentChangesCheck(it)
-                        },
-                    )
-
-                    TextTitleMedium(
-                        text = stringResource(R.string.changelog_show_recent_changes),
-                    )
-                }
+                ShowRecentChanges(showRecentChanges, onShowRecentChangesCheck)
             }
         }
+    }
+}
+
+@Composable
+private fun ShowRecentChanges(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier
+            .padding(BoltTheme.spacings.oneHalf)
+            .clip(BoltTheme.shapes.medium)
+            .background(BoltTheme.colors.surfaceBright)
+            .fillMaxWidth()
+            .heightIn(min = ROW_HEIGHT)
+            .clickable {
+                onCheckedChange(checked)
+            },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(
+            checked = checked,
+            onCheckedChange = {
+                onCheckedChange(it)
+            },
+        )
+
+        TextTitleMedium(
+            text = stringResource(R.string.changelog_show_recent_changes),
+        )
     }
 }
 

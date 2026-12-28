@@ -11,12 +11,12 @@ import com.fsck.k9.CoreResourceProvider
 import com.fsck.k9.activity.MessageCompose
 import com.fsck.k9.activity.MessageHomeActivity
 import com.fsck.k9.activity.MessageHomeActivity.Companion.intentDisplaySearch
-import com.google.android.material.R as MaterialR
 import local.escale.theme.EscaleWidget
 import net.thunderbird.core.ui.theme.api.ThemeProvider
 import net.thunderbird.feature.search.legacy.SearchAccount.Companion.createUnifiedInboxSearch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import com.google.android.material.R as MaterialR
 
 abstract class BaseMessageListWidgetProvider : AppWidgetProvider(), KoinComponent {
     private val messageListWidgetManager: MessageListWidgetManager by inject()

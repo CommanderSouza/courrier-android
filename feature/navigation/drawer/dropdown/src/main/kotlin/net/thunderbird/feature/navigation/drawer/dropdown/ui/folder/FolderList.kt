@@ -47,9 +47,10 @@ internal fun FolderList(
     ) {
         itemsIndexed(
             items = rootFolder.children,
-            key = { _, it -> it.displayFolder?.folderId ?: '0' },
+            key = { _, folder -> folder.displayFolder?.folderId ?: '0' },
         ) { index, folder ->
             val currentDisplayFolder = folder.displayFolder
+            val opensGroup = index == split && index > 0
 
             FolderListItem(
                 displayFolder = requireNotNull(currentDisplayFolder) {
@@ -62,7 +63,7 @@ internal fun FolderList(
                 selectedFolderId = selectedFolder?.folderId,
                 isExpandInitial = isExpandedInitial,
                 modifier = Modifier
-                    .padding(top = if (index == split && index > 0) BoltTheme.spacings.default else BoltTheme.spacings.zero)
+                    .padding(top = if (opensGroup) BoltTheme.spacings.default else BoltTheme.spacings.zero)
                     .clip(
                         cardShape(
                             first = index == 0 || index == split,

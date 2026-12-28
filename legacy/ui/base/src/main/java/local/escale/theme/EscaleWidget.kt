@@ -23,7 +23,8 @@ class EscaleWidget(context: Context, themes: ThemeProvider) {
     private val light = ContextThemeWrapper(context, themes.appLightThemeResourceId)
     private val dark = ContextThemeWrapper(context, themes.appDarkThemeResourceId)
 
-    fun background(views: RemoteViews, @IdRes id: Int, @AttrRes color: Int) = color(views, id, "setBackgroundColor", color)
+    fun background(views: RemoteViews, @IdRes id: Int, @AttrRes color: Int) =
+        color(views, id, "setBackgroundColor", color)
 
     fun text(views: RemoteViews, @IdRes id: Int, @AttrRes color: Int) = color(views, id, "setTextColor", color)
 

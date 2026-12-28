@@ -9,7 +9,6 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.app.PendingIntentCompat
-import com.google.android.material.R as MaterialR
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -20,6 +19,7 @@ import net.thunderbird.components.core.logging.Logger
 import net.thunderbird.core.ui.theme.api.ThemeProvider
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import com.google.android.material.R as MaterialR
 
 private const val TAG = "BaseUnreadWidgetProvider"
 

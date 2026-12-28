@@ -180,7 +180,6 @@ internal class DrawerViewModel(
                 }
             }
 
-
             Event.OnSyncAccount -> onSyncAccount()
 
             Event.OnSyncAllAccounts -> onSyncAllAccounts()

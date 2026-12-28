@@ -124,7 +124,8 @@ abstract class AccountList : BaseListActivity(), OnItemClickListener {
                 error("Unknown account type: $account")
             }
 
-            holder.chip.backgroundTintList = (account as? LegacyAccount)?.let { ColorStateList.valueOf(it.profile.color) }
+            holder.chip.backgroundTintList =
+                (account as? LegacyAccount)?.let { ColorStateList.valueOf(it.profile.color) }
             EscaleCard.row(view, position, count)
 
             return view

@@ -32,7 +32,6 @@ internal fun DrawerView(
 
             Effect.OpenUnifiedFolder -> openUnifiedFolder()
 
-
             Effect.OpenAddAccount -> openAddAccount()
 
             Effect.CloseDrawer -> closeDrawer()

@@ -38,7 +38,7 @@ class RecipientTokenLayoutTest : RobolectricTest() {
             MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED),
         )
 
-        assertThat(recipientTokenLayout.measuredWidth).isEqualTo(81)
+        assertThat(recipientTokenLayout.measuredWidth).isEqualTo(93)
         assertThat(recipientTokenLayout.measuredHeight).isEqualTo(49)
     }
 
@@ -66,28 +66,28 @@ class RecipientTokenLayoutTest : RobolectricTest() {
 
         recipientTokenLayout.layout(0, 0, recipientTokenLayout.measuredWidth, recipientTokenLayout.measuredHeight)
 
-        assertThat(recipientTokenLayout.width).isEqualTo(81)
+        assertThat(recipientTokenLayout.width).isEqualTo(93)
         assertThat(recipientTokenLayout.height).isEqualTo(49)
 
-        assertThat(recipientTokenLayout.contactPictureView.top).isEqualTo(0)
-        assertThat(recipientTokenLayout.contactPictureView.bottom).isEqualTo(49)
-        assertThat(recipientTokenLayout.contactPictureView.left).isEqualTo(0)
-        assertThat(recipientTokenLayout.contactPictureView.right).isEqualTo(49)
+        assertThat(recipientTokenLayout.contactPictureView.top).isEqualTo(6)
+        assertThat(recipientTokenLayout.contactPictureView.bottom).isEqualTo(43)
+        assertThat(recipientTokenLayout.contactPictureView.left).isEqualTo(6)
+        assertThat(recipientTokenLayout.contactPictureView.right).isEqualTo(43)
 
         assertThat(recipientTokenLayout.recipientNameView.top).isEqualTo(0)
         assertThat(recipientTokenLayout.recipientNameView.bottom).isEqualTo(49)
         assertThat(recipientTokenLayout.recipientNameView.left).isEqualTo(49)
-        assertThat(recipientTokenLayout.recipientNameView.right).isEqualTo(81)
+        assertThat(recipientTokenLayout.recipientNameView.right).isEqualTo(89)
 
         assertThat(recipientTokenLayout.cryptoStatusView.top).isEqualTo(0)
         assertThat(recipientTokenLayout.cryptoStatusView.bottom).isEqualTo(0)
-        assertThat(recipientTokenLayout.cryptoStatusView.left).isEqualTo(81)
-        assertThat(recipientTokenLayout.cryptoStatusView.right).isEqualTo(81)
+        assertThat(recipientTokenLayout.cryptoStatusView.left).isEqualTo(89)
+        assertThat(recipientTokenLayout.cryptoStatusView.right).isEqualTo(89)
 
         assertThat(recipientTokenLayout.backgroundView.top).isEqualTo(0)
         assertThat(recipientTokenLayout.backgroundView.bottom).isEqualTo(49)
-        assertThat(recipientTokenLayout.backgroundView.left).isEqualTo(24)
-        assertThat(recipientTokenLayout.backgroundView.right).isEqualTo(81)
+        assertThat(recipientTokenLayout.backgroundView.left).isEqualTo(0)
+        assertThat(recipientTokenLayout.backgroundView.right).isEqualTo(89)
     }
 
     @Test
@@ -105,25 +105,25 @@ class RecipientTokenLayoutTest : RobolectricTest() {
         assertThat(recipientTokenLayout.width).isEqualTo(70)
         assertThat(recipientTokenLayout.height).isEqualTo(49)
 
-        assertThat(recipientTokenLayout.contactPictureView.top).isEqualTo(0)
-        assertThat(recipientTokenLayout.contactPictureView.bottom).isEqualTo(49)
-        assertThat(recipientTokenLayout.contactPictureView.left).isEqualTo(0)
-        assertThat(recipientTokenLayout.contactPictureView.right).isEqualTo(49)
+        assertThat(recipientTokenLayout.contactPictureView.top).isEqualTo(6)
+        assertThat(recipientTokenLayout.contactPictureView.bottom).isEqualTo(43)
+        assertThat(recipientTokenLayout.contactPictureView.left).isEqualTo(6)
+        assertThat(recipientTokenLayout.contactPictureView.right).isEqualTo(43)
 
         assertThat(recipientTokenLayout.recipientNameView.top).isEqualTo(0)
         assertThat(recipientTokenLayout.recipientNameView.bottom).isEqualTo(49)
         assertThat(recipientTokenLayout.recipientNameView.left).isEqualTo(49)
-        assertThat(recipientTokenLayout.recipientNameView.right).isEqualTo(58)
+        assertThat(recipientTokenLayout.recipientNameView.right).isEqualTo(54)
 
         assertThat(recipientTokenLayout.cryptoStatusView.top).isEqualTo(0)
         assertThat(recipientTokenLayout.cryptoStatusView.bottom).isEqualTo(12)
-        assertThat(recipientTokenLayout.cryptoStatusView.left).isEqualTo(58)
-        assertThat(recipientTokenLayout.cryptoStatusView.right).isEqualTo(70)
+        assertThat(recipientTokenLayout.cryptoStatusView.left).isEqualTo(54)
+        assertThat(recipientTokenLayout.cryptoStatusView.right).isEqualTo(66)
 
         assertThat(recipientTokenLayout.backgroundView.top).isEqualTo(0)
         assertThat(recipientTokenLayout.backgroundView.bottom).isEqualTo(49)
-        assertThat(recipientTokenLayout.backgroundView.left).isEqualTo(24)
-        assertThat(recipientTokenLayout.backgroundView.right).isEqualTo(70)
+        assertThat(recipientTokenLayout.backgroundView.left).isEqualTo(0)
+        assertThat(recipientTokenLayout.backgroundView.right).isEqualTo(66)
     }
 }
 

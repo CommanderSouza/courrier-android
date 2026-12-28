@@ -10,7 +10,6 @@ import android.widget.RemoteViews
 import android.widget.RemoteViewsService.RemoteViewsFactory
 import com.fsck.k9.CoreResourceProvider
 import com.fsck.k9.activity.MessageHomeActivity
-import com.google.android.material.R as MaterialR
 import local.escale.theme.EscaleWidget
 import net.thunderbird.core.android.account.SortType
 import net.thunderbird.core.preference.GeneralSettingsManager
@@ -19,6 +18,7 @@ import net.thunderbird.feature.search.legacy.LocalMessageSearch
 import net.thunderbird.feature.search.legacy.SearchAccount
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import com.google.android.material.R as MaterialR
 
 @Suppress("TooManyFunctions")
 internal class MessageListRemoteViewFactory(private val context: Context) : RemoteViewsFactory, KoinComponent {
@@ -135,7 +135,8 @@ internal class MessageListRemoteViewFactory(private val context: Context) : Remo
         text(row, R.id.sender, MaterialR.attr.colorOnSurface)
         text(row, R.id.mail_subject, MaterialR.attr.colorOnSurface)
         text(row, R.id.mail_preview, MaterialR.attr.colorOnSurfaceVariant)
-        text(row, R.id.mail_date, if (item.isRead) MaterialR.attr.colorOnSurfaceVariant else android.R.attr.colorPrimary)
+        val dateColor = if (item.isRead) MaterialR.attr.colorOnSurfaceVariant else android.R.attr.colorPrimary
+        text(row, R.id.mail_date, dateColor)
         icon(row, R.id.attachment, MaterialR.attr.colorOnSurfaceVariant)
         background(row, R.id.thread_count, MaterialR.attr.colorSurfaceContainerHighest)
         text(row, R.id.thread_count, MaterialR.attr.colorOnSurfaceVariant)
