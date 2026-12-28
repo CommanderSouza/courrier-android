@@ -207,7 +207,9 @@ class MailScreensTest(dark: Boolean, corner: Int) : AppTest(dark, corner) {
     }
 
     @Test
-    fun permissions() = setup("setup_permissions") { PermissionsScreen(onNext = {}) }
+    fun permissions() {
+        setup("setup_permissions") { PermissionsScreen(onNext = {}) }
+    }
 
     @Test
     fun certificate() {
