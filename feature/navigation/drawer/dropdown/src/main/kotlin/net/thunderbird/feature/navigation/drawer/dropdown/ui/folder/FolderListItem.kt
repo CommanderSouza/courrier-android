@@ -2,28 +2,31 @@ package net.thunderbird.feature.navigation.drawer.dropdown.ui.folder
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import app.k9mail.legacy.ui.folder.FolderIconProvider
 import app.k9mail.legacy.ui.folder.FolderNameFormatter
 import net.thunderbird.components.ui.bolt.atom.icon.Icon
 import net.thunderbird.components.ui.bolt.atom.icon.Icons
-import net.thunderbird.components.ui.bolt.atom.text.TextLabelLarge
-import net.thunderbird.components.ui.bolt.organism.drawer.NavigationDrawerItem
+import net.thunderbird.components.ui.bolt.atom.text.TextTitleMedium
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.feature.mail.folder.FolderType
 import net.thunderbird.feature.navigation.drawer.dropdown.R
@@ -33,6 +36,9 @@ import net.thunderbird.feature.navigation.drawer.dropdown.domain.entity.MailDisp
 import net.thunderbird.feature.navigation.drawer.dropdown.domain.entity.UnifiedDisplayFolder
 import net.thunderbird.feature.navigation.drawer.dropdown.domain.entity.UnifiedDisplayFolderType
 import net.thunderbird.feature.navigation.drawer.dropdown.ui.common.AnimatedExpandIcon
+import net.thunderbird.feature.navigation.drawer.dropdown.ui.common.DrawerRow
+
+private val EXPAND_BUTTON_SIZE = 48.dp
 
 @Composable
 internal fun FolderListItem(
@@ -61,21 +67,9 @@ internal fun FolderListItem(
         modifier = modifier
             .fillMaxWidth()
             .animateContentSize(),
+        verticalArrangement = Arrangement.spacedBy(BoltTheme.spacings.quarter),
     ) {
-        NavigationDrawerItem(
-            label = {
-                NavigationDrawerLabel(
-                    label = mapFolderName(displayFolder, folderNameFormatter, parentPrefix),
-                    expandableState = if (treeFolder !== null && treeFolder.children.isNotEmpty()) isExpanded else null,
-                    badge = {
-                        FolderListItemBadge(
-                            unreadCount = unreadCount,
-                            starredCount = starredCount,
-                            showStarredCount = showStarredCount,
-                        )
-                    },
-                )
-            },
+        DrawerRow(
             selected = selectedFolderId == displayFolder.folderId,
             onClick = {
                 when (displayFolder) {
@@ -83,9 +77,25 @@ internal fun FolderListItem(
                     else -> onClick(displayFolder)
                 }
             },
-            modifier = Modifier.fillMaxWidth(),
+            indentation = BoltTheme.spacings.double * (indentationLevel - 1),
             icon = { Icon(imageVector = mapFolderIcon(displayFolder)) },
-        )
+        ) {
+            TextTitleMedium(
+                text = mapFolderName(displayFolder, folderNameFormatter, parentPrefix),
+                overflow = TextOverflow.Ellipsis,
+                maxLines = 2,
+                modifier = Modifier.weight(1f).padding(vertical = BoltTheme.spacings.default),
+            )
+            FolderListItemBadge(
+                unreadCount = unreadCount,
+                starredCount = starredCount,
+                showStarredCount = showStarredCount,
+                modifier = Modifier.padding(start = BoltTheme.spacings.default),
+            )
+            if (treeFolder !== null && treeFolder.children.isNotEmpty()) {
+                ExpandButton(isExpanded)
+            }
+        }
 
         // Managing children
         if (!isExpanded.value) return
@@ -100,9 +110,6 @@ internal fun FolderListItem(
                 showStarredCount = showStarredCount,
                 onClick = onClick,
                 folderNameFormatter = folderNameFormatter,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = BoltTheme.spacings.double * indentationLevel),
                 treeFolder = child,
                 parentPrefix = if (displayParent is MailDisplayFolder) displayParent.folder.name else null,
                 indentationLevel = indentationLevel + 1,
@@ -112,41 +119,16 @@ internal fun FolderListItem(
 }
 
 @Composable
-private fun NavigationDrawerLabel(
-    label: String,
-    badge: @Composable () -> Unit,
-    modifier: Modifier = Modifier,
-    expandableState: MutableState<Boolean>? = null,
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
+private fun ExpandButton(isExpanded: MutableState<Boolean>) {
+    Box(
+        modifier = Modifier
+            .offset(x = BoltTheme.spacings.oneHalf)
+            .size(EXPAND_BUTTON_SIZE)
+            .clip(BoltTheme.shapes.small)
+            .clickable(onClick = { isExpanded.value = !isExpanded.value }),
+        contentAlignment = Alignment.Center,
     ) {
-        TextLabelLarge(
-            text = label,
-            overflow = TextOverflow.Ellipsis,
-            maxLines = 2,
-            modifier = Modifier.weight(1f),
-        )
-        if (expandableState?.value != null) {
-            Box(
-                modifier = Modifier
-                    .size(BoltTheme.sizes.iconAvatar)
-                    .padding(
-                        start = BoltTheme.spacings.quarter,
-                        end = BoltTheme.spacings.quarter,
-                    )
-                    .clip(CircleShape)
-                    .clickable(onClick = { expandableState.value = !expandableState.value }),
-                contentAlignment = Alignment.Center,
-            ) {
-                AnimatedExpandIcon(
-                    isExpanded = expandableState.value,
-                )
-            }
-        }
-        badge()
+        AnimatedExpandIcon(isExpanded = isExpanded.value)
     }
 }
 
@@ -175,6 +157,7 @@ private fun mapUnifiedFolderName(folder: UnifiedDisplayFolder): String {
     }
 }
 
+@Composable
 private fun mapFolderIcon(folder: DisplayFolder): ImageVector {
     return when (folder) {
         is MailDisplayFolder -> mapDisplayAccountFolderIcon(folder)
@@ -183,21 +166,14 @@ private fun mapFolderIcon(folder: DisplayFolder): ImageVector {
     }
 }
 
+@Composable
 private fun mapDisplayAccountFolderIcon(folder: MailDisplayFolder): ImageVector {
     if (folder.folder.type == FolderType.REGULAR && folder.isInTopGroup && !folder.isPlaceholder) {
         return Icons.Outlined.FavoriteFolder
     }
 
-    return when (folder.folder.type) {
-        FolderType.INBOX -> Icons.Outlined.Inbox
-        FolderType.OUTBOX -> Icons.Outlined.Outbox
-        FolderType.SENT -> Icons.Outlined.Send
-        FolderType.TRASH -> Icons.Outlined.Delete
-        FolderType.DRAFTS -> Icons.Outlined.Drafts
-        FolderType.ARCHIVE -> Icons.Outlined.Archive
-        FolderType.SPAM -> Icons.Outlined.Report
-        FolderType.REGULAR -> Icons.Outlined.Folder
-    }
+    // The same symbols as in the lists to choose and manage folders
+    return ImageVector.vectorResource(remember { FolderIconProvider() }.getFolderIcon(folder.folder.type))
 }
 
 private fun mapDisplayUnifiedFolderIcon(folder: UnifiedDisplayFolder): ImageVector {

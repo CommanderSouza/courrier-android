@@ -59,7 +59,8 @@
         <!-- Remapping properties due to changes in Material 3 tone based surface colors
              https://material.io/blog/tone-based-surface-color-m3
              -->
-        <item name="android:colorBackground">@color/escale_light_surface</item>
+        <!-- Courrier: a grey screen under bright cards, as Escale's -->
+        <item name="android:colorBackground">@color/escale_light_surface_container</item>
         <item name="colorOnBackground">@color/escale_light_on_surface</item>
         <item name="colorSurfaceVariant">@color/escale_light_surface_container_highest</item>
 
@@ -139,7 +140,8 @@
         <!-- Remapping properties due to changes in Material 3 tone based surface colors
              https://material.io/blog/tone-based-surface-color-m3
              -->
-        <item name="android:colorBackground">@color/escale_dark_surface</item>
+        <!-- Courrier: a grey screen under bright cards, as Escale's -->
+        <item name="android:colorBackground">@color/escale_dark_surface_container</item>
         <item name="colorOnBackground">@color/escale_dark_on_surface</item>
         <item name="colorSurfaceVariant">@color/escale_dark_surface_container_highest</item>
 

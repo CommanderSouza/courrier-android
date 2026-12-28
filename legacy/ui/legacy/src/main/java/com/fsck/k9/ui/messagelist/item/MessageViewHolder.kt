@@ -29,6 +29,7 @@ import com.fsck.k9.ui.messagelist.MessageListItem
 import com.google.android.material.textview.MaterialTextView
 import java.util.Locale
 import kotlin.math.max
+import local.escale.theme.EscaleCard
 import net.thunderbird.core.preference.display.visualSettings.message.list.UiDensity
 import net.thunderbird.feature.mail.message.list.R as MessageListR
 
@@ -80,6 +81,7 @@ class MessageViewHolder(
 
         with(messageListItem) {
             val foregroundColor = selectForegroundColor(isSelected, isRead, isActive)
+            val detailColor = selectPreviewTextColor(isActive, isSelected)
             val maybeBoldTypeface = if (isRead) Typeface.NORMAL else Typeface.BOLD
             val displayThreadCount = if (appearance.showingThreadedList) threadCount else 0
             val subject = buildSubject(
@@ -99,7 +101,7 @@ class MessageViewHolder(
                 if (isStarred) {
                     starView.clearColorFilter()
                 } else {
-                    starView.setColorFilter(foregroundColor)
+                    starView.setColorFilter(detailColor)
                 }
                 starClickAreaView.contentDescription = if (isStarred) {
                     res.getString(R.string.unflag_action)
@@ -111,7 +113,7 @@ class MessageViewHolder(
             if (appearance.showContactPicture && contactPictureView.isVisible) {
                 setContactPicture(contactPictureView, displayAddress)
             }
-            itemView.setBackgroundColor(selectBackgroundColor(isSelected, isRead, isActive))
+            EscaleCard.color(itemView, selectBackgroundColor(isSelected, isRead, isActive))
             updateWithThreadCount(displayThreadCount)
             val beforePreviewText = if (appearance.senderAboveSubject) subject else displayName
             val messageStringBuilder = SpannableStringBuilder(beforePreviewText)
@@ -139,14 +141,15 @@ class MessageViewHolder(
             }
 
             dateView.typeface = Typeface.create(dateView.typeface, maybeBoldTypeface)
-            dateView.setTextColor(foregroundColor)
+            dateView.setTextColor(if (isRead || isSelected || isActive) detailColor else colors.unreadDate)
             dateView.text = messageListItem.displayMessageDateTime
             attachmentView.isVisible = hasAttachments
-            attachmentView.setColorFilter(foregroundColor)
+            attachmentView.setColorFilter(detailColor)
 
             val statusHolder = buildStatusHolder(isForwarded, isAnswered)
             if (statusHolder != null) {
                 statusView.setImageDrawable(statusHolder)
+                statusView.setColorFilter(detailColor)
                 statusView.isVisible = true
             } else {
                 statusView.isVisible = false
@@ -319,10 +322,6 @@ class MessageViewHolder(
             // 1 preview line is needed even if it is set to 0, because subject is part of the same text view
             holder.previewView.maxLines = max(appearance.previewLines, 1)
             appearance.fontSizes.setViewTextSize(holder.previewView, appearance.fontSizes.messageListPreview)
-            appearance.fontSizes.setViewTextSize(
-                holder.threadCountView,
-                appearance.fontSizes.messageListSubject,
-            ) // thread count is next to subject
 
             holder.starView.isVisible = appearance.stars
             holder.starClickAreaView.isVisible = appearance.stars

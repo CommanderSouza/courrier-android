@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    tools:background="?attr/messageListSwipeSelectColor"
+    tools:background="?attr/colorSecondaryContainer"
     tools:ignore="RtlHardcoded"
     tools:layout_height="?android:listPreferredItemHeight"
     >

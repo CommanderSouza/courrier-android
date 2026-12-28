@@ -291,7 +291,7 @@ private fun Group(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun Modifier.groupRow(onClick: () -> Unit) = this
     .clip(BoltTheme.shapes.extraSmall)
-    .background(BoltTheme.colors.surfaceContainer)
+    .background(BoltTheme.colors.surfaceBright)
     .clickable(onClick = onClick)
 
 @Composable

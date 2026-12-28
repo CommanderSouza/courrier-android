@@ -37,7 +37,8 @@ import net.thunderbird.components.ui.bolt.theme.default.defaultTypography
 fun CourrierTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val context = LocalContext.current
     EscaleTheme.load(context)
-    val material = EscaleTheme.colorScheme(context, darkTheme)
+    // Screens are grey and hold bright cards, as Escale's
+    val material = EscaleTheme.colorScheme(context, darkTheme).let { it.copy(background = it.surfaceContainer) }
     val colors = material.toBolt(darkTheme)
     val images = ThemeImages(logo = Res.drawable.bolt_k9mail_logo)
     val config = ThemeConfig(
@@ -85,7 +86,7 @@ private fun ColorScheme.toBolt(dark: Boolean) = ThemeColorScheme(
     errorContainer = errorContainer,
     onErrorContainer = onErrorContainer,
     surfaceDim = surfaceDim,
-    surface = surface,
+    surface = surfaceContainer,
     surfaceBright = surfaceBright,
     onSurface = onSurface,
     onSurfaceVariant = onSurfaceVariant,

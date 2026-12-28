@@ -3,16 +3,24 @@ package com.fsck.k9.ui.messagelist
 import android.content.Context
 import android.graphics.drawable.Drawable
 import android.util.TypedValue
+import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.appcompat.R as AppCompatR
 import androidx.core.content.res.ResourcesCompat
 import app.k9mail.core.ui.legacy.designsystem.atom.icon.Icons
-import com.fsck.k9.ui.R
-import com.google.android.material.color.ColorRoles
-import com.google.android.material.color.MaterialColors
+import com.google.android.material.R as MaterialR
 import net.thunderbird.core.common.action.SwipeAction
 import net.thunderbird.feature.mail.message.list.R as MessageListR
+
+/** What is under a swiped mail, before and after the swipe is far enough to act. */
+data class SwipeColors(
+    @get:ColorInt val foreground: Int,
+    @get:ColorInt val background: Int,
+    @get:ColorInt val reachedForeground: Int,
+    @get:ColorInt val reachedBackground: Int,
+)
 
 class SwipeResourceProvider(private val context: Context) {
 
@@ -42,30 +50,43 @@ class SwipeResourceProvider(private val context: Context) {
         }
     }
 
-    fun getActionColorRoles(action: SwipeAction): ColorRoles {
-        val harmonizedColor = MaterialColors.harmonizeWithPrimary(context, getActionColor(action))
-        return MaterialColors.getColorRoles(context, harmonizedColor)
-    }
+    /** The palette's own colours: red for what removes a mail, the secondary ones for what only marks it. */
+    fun getActionColors(action: SwipeAction): SwipeColors = when (action) {
+        SwipeAction.None -> error("action == SwipeAction.None")
 
-    @ColorInt
-    private fun getActionColor(action: SwipeAction): Int {
-        return context.resolveColorAttribute(
-            when (action) {
-                SwipeAction.None -> error("action == SwipeAction.None")
-                SwipeAction.ToggleSelection -> R.attr.messageListSwipeSelectColor
-                SwipeAction.ToggleRead -> R.attr.messageListSwipeToggleReadColor
-                SwipeAction.ToggleStar -> R.attr.messageListSwipeToggleStarColor
-                SwipeAction.Archive -> R.attr.messageListSwipeArchiveColor
+        SwipeAction.Delete, SwipeAction.Spam -> swipeColors(
+            foreground = MaterialR.attr.colorOnErrorContainer,
+            background = MaterialR.attr.colorErrorContainer,
+            reachedForeground = MaterialR.attr.colorOnError,
+            reachedBackground = AppCompatR.attr.colorError,
+        )
 
-                SwipeAction.ArchiveDisabled, SwipeAction.ArchiveSetupArchiveFolder ->
-                    com.google.android.material.R.attr.colorSurfaceContainerLowest
+        SwipeAction.ArchiveDisabled, SwipeAction.ArchiveSetupArchiveFolder -> swipeColors(
+            foreground = MaterialR.attr.colorOnSurfaceVariant,
+            background = MaterialR.attr.colorSurfaceContainerHigh,
+            reachedForeground = MaterialR.attr.colorOnSurface,
+            reachedBackground = MaterialR.attr.colorSurfaceContainerHighest,
+        )
 
-                SwipeAction.Delete -> R.attr.messageListSwipeDeleteColor
-                SwipeAction.Spam -> R.attr.messageListSwipeSpamColor
-                SwipeAction.Move -> R.attr.messageListSwipeMoveColor
-            },
+        else -> swipeColors(
+            foreground = MaterialR.attr.colorOnSecondaryContainer,
+            background = MaterialR.attr.colorSecondaryContainer,
+            reachedForeground = MaterialR.attr.colorOnPrimary,
+            reachedBackground = AppCompatR.attr.colorPrimary,
         )
     }
+
+    private fun swipeColors(
+        @AttrRes foreground: Int,
+        @AttrRes background: Int,
+        @AttrRes reachedForeground: Int,
+        @AttrRes reachedBackground: Int,
+    ) = SwipeColors(
+        foreground = context.resolveColorAttribute(foreground),
+        background = context.resolveColorAttribute(background),
+        reachedForeground = context.resolveColorAttribute(reachedForeground),
+        reachedBackground = context.resolveColorAttribute(reachedBackground),
+    )
 
     fun getActionName(action: SwipeAction): String {
         return context.loadString(

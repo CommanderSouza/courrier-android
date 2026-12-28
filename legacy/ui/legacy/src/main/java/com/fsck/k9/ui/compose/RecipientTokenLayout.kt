@@ -6,6 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import com.fsck.k9.ui.R
 
+/** The picture stands inside the chip, an eighth of its height from its edges. */
+private const val PICTURE_INSET_FRACTION = 8
+
 /**
  * Custom layout for recipient tokens.
  *
@@ -55,8 +58,9 @@ class RecipientTokenLayout(context: Context, attrs: AttributeSet?) : ViewGroup(c
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         val contactPictureSize = height
-        background.layout(contactPictureSize / 2, 0, width, height)
-        contactPicture.layout(0, 0, contactPictureSize, contactPictureSize)
+        background.layout(0, 0, width, height)
+        val inset = contactPictureSize / PICTURE_INSET_FRACTION
+        contactPicture.layout(inset, inset, contactPictureSize - inset, contactPictureSize - inset)
 
         val recipientNameHeight = recipientName.measuredHeight
         val recipientNameTop = (height - recipientNameHeight) / 2

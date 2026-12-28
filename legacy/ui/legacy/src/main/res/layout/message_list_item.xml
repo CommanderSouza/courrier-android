@@ -5,7 +5,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:foreground="?attr/selectableItemBackground"
     >
 
     <Space
@@ -23,9 +22,9 @@
         android:layout_marginTop="@dimen/fakeAlignImageTopToTextTopPadding"
         android:contentDescription="@null"
         android:background="@drawable/message_list_item_selection_background"
-        android:padding="4dp"
+        android:padding="8dp"
         android:visibility="gone"
-        app:tint="?attr/colorOnSecondaryContainer"
+        app:tint="?attr/colorOnPrimary"
         app:layout_constraintBottom_toTopOf="@+id/bottom_guideline"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/top_guideline"
@@ -115,8 +114,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="4dp"
+        android:background="@drawable/message_list_thread_count_background"
         android:focusable="false"
-        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:minWidth="20dp"
+        android:paddingHorizontal="6dp"
+        android:gravity="center"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
         android:textColor="?attr/colorOnSurfaceVariant"
         app:layout_constraintBaseline_toBaselineOf="@+id/subject"
         app:layout_constraintEnd_toStartOf="@+id/attachment"

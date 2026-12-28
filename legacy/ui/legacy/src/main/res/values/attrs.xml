@@ -4,14 +4,6 @@
     <declare-styleable name="K9Styles">
         <attr name="textColorPrimaryRecipientDropdown" format="reference" />
         <attr name="textColorSecondaryRecipientDropdown" format="reference" />
-        <attr name="messageListSwipeSelectColor" format="reference|color" />
-        <attr name="messageListSwipeToggleReadColor" format="reference|color" />
-        <attr name="messageListSwipeToggleStarColor" format="reference|color" />
-        <attr name="messageListSwipeArchiveColor" format="reference|color" />
-        <attr name="messageListSwipeDeleteColor" format="reference|color" />
-        <attr name="messageListSwipeSpamColor" format="reference|color" />
-        <attr name="messageListSwipeMoveColor" format="reference|color" />
-        <attr name="contactTokenBackgroundColor" format="reference|color" />
         <attr name="tintColorBulletPointPositive" format="reference|color" />
         <attr name="tintColorBulletPointNeutral" format="reference|color" />
         <attr name="tintColorBulletPointNegative" format="reference|color" />

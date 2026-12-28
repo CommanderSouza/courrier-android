@@ -42,7 +42,7 @@ internal fun SettingList(
                 val first = settings.getOrNull(index - 1)?.isRow() != true
                 val last = settings.getOrNull(index + 1)?.isRow() != true
                 Surface(
-                    color = BoltTheme.colors.surfaceContainer,
+                    color = BoltTheme.colors.surfaceBright,
                     shape = rowShape(first, last),
                     modifier = Modifier.padding(top = if (first) BoltTheme.spacings.zero else BoltTheme.spacings.quarter),
                     content = content,

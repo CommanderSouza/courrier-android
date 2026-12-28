@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -23,8 +24,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntOffset
-import net.thunderbird.components.ui.bolt.atom.DividerHorizontal
 import net.thunderbird.components.ui.bolt.atom.Surface
+import net.thunderbird.components.ui.bolt.common.window.WindowHeightSizeClass
+import net.thunderbird.components.ui.bolt.common.window.calculateWindowSizeInfo
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
 import net.thunderbird.feature.navigation.drawer.dropdown.domain.entity.DisplayAccount
 import net.thunderbird.feature.navigation.drawer.dropdown.domain.entity.UnifiedDisplayAccount
@@ -81,13 +83,15 @@ internal fun DrawerContent(
             .width(DRAWER_WIDTH + additionalWidth)
             .fillMaxHeight()
             .testTag("DrawerContent"),
-        color = BoltTheme.colors.surfaceContainerLow,
+        color = BoltTheme.colors.surfaceContainer,
         shape = BoltTheme.shapes.extraLarge.copy(topStart = ZeroCornerSize, bottomStart = ZeroCornerSize),
     ) {
         val selectedAccount = state.accounts.firstOrNull { it.id == state.selectedAccountId }
 
         Column(
-            modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing),
+            modifier = Modifier
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .padding(horizontal = BoltTheme.spacings.oneHalf),
         ) {
             selectedAccount?.let {
                 AccountView(
@@ -96,9 +100,8 @@ internal fun DrawerContent(
                     onAvatarClick = { onEvent(Event.OnAccountViewClick(selectedAccount)) },
                     showAccountSelection = state.showAccountSelection,
                     isShowAnimations = areAnimationsEnabled,
+                    modifier = Modifier.padding(top = BoltTheme.spacings.oneHalf),
                 )
-
-                DividerHorizontal()
             }
             AnimatedContent(
                 targetState = state.showAccountSelection,
@@ -122,32 +125,37 @@ internal fun DrawerContent(
     }
 }
 
+/** A low screen, a phone on its side, has no room for what stands at the end: it scrolls with the list there. */
+@Composable
+private fun isLowScreen() = calculateWindowSizeInfo().sizeClass.heightSizeClass.let {
+    it == WindowHeightSizeClass.Compact || it == WindowHeightSizeClass.Small
+}
+
 @Composable
 private fun AccountContent(
     state: State,
     onEvent: (Event) -> Unit,
     selectedAccount: DisplayAccount?,
 ) {
-    Surface(
-        color = BoltTheme.colors.surfaceContainerLow,
-    ) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            AccountList(
-                accounts = state.accounts,
-                selectedAccount = selectedAccount,
-                onAccountClick = { onEvent(Event.OnAccountClick(it)) },
-                showStarredCount = state.config.showStarredCount,
-                modifier = Modifier.weight(1f),
-            )
-            DividerHorizontal()
-            AccountSettingList(
-                onAddAccountClick = { onEvent(Event.OnAddAccountClick) },
-                onSyncAllAccountsClick = { onEvent(Event.OnSyncAllAccounts) },
-                isLoading = state.isLoading,
-            )
-        }
+    val settings = @Composable {
+        AccountSettingList(
+            onAddAccountClick = { onEvent(Event.OnAddAccountClick) },
+            onSyncAllAccountsClick = { onEvent(Event.OnSyncAllAccounts) },
+            isLoading = state.isLoading,
+        )
+    }
+    val isLowScreen = isLowScreen()
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        AccountList(
+            accounts = state.accounts,
+            selectedAccount = selectedAccount,
+            onAccountClick = { onEvent(Event.OnAccountClick(it)) },
+            showStarredCount = state.config.showStarredCount,
+            modifier = Modifier.weight(1f),
+            footer = settings.takeIf { isLowScreen },
+        )
+        if (!isLowScreen) settings()
     }
 }
 
@@ -157,30 +165,28 @@ private fun FolderContent(
     onEvent: (Event) -> Unit,
 ) {
     val isUnifiedAccount = state.accounts.firstOrNull { it.id == state.selectedAccountId } is UnifiedDisplayAccount
+    val settings = @Composable {
+        FolderSettingList(
+            onSyncAccountClick = { onEvent(Event.OnSyncAccount) },
+            onSyncAllAccountsClick = { onEvent(Event.OnSyncAllAccounts) },
+            isUnifiedAccount = isUnifiedAccount,
+            isLoading = state.isLoading,
+        )
+    }
+    val isLowScreen = isLowScreen()
 
-    Surface(
-        color = BoltTheme.colors.surfaceContainerLow,
-    ) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            FolderList(
-                isExpandedInitial = state.config.expandAllFolder,
-                rootFolder = state.rootFolder,
-                selectedFolder = state.selectedFolder,
-                onFolderClick = { folder ->
-                    onEvent(Event.OnFolderClick(folder))
-                },
-                showStarredCount = state.config.showStarredCount,
-                modifier = Modifier.weight(1f),
-            )
-            DividerHorizontal()
-            FolderSettingList(
-                onSyncAccountClick = { onEvent(Event.OnSyncAccount) },
-                onSyncAllAccountsClick = { onEvent(Event.OnSyncAllAccounts) },
-                isUnifiedAccount = isUnifiedAccount,
-                isLoading = state.isLoading,
-            )
-        }
+    Column(modifier = Modifier.fillMaxSize()) {
+        FolderList(
+            isExpandedInitial = state.config.expandAllFolder,
+            rootFolder = state.rootFolder,
+            selectedFolder = state.selectedFolder,
+            onFolderClick = { folder ->
+                onEvent(Event.OnFolderClick(folder))
+            },
+            showStarredCount = state.config.showStarredCount,
+            modifier = Modifier.weight(1f),
+            footer = settings.takeIf { isLowScreen },
+        )
+        if (!isLowScreen) settings()
     }
 }

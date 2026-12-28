@@ -10,6 +10,7 @@ import android.os.Parcelable
 import android.view.KeyEvent
 import android.view.MenuItem
 import android.view.View
+import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import android.widget.ProgressBar
 import android.widget.Toast
@@ -17,7 +18,11 @@ import androidx.activity.OnBackPressedCallback
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.ActionBar
 import androidx.appcompat.view.ActionMode
+import androidx.appcompat.widget.Toolbar
+import androidx.core.net.toUri
 import androidx.core.view.isGone
+import androidx.core.view.isInvisible
+import androidx.core.view.updateLayoutParams
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.drawerlayout.widget.DrawerLayout.DrawerListener
 import androidx.fragment.app.Fragment
@@ -57,23 +62,24 @@ import com.fsck.k9.view.ViewSwitcher
 import com.fsck.k9.view.ViewSwitcher.OnSwitchCompleteListener
 import com.google.android.material.textview.MaterialTextView
 import kotlinx.coroutines.launch
+import net.thunderbird.components.core.logging.Logger
 import net.thunderbird.core.android.account.LegacyAccount
 import net.thunderbird.core.android.account.LegacyAccountManager
 import net.thunderbird.core.android.common.startup.DatabaseUpgradeInterceptor
 import net.thunderbird.core.featureflag.keys.GeneratedFeatureFlagKey
 import net.thunderbird.core.featureflag.provider.evaluator.MultiFeatureFlagProviderEvaluator
-import net.thunderbird.components.core.logging.Logger
 import net.thunderbird.core.preference.GeneralSettingsManager
 import net.thunderbird.core.preference.SplitViewMode
 import net.thunderbird.core.preference.interaction.PostMarkAsUnreadNavigation
 import net.thunderbird.core.preference.interaction.PostRemoveNavigation
 import net.thunderbird.core.preference.storage.StorageProvider
-import net.thunderbird.feature.account.AccountIdFactory
-import net.thunderbird.feature.account.usecase.GetDefaultAccountId
 import net.thunderbird.feature.account.AccountId
+import net.thunderbird.feature.account.AccountIdFactory
+import net.thunderbird.feature.account.UnifiedAccountId
+import net.thunderbird.feature.account.usecase.GetDefaultAccountId
 import net.thunderbird.feature.funding.api.FundingManager
-import net.thunderbird.feature.mail.folder.FolderType
 import net.thunderbird.feature.funding.api.FundingType
+import net.thunderbird.feature.mail.folder.FolderType
 import net.thunderbird.feature.navigation.drawer.api.NavigationDrawer
 import net.thunderbird.feature.navigation.drawer.dropdown.DropDownDrawer
 import net.thunderbird.feature.search.legacy.LocalMessageSearch
@@ -88,8 +94,6 @@ import org.koin.android.ext.android.inject
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.core.parameter.parametersOf
-import androidx.core.net.toUri
-import net.thunderbird.feature.account.UnifiedAccountId
 
 private const val TAG = "MainActivity"
 
@@ -1377,6 +1381,7 @@ open class MessageHomeActivity :
         setDrawerLockState()
 
         showDefaultTitleView()
+        setBarIsField(true)
 
         onMessageListDisplayed()
     }
@@ -1418,6 +1423,29 @@ open class MessageHomeActivity :
 
     private fun showMessageTitleView() {
         setActionBarTitle("")
+        setBarIsField(false)
+    }
+
+    /** Over a list the bar is Escale's search bar, over a mail a plain one. */
+    private fun setBarIsField(isField: Boolean) {
+        findViewById<Toolbar>(R.id.toolbar).apply {
+            if (isField) setBackgroundResource(R.drawable.escale_field) else background = null
+            updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                val margin = if (isField) resources.getDimensionPixelSize(R.dimen.messageListBarMargin) else 0
+                marginStart = margin
+                marginEnd = margin
+            }
+        }
+    }
+
+    override fun onSupportActionModeStarted(mode: ActionMode) {
+        super.onSupportActionModeStarted(mode)
+        findViewById<View>(R.id.toolbar).isInvisible = true
+    }
+
+    override fun onSupportActionModeFinished(mode: ActionMode) {
+        super.onSupportActionModeFinished(mode)
+        findViewById<View>(R.id.toolbar).isInvisible = false
     }
 
     override fun onSwitchComplete(displayedChild: Int) {

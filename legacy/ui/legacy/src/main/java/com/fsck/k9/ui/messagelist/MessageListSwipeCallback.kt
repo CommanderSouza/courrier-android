@@ -17,13 +17,13 @@ import app.k9mail.ui.utils.itemtouchhelper.ItemTouchHelper
 import com.fsck.k9.ui.R
 import com.fsck.k9.ui.messagelist.item.ComposableMessageViewHolder
 import com.fsck.k9.ui.messagelist.item.MessageViewHolder
-import com.google.android.material.color.ColorRoles
 import com.google.android.material.textview.MaterialTextView
 import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import local.escale.theme.EscaleCard
 import net.thunderbird.core.android.account.LegacyAccount
 import net.thunderbird.core.common.action.SwipeAction
 import net.thunderbird.core.common.action.SwipeActions
@@ -204,6 +204,7 @@ class MessageListSwipeCallback(
 
         if (dX != 0F) {
             canvas.withTranslation(x = view.left.toFloat(), y = view.top.toFloat()) {
+                EscaleCard.clip(this, view)
                 val item = viewHolder.messageListItem ?: return@withTranslation
                 if (isCurrentlyActive || !success) {
                     drawLayout(dX, viewWidth, viewHeight, item)
@@ -222,7 +223,7 @@ class MessageListSwipeCallback(
             error("drawBackground() called despite swipeActionConfig[item.accountWrapper] == null")
         }
 
-        backgroundColorPaint.color = swipeActionConfig.getValue(item.account.id).backgroundColor
+        backgroundColorPaint.color = swipeActionConfig.getValue(item.account.id).colors.reachedBackground
         drawRect(
             0F,
             0F,
@@ -308,18 +309,18 @@ class MessageListSwipeCallback(
         swipeActionConfig: SwipeActionConfig,
         swipeThresholdReached: Boolean,
     ) = if (swipeThresholdReached) {
-        swipeActionConfig.backgroundColor
+        swipeActionConfig.colors.reachedForeground
     } else {
-        swipeActionConfig.foregroundColor
+        swipeActionConfig.colors.foreground
     }
 
     private fun getBackgroundColor(
         swipeActionConfig: SwipeActionConfig,
         swipeThresholdReached: Boolean,
     ) = if (swipeThresholdReached) {
-        swipeActionConfig.foregroundColor
+        swipeActionConfig.colors.reachedBackground
     } else {
-        swipeActionConfig.backgroundColor
+        swipeActionConfig.colors.background
     }
 
     override fun getMaxSwipeDistance(recyclerView: RecyclerView, direction: Int): Int {
@@ -369,7 +370,7 @@ class MessageListSwipeCallback(
             }
             .associate { (id, swipeAction) ->
                 id to SwipeActionConfig(
-                    colorRoles = resourceProvider.getActionColorRoles(swipeAction),
+                    colors = resourceProvider.getActionColors(swipeAction),
                     icon = resourceProvider.getActionIcon(swipeAction),
                     iconToggled = resourceProvider.getActionIconToggled(swipeAction),
                     actionName = resourceProvider.getActionName(swipeAction),
@@ -406,15 +407,12 @@ interface MessageListSwipeListener {
 }
 
 private data class SwipeActionConfig(
-    private val colorRoles: ColorRoles,
+    val colors: SwipeColors,
     val icon: Drawable?,
     val iconToggled: Drawable? = null,
     val actionName: String,
     val actionNameToggled: String? = null,
-) {
-    val foregroundColor = colorRoles.accent
-    val backgroundColor = colorRoles.onAccent
-}
+)
 
 private fun ViewHolder.markAsSwiped(value: Boolean) {
     itemView.setTag(R.id.message_list_swipe_tag, if (value) true else null)
